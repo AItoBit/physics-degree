@@ -81,6 +81,15 @@ def main():
     units = []
     books = 1
 
+    def pdf_links(directory):
+        rows = []
+        for pdf in sorted((ROOT / directory).glob("*.pdf")):
+            target = SITE / directory / pdf.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(pdf, target)
+            rows.append((pdf.stem + " (PDF)", pdf.name))
+        return rows
+
     def arrange(match):
         nonlocal books
         block = match[0]
@@ -114,14 +123,9 @@ def main():
 
         block = re.sub(r'<a class="(entry|unit)" href="([^"]+)"[^>]*>.*?<span class="t">(.*?)</span>',
                        arrange_reader, block, flags=re.S)
-        for pdf in sorted((ROOT / course).glob("*.pdf")):
-            target = SITE / course / pdf.name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(pdf, target)
-            rows.append((pdf.stem + " (PDF)", pdf.name))
         pending = re.search(r'data-pending="(\d+)"', block)
         intro = f"<p>Standalone books pending: {pending[1]}.</p>" if pending else ""
-        course_pages[course] = (title, [("GitHub course folder", GITHUB + course), *rows], intro)
+        course_pages[course] = (title, [("GitHub course folder", GITHUB + course), *rows, *pdf_links(course)], intro)
         return block.replace("</h4>", f'</h4><p class="course-page">{link("Course materials", course + "/")}</p>', 1)
 
     catalogue = re.sub(r'<div(?: data-pending="\d+")? class="course".*?</div>', arrange, source, flags=re.S)
@@ -188,7 +192,7 @@ def main():
         rows = [(title, relative(semester, course)) for title, course in courses]
         if semester + "/Verso/" in reader_indexes.values():
             rows.append(("Verso semester reader", "Verso/"))
-        landing(semester, f"{year.replace('_', ' ')} · {label.replace('_', ' ')}", rows)
+        landing(semester, f"{year.replace('_', ' ')} · {label.replace('_', ' ')}", rows + pdf_links(semester))
     for y in range(1, 5):
         year = f"Year_{y}"
         rows = [(f"Semester {s}", f"Semester_{s}/") for s in (1, 2)]
