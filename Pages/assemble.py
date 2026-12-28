@@ -3,6 +3,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 import hashlib
+import re
+import subprocess
 import tarfile
 
 SOURCE = Path(__file__).resolve().parent
@@ -37,12 +39,16 @@ class Catalogue(HTMLParser):
         super().__init__()
         self.books = set()
         self.units = set()
+        self.courses = []
 
     def handle_starttag(self, tag, attrs):
         if tag != "a":
             return
         attrs = dict(attrs)
         href = attrs.get("href", "")
+        folder = "https://github.com/AItoBit/physics-degree/tree/main/"
+        if href.startswith(folder):
+            self.courses.append(href.removeprefix(folder))
         url = urlsplit(href)
         if url.scheme or not url.path:
             return
@@ -63,5 +69,17 @@ parser = Catalogue()
 parser.feed(catalogue)
 if len(parser.books) != 53 or len(parser.units) != 11:
     raise ValueError((len(parser.books), len(parser.units)))
+
+# The Pages job checks out only the readers and the catalogue. Read directory
+# names from the Git tree so that empty course folders are included as well.
+if (SOURCE.parent / ".git").exists():
+    paths = subprocess.check_output(
+        ["git", "ls-tree", "-dr", "--name-only", "HEAD"],
+        cwd=SOURCE.parent, encoding="utf-8"
+    ).splitlines()
+    courses = [p for p in paths if re.fullmatch(r"Year_\d+/Semester_\d+/\d\d_[^/]+", p)]
+    if parser.courses != courses:
+        raise ValueError("Check the order and paths of the course folders in Pages/index.html")
+    print(f"Checked all {len(courses)} course folders in repository order.")
 (SITE / "index.html").write_text(catalogue, encoding="utf-8")
 print("Checked 53 book paths and 11 fieldbook sections.")

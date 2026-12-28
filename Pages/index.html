@@ -58,21 +58,34 @@ section{margin:55px auto 76px}
 ol{padding:0;margin:0;list-style:none}
 li{border-top:1px solid var(--line)}
 li:last-child{border-bottom:1px solid var(--line)}
-.entry{display:grid;grid-template-columns:28px 1fr 20px;align-items:center;gap:8px;padding:15px 0;min-height:55px;font:1.3rem/1.21 var(--serif);text-decoration:none}
-.n{color:#52686c;font:normal .75rem/1.5 Consolas,monospace;letter-spacing:.05em}
+
+.course{margin-top:22px}
+.course h4{margin:0;font:650 .95rem/1.35 system-ui,sans-serif;letter-spacing:.005em}
+.course h4 a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--sea);padding:8px 0}
+.course h4 a:hover{text-decoration:underline}
+.num{font:600 .83rem/1.4 Consolas,monospace;background:#e1ede7;padding:2px 6px;border-radius:3px}
+.ext{font-size:.88rem;font-weight:400}
+.bandhead{font-size:.8rem;letter-spacing:.12em;color:var(--ink);margin-bottom:4px}
+.bandhead a{color:var(--sea)}
+.course ol{padding-left:36px}
+.entry,.unit{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:7px;padding:11px 0;min-height:46px;font:1.22rem/1.25 var(--serif);text-decoration:none}
+.n{color:#52686c;font:normal .76rem/1.5 Consolas,monospace;letter-spacing:.04em}
 .arrow{color:var(--sea);font:1.02rem/1 system-ui;text-align:right;padding-right:4px}
 .entry:hover,.entry:focus-visible,.unit:hover,.unit:focus-visible{color:var(--sea);background:#e8f2ec}
-.entry:hover .t,.unit:hover strong{text-decoration:underline;text-decoration-thickness:1px}
-#year-3 .columns{display:block}
-#year-3 .entry{font-size:clamp(1.55rem,3.1vw,2.25rem);padding:23px 0}
-#year-3 .entry .arrow{font-size:1.45rem}
-#year-3 .description{margin:20px 0 15px;max-width:70ch;font:1.05rem/1.55 system-ui;color:#3d565c}
-summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:.95rem;min-height:44px;display:list-item;padding:9px 0}
-.unitlist{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;margin-top:8px}
-.unit{display:block;text-decoration:none;padding:13px 0}
-.unit strong,.unit span{display:block}
-.unit strong{font:1.18rem/1.35 var(--serif)}
-.unit span{font-size:.8rem;color:var(--soft);padding-bottom:4px}
+.entry:hover .t,.unit:hover .t{text-decoration:underline;text-decoration-thickness:1px}
+.unit,.pending{margin-left:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.unit{grid-template-columns:minmax(0,1fr) 18px;gap:3px}
+.unit .n{grid-column:1/-1;font:500 .8rem/1.3 system-ui,sans-serif;letter-spacing:0}
+.pending{padding:11px 0;color:#775025;font-size:.9rem}
+.shared{background:#e9f1ec;margin-top:22px;padding:12px 20px 18px;border-left:3px solid var(--sea)}
+.shared .entry{grid-template-columns:1fr 20px;font-size:1.65rem;padding-top:4px}
+.shared p,.description{font-size:.95rem;line-height:1.55;color:#3d565c}
+.description{margin:18px 0 0 36px}
+#results{font-variant-numeric:tabular-nums}
+#view{max-width:100%;height:48px;cursor:pointer;color:var(--ink);border-radius:4px;border:1px solid #96aaa5;background:white;padding:0 10px;font:inherit;font-size:.91rem}
+#view:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.edition{font:.88rem/1.4 system-ui,sans-serif;color:#775025;margin:7px 0 0 36px}
+@media(max-width:740px){.search{gap:8px 16px}.search label:first-child{flex-basis:100%}.course{margin-top:14px}.sectionhead{flex-wrap:wrap;gap:6px 14px}.shared{padding:10px 14px 15px}}
 footer{border-top:1px solid var(--line);padding:25px 0 42px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
 .empty{padding:55px 0 85px}
 .empty h2{font-size:2.1rem;margin-bottom:10px}
@@ -86,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 42px;display:flex;justify
 .hero figure{position:absolute;top:0;right:-5.5%;width:60%;height:100%;overflow:hidden;opacity:.18;pointer-events:none}
 .art{position:absolute;width:170%;max-height:100%;height:100%;left:0}.figurelabel{display:none}
 .deck{color:#f0f8f5;max-width:43ch}
-.columns,.unitlist{display:block}
+.columns{display:block}
 .band+.band{margin-top:38px}
 .search{margin-top:26px}
 section{margin:36px 0 55px}
@@ -119,132 +132,427 @@ h1{font-size:13vw}.years span{display:none}
 </div></div></header>
 <main id="library" class="wrap">
 <form class="search" role="search" hidden><label><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
-<input id="q" aria-label="Search books and topics" type="search" placeholder="Search books and topics" autocomplete="off" spellcheck="false"></label>
+<input id="q" aria-label="Search courses, books and topics" type="search" placeholder="Search courses, books and topics" autocomplete="off" spellcheck="false"></label>
 <button hidden type="button" id="clear">Clear search</button>
+<select id="view" aria-label="Filter by reading availability">
+<option value="all">All courses</option>
+<option value="pending">Missing standalone books</option>
+<option value="empty">No reading yet</option>
+</select>
 <span role="status" id="results" aria-live="polite">53 books</span></form>
-<div class="empty" hidden><h2>No matching books</h2><p>Try a broader topic, such as waves, motion or quantum physics.</p></div>
-<section id="year-1" aria-labelledby="h1"><div class="sectionhead"><h2 id="h1">Year 1</h2><span class="count">22 books</span></div><div class="columns">
-<div class="band"><h3 class="bandhead">Semester 1<a href="SemesterOne/" aria-label="Open the Year 1 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<div class="empty" hidden><h2>No matching courses</h2><p>Try a shorter search or clear the filter.</p></div>
+<section id="year-1" aria-labelledby="h1">
+<div class="sectionhead"><h2 id="h1">Year 1</h2><span class="count">22 books</span></div>
+<div class="columns">
+<div class="band" id="year-1-semester-1"><h3 class="bandhead">Semester 1<a href="SemesterOne/" aria-label="Open the Year 1 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3>
+<div class="course" id="y1s1-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_1/01_Analysis_I" title="Open the Analysis I folder on GitHub"><span class="num">01</span> Analysis I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="AnalysisI/Differential/" data-topics="year 1 semester 1 analysis derivatives limits continuity"><span class="n" aria-hidden="true">01</span><span class="t">Differential Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="AnalysisI/Integral/" data-topics="year 1 semester 1 analysis integration"><span class="n" aria-hidden="true">02</span><span class="t">Integral Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="AnalysisI/RealAnalysis/" data-topics="year 1 semester 1 limits sequences"><span class="n" aria-hidden="true">03</span><span class="t">Real Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="GeneralPhysicsI/Laws/" data-topics="year 1 semester 1 general motion"><span class="n" aria-hidden="true">04</span><span class="t">Laws of Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="GeneralPhysicsI/Mechanics/" data-topics="year 1 semester 1 general"><span class="n" aria-hidden="true">05</span><span class="t">Mechanics and Waves</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="GeneralPhysicsI/Models/" data-topics="year 1 semester 1 general physics"><span class="n" aria-hidden="true">06</span><span class="t">Physical Models</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Programming/C/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">07</span><span class="t">Programming in C</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Programming/Cpp/" data-topics="year 1 semester 1 computer science cpp"><span class="n" aria-hidden="true">08</span><span class="t">Programming in C++</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Programming/Python/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">09</span><span class="t">Programming in Python</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="GeneralChemistry/Chemistry/" data-topics="year 1 semester 1 "><span class="n" aria-hidden="true">10</span><span class="t">General Chemistry</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="LinearAlgebraI/LinearAlgebra/" data-topics="year 1 semester 1 vectors matrices"><span class="n" aria-hidden="true">11</span><span class="t">Linear Algebra</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol></div>
-<div class="band"><h3 class="bandhead">Semester 2<a href="Year_1/Semester_2/" aria-label="Open the Year 1 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+</ol>
+</div>
+<div class="course" id="y1s1-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_1/02_General_Physics_I" title="Open the General Physics I folder on GitHub"><span class="num">02</span> General Physics I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="GeneralPhysicsI/Laws/" data-topics="year 1 semester 1 general motion"><span class="n" aria-hidden="true">01</span><span class="t">Laws of Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralPhysicsI/Mechanics/" data-topics="year 1 semester 1 general"><span class="n" aria-hidden="true">02</span><span class="t">Mechanics and Waves</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralPhysicsI/Models/" data-topics="year 1 semester 1 general physics"><span class="n" aria-hidden="true">03</span><span class="t">Physical Models</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s1-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_1/03_Programming" title="Open the Programming folder on GitHub"><span class="num">03</span> Programming<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="Programming/Cpp/" data-topics="year 1 semester 1 computer science cpp"><span class="n" aria-hidden="true">01</span><span class="t">Programming in C++</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Programming/Python/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">02</span><span class="t">Programming in Python</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Programming/C/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">03</span><span class="t">Programming in C</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s1-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_1/04_General_Chemistry" title="Open the General Chemistry folder on GitHub"><span class="num">04</span> General Chemistry<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="GeneralChemistry/Chemistry/" data-topics="year 1 semester 1 "><span class="n" aria-hidden="true">01</span><span class="t">General Chemistry</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s1-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_1/05_Linear_Algebra_I" title="Open the Linear Algebra I folder on GitHub"><span class="num">05</span> Linear Algebra I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="LinearAlgebraI/LinearAlgebra/" data-topics="year 1 semester 1 vectors matrices"><span class="n" aria-hidden="true">01</span><span class="t">Linear Algebra</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+</div>
+<div class="band" id="year-1-semester-2"><h3 class="bandhead">Semester 2<a href="Year_1/Semester_2/" aria-label="Open the Year 1 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3>
+<div class="course" id="y1s2-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_2/01_Analysis_II" title="Open the Analysis II folder on GitHub"><span class="num">01</span> Analysis II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="Year_1/Semester_2/Multivariable/" data-topics="year 1 semester 2 analysis"><span class="n" aria-hidden="true">01</span><span class="t">Multivariable Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="Year_1/Semester_2/VectorCalculus/" data-topics="year 1 semester 2 analysis"><span class="n" aria-hidden="true">02</span><span class="t">Vector Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="Year_1/Semester_2/BasicAnalysis/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">03</span><span class="t">Basic Analysis II</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/ThermalFields/" data-topics="year 1 semester 2 thermal and electromagnetic physics fields"><span class="n" aria-hidden="true">04</span><span class="t">Heat, Charge and Light</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/ModernPhysics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">05</span><span class="t">Optics and Modern Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/EngineeringNumerics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">06</span><span class="t">Numerical Methods for Engineers</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/NumericalAnalysis/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">07</span><span class="t">Numerical Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/Laboratory/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">08</span><span class="t">Physics Laboratory</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/DataFitting/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">09</span><span class="t">Data Analysis and Fitting</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/LinearAlgebraII/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">10</span><span class="t">Linear Algebra II</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="Year_1/Semester_2/TensorCalculus/" data-topics="year 1 semester 2 linear algebra"><span class="n" aria-hidden="true">11</span><span class="t">Tensor Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol></div>
+</ol>
+</div>
+<div class="course" id="y1s2-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_2/02_General_Physics_II" title="Open the General Physics II folder on GitHub"><span class="num">02</span> General Physics II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="Year_1/Semester_2/ThermalFields/" data-topics="year 1 semester 2 thermal and electromagnetic physics fields"><span class="n" aria-hidden="true">01</span><span class="t">Heat, Charge and Light</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/ModernPhysics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">02</span><span class="t">Optics and Modern Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s2-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_2/03_Numerical_Methods" title="Open the Numerical Methods folder on GitHub"><span class="num">03</span> Numerical Methods<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="Year_1/Semester_2/EngineeringNumerics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">01</span><span class="t">Numerical Methods for Engineers</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/NumericalAnalysis/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">02</span><span class="t">Numerical Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s2-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_2/04_Experimental_Physics" title="Open the Experimental Physics folder on GitHub"><span class="num">04</span> Experimental Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="Year_1/Semester_2/Laboratory/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">01</span><span class="t">Physics Laboratory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/DataFitting/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">02</span><span class="t">Data Analysis and Fitting</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y1s2-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_1/Semester_2/05_Linear_Algebra_II" title="Open the Linear Algebra II folder on GitHub"><span class="num">05</span> Linear Algebra II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="Year_1/Semester_2/LinearAlgebraII/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">01</span><span class="t">Linear Algebra II</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/TensorCalculus/" data-topics="year 1 semester 2 linear algebra"><span class="n" aria-hidden="true">02</span><span class="t">Tensor Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+</div>
 </div></section>
-<section id="year-2" aria-labelledby="h2"><div class="sectionhead"><h2 id="h2">Year 2</h2><span class="count">7 books</span></div><div class="columns">
-<div class="band"><h3 class="bandhead">Semester 1<a href="year-2/" aria-label="Open the Year 2 reader">Year reader <span aria-hidden="true">↗</span></a></h3><ol>
+<section id="year-2" aria-labelledby="h2">
+<div class="sectionhead"><h2 id="h2">Year 2</h2><span class="count">7 books</span></div>
+<div class="columns">
+<div class="band" id="year-2-semester-1"><h3 class="bandhead">Semester 1<a href="year-2/" aria-label="Open the Year 2 reader">Year reader <span aria-hidden="true">↗</span></a></h3>
+<div class="course" id="y2s1-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_1/01_Circuits" title="Open the Circuits folder on GitHub"><span class="num">01</span> Circuits<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="year-2/DirectCurrent/" data-topics="year 2 semester 1 circuits dc"><span class="n" aria-hidden="true">01</span><span class="t">Direct Current</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="year-2/AlternatingCurrent/" data-topics="year 2 semester 1 circuits ac"><span class="n" aria-hidden="true">02</span><span class="t">Alternating Current</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-2/ClassicalMechanics/" data-topics="year 2 semester 1 "><span class="n" aria-hidden="true">03</span><span class="t">Classical Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-2/ComplexAnalysis/" data-topics="year 2 semester 1 mathematical methods"><span class="n" aria-hidden="true">04</span><span class="t">Complex Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-2/DifferentialEquations/" data-topics="year 2 semester 1 mathematical methods ode"><span class="n" aria-hidden="true">05</span><span class="t">Differential Equations</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-2/Thermodynamics/" data-topics="year 2 semester 1 chemistry"><span class="n" aria-hidden="true">06</span><span class="t">Thermodynamics and Chemical Change</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol></div>
-<div class="band"><h3 class="bandhead">Semester 2</h3><ol>
+</ol>
+</div>
+<div class="course" id="y2s1-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_1/02_Mechanics" title="Open the Mechanics folder on GitHub"><span class="num">02</span> Mechanics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-2/ClassicalMechanics/" data-topics="year 2 semester 1 "><span class="n" aria-hidden="true">01</span><span class="t">Classical Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y2s1-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_1/03_Mathematical_Methods_I" title="Open the Mathematical Methods I folder on GitHub"><span class="num">03</span> Mathematical Methods I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-2/ComplexAnalysis/" data-topics="year 2 semester 1 mathematical methods"><span class="n" aria-hidden="true">01</span><span class="t">Complex Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y2s1-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_1/04_Mathematical_Methods_II" title="Open the Mathematical Methods II folder on GitHub"><span class="num">04</span> Mathematical Methods II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-2/DifferentialEquations/" data-topics="year 2 semester 1 mathematical methods ode"><span class="n" aria-hidden="true">01</span><span class="t">Differential Equations</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y2s1-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_1/05_Thermodynamics" title="Open the Thermodynamics folder on GitHub"><span class="num">05</span> Thermodynamics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-2/Thermodynamics/" data-topics="year 2 semester 1 chemistry"><span class="n" aria-hidden="true">01</span><span class="t">Thermodynamics and Chemical Change</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+</div>
+<div class="band" id="year-2-semester-2"><h3 class="bandhead">Semester 2</h3>
+<div data-pending="1" class="course" id="y2s2-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/01_Astrophysics_Foundations" title="Open the Astrophysics Foundations folder on GitHub"><span class="num">01</span> Astrophysics Foundations<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y2s2-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/02_Atmosphere" title="Open the Atmosphere folder on GitHub"><span class="num">02</span> Atmosphere<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y2s2-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/03_Environmental_Physics" title="Open the Environmental Physics folder on GitHub"><span class="num">03</span> Environmental Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y2s2-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/04_Waves" title="Open the Waves folder on GitHub"><span class="num">04</span> Waves<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y2s2-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/05_Mathematical_Methods_III" title="Open the Mathematical Methods III folder on GitHub"><span class="num">05</span> Mathematical Methods III<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div class="course" id="y2s2-06">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_2/Semester_2/06_Thermodynamics_II" title="Open the Thermodynamics II folder on GitHub"><span class="num">06</span> Thermodynamics II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="year-2/StatisticalMechanics/" data-topics="year 2 semester 2 thermodynamics statistics"><span class="n" aria-hidden="true">01</span><span class="t">Statistical Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol><p class="description">For a link between statistical mechanics and measurements, try the <a href="year-3/Fieldbook/#09___-Magnetization-can-hide-order">paired magnets experiment</a> in Year 3.</p></div>
+</ol>
+</div>
+<p class="description">For a link between statistical mechanics and measurements, try the <a href="year-3/Fieldbook/#09___-Magnetization-can-hide-order">paired magnets experiment</a> in Year 3.</p>
+</div>
 </div></section>
-<section id="year-3" aria-labelledby="h3"><div class="sectionhead"><h2 id="h3">Year 3</h2><span class="count">1 book</span></div><div class="columns">
-<div class="band"><h3 class="bandhead">Fieldbook</h3><ol>
-<li><a class="entry" href="year-3/Fieldbook/" data-topics="year 3  optics fourier physics fieldbook statistical radioactivity quantum analytical continuum mathematical mechanics geophysics computational mathematics c++ python electromagnetism"><span class="n" aria-hidden="true">01</span><span class="t">Physics in Eleven Experiments</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol><p class="description">One introductory volume brings eleven courses together. Start with two paths through a detector, follow an earthquake from its arrival times or investigate why a camera loses contrast.</p><details><summary>Browse the 11 experiments</summary><ol class="unitlist"><li><a class="unit" href="year-3/Fieldbook/#01___-A-dark-port-with-two-open-paths"><span>01 &nbsp; · &nbsp; Quantum Physics I</span><strong>A dark port with two open paths</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#02___-Four-turns___-one-symmetry"><span>02 &nbsp; · &nbsp; Mathematical Physics</span><strong>Four turns, one symmetry</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#03___-An-earthquake-with-no-start-time"><span>03 &nbsp; · &nbsp; Geophysics</span><strong>An earthquake with no start time</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#04___-A-shear-that-fools-an-area-gauge"><span>04 &nbsp; · &nbsp; Analytical Continuum Mechanics</span><strong>A shear that fools an area gauge</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#05___-Where-does-a-lens-send-a-ray___"><span>05 &nbsp; · &nbsp; Optics I</span><strong>Where does a lens send a ray?</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#06___-The-energy-lost-in-sharing-charge"><span>06 &nbsp; · &nbsp; Electromagnetism II</span><strong>The energy lost in sharing charge</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#07___-A-numerical-oscillator-that-gains-energy"><span>07 &nbsp; · &nbsp; Computational Physics</span><strong>A numerical oscillator that gains energy</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#08___-A-spin-measurement-that-forgets-the-sign"><span>08 &nbsp; · &nbsp; Quantum Physics II</span><strong>A spin measurement that forgets the sign</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#09___-Magnetization-can-hide-order"><span>09 &nbsp; · &nbsp; Statistical Physics</span><strong>Magnetization can hide order</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#10___-A-background-that-refuses-to-decay"><span>10 &nbsp; · &nbsp; Radioactivity</span><strong>A background that refuses to decay</strong></a></li>
-<li><a class="unit" href="year-3/Fieldbook/#11___-When-a-camera-erases-stripes"><span>11 &nbsp; · &nbsp; Optics II</span><strong>When a camera erases stripes</strong></a></li></ol></details></div>
+<section id="year-3" aria-labelledby="h3">
+<div class="sectionhead"><h2 id="h3">Year 3</h2><span class="count">1 shared book</span></div>
+<div class="shared"><a class="entry" href="year-3/Fieldbook/" data-topics="year 3  optics fourier physics fieldbook statistical radioactivity quantum analytical continuum mathematical mechanics geophysics computational mathematics c++ python electromagnetism"><span class="t">Physics in Eleven Experiments</span><span class="arrow" aria-hidden="true">→</span></a><p>One fieldbook spans both semesters. Each experiment below opens at the corresponding chapter.</p></div>
+<div class="columns">
+<div class="band" id="year-3-semester-1"><h3 class="bandhead">Semester 1</h3>
+<div data-pending="3" class="course" id="y3s1-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/01_Biophysics" title="Open the Biophysics folder on GitHub"><span class="num">01</span> Biophysics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 3 standalone books pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s1-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/02_Electromagnetism_I" title="Open the Electromagnetism I folder on GitHub"><span class="num">02</span> Electromagnetism I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<p class="pending">No reading yet · 1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s1-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/03_Quantum_Physics_I" title="Open the Quantum Physics I folder on GitHub"><span class="num">03</span> Quantum Physics I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#01___-A-dark-port-with-two-open-paths"><span class="n">Experiment 01</span><span class="t">A dark port with two open paths</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="2" class="course" id="y3s1-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/04_Mathematical_Physics" title="Open the Mathematical Physics folder on GitHub"><span class="num">04</span> Mathematical Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#02___-Four-turns___-one-symmetry"><span class="n">Experiment 02</span><span class="t">Four turns, one symmetry</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>2 standalone books pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s1-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/05_Geophysics" title="Open the Geophysics folder on GitHub"><span class="num">05</span> Geophysics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#03___-An-earthquake-with-no-start-time"><span class="n">Experiment 03</span><span class="t">An earthquake with no start time</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s1-06">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/06_Analytical_Continuum_Mechanics" title="Open the Analytical Continuum Mechanics folder on GitHub"><span class="num">06</span> Analytical Continuum Mechanics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#04___-A-shear-that-fools-an-area-gauge"><span class="n">Experiment 04</span><span class="t">A shear that fools an area gauge</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s1-07">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_1/07_Optics_I" title="Open the Optics I folder on GitHub"><span class="num">07</span> Optics I<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#05___-Where-does-a-lens-send-a-ray___"><span class="n">Experiment 05</span><span class="t">Where does a lens send a ray?</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+</div>
+<div class="band" id="year-3-semester-2"><h3 class="bandhead">Semester 2</h3>
+<div data-pending="1" class="course" id="y3s2-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/01_Electromagnetism_II" title="Open the Electromagnetism II folder on GitHub"><span class="num">01</span> Electromagnetism II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#06___-The-energy-lost-in-sharing-charge"><span class="n">Experiment 06</span><span class="t">The energy lost in sharing charge</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="2" class="course" id="y3s2-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/02_Computational_Physics" title="Open the Computational Physics folder on GitHub"><span class="num">02</span> Computational Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#07___-A-numerical-oscillator-that-gains-energy"><span class="n">Experiment 07</span><span class="t">A numerical oscillator that gains energy</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>2 standalone books pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s2-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/03_Quantum_Physics_II" title="Open the Quantum Physics II folder on GitHub"><span class="num">03</span> Quantum Physics II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#08___-A-spin-measurement-that-forgets-the-sign"><span class="n">Experiment 08</span><span class="t">A spin measurement that forgets the sign</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s2-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/04_Statistical_Physics" title="Open the Statistical Physics folder on GitHub"><span class="num">04</span> Statistical Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#09___-Magnetization-can-hide-order"><span class="n">Experiment 09</span><span class="t">Magnetization can hide order</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s2-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/05_Radioactivity" title="Open the Radioactivity folder on GitHub"><span class="num">05</span> Radioactivity<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#10___-A-background-that-refuses-to-decay"><span class="n">Experiment 10</span><span class="t">A background that refuses to decay</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+<div data-pending="1" class="course" id="y3s2-06">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_3/Semester_2/06_Optics_II" title="Open the Optics II folder on GitHub"><span class="num">06</span> Optics II<span class="ext" aria-hidden="true">↗</span></a></h4>
+<a class="unit" href="year-3/Fieldbook/#11___-When-a-camera-erases-stripes"><span class="n">Experiment 11</span><span class="t">When a camera erases stripes</span><span class="arrow" aria-hidden="true">→</span></a>
+<p class="edition" hidden>1 standalone book pending</p>
+</div>
+</div>
 </div></section>
-<section id="year-4" aria-labelledby="h4"><div class="sectionhead"><h2 id="h4">Year 4</h2><span class="count">23 books</span></div><div class="columns">
-<div class="band"><h3 class="bandhead">Semester 1<a href="year-4/semester-1/" aria-label="Open the Year 4 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<section id="year-4" aria-labelledby="h4">
+<div class="sectionhead"><h2 id="h4">Year 4</h2><span class="count">23 books</span></div>
+<div class="columns">
+<div class="band" id="year-4-semester-1"><h3 class="bandhead">Semester 1<a href="year-4/semester-1/" aria-label="Open the Year 4 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3>
+<div class="course" id="y4s1-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/01_Electrodynamics" title="Open the Electrodynamics folder on GitHub"><span class="num">01</span> Electrodynamics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="year-4/semester-1/Electrodynamics/" data-topics="year 4 semester 1 electromagnetism"><span class="n" aria-hidden="true">01</span><span class="t">Electrodynamics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/Spectroscopy/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">02</span><span class="t">Atomic Spectroscopy</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/ElectronicStructure/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">03</span><span class="t">Electronic Structure and Density Functionals</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/QuantumChemistry/" data-topics="year 4 semester 1 atomic quantum chemistry"><span class="n" aria-hidden="true">04</span><span class="t">Molecular Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/NuclearModels/" data-topics="year 4 semester 1 particle physics"><span class="n" aria-hidden="true">05</span><span class="t">Nuclear Models and Symmetries</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/AppliedPhysics/" data-topics="year 4 semester 1 particle applied physics"><span class="n" aria-hidden="true">06</span><span class="t">Quantum Methods for Nuclear Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/FluidPhysics/" data-topics="year 4 semester 1 mechanics"><span class="n" aria-hidden="true">07</span><span class="t">Fluid Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/SolidState/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">08</span><span class="t">Solid State Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/QuantumMechanics/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">09</span><span class="t">Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/Projects/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">10</span><span class="t">Managing a Physics Project</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-1/Relativity/" data-topics="year 4 semester 1 general relativity"><span class="n" aria-hidden="true">11</span><span class="t">Spacetime and Gravitation</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol></div>
-<div class="band"><h3 class="bandhead">Semester 2<a href="year-4/semester-2/" aria-label="Open the Year 4 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+</ol>
+</div>
+<div class="course" id="y4s1-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/02_Atomic_Molecular_Physics" title="Open the Atomic Molecular Physics folder on GitHub"><span class="num">02</span> Atomic Molecular Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/Spectroscopy/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">01</span><span class="t">Atomic Spectroscopy</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/ElectronicStructure/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">02</span><span class="t">Electronic Structure and Density Functionals</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/QuantumChemistry/" data-topics="year 4 semester 1 atomic quantum chemistry"><span class="n" aria-hidden="true">03</span><span class="t">Molecular Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/03_Nuclear_Particle_Physics" title="Open the Nuclear Particle Physics folder on GitHub"><span class="num">03</span> Nuclear Particle Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/NuclearModels/" data-topics="year 4 semester 1 particle physics"><span class="n" aria-hidden="true">01</span><span class="t">Nuclear Models and Symmetries</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/AppliedPhysics/" data-topics="year 4 semester 1 particle applied physics"><span class="n" aria-hidden="true">02</span><span class="t">Quantum Methods for Nuclear Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/04_Fluid_Physics" title="Open the Fluid Physics folder on GitHub"><span class="num">04</span> Fluid Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/FluidPhysics/" data-topics="year 4 semester 1 mechanics"><span class="n" aria-hidden="true">01</span><span class="t">Fluid Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/05_Solid_State_Physics" title="Open the Solid State Physics folder on GitHub"><span class="num">05</span> Solid State Physics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/SolidState/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">01</span><span class="t">Solid State Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-06">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/06_Quantum_Mechanics" title="Open the Quantum Mechanics folder on GitHub"><span class="num">06</span> Quantum Mechanics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/QuantumMechanics/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">01</span><span class="t">Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-07">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/07_Projects" title="Open the Projects folder on GitHub"><span class="num">07</span> Projects<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/Projects/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">01</span><span class="t">Managing a Physics Project</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s1-08">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_1/08_General_Relativity" title="Open the General Relativity folder on GitHub"><span class="num">08</span> General Relativity<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-1/Relativity/" data-topics="year 4 semester 1 general relativity"><span class="n" aria-hidden="true">01</span><span class="t">Spacetime and Gravitation</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+</div>
+<div class="band" id="year-4-semester-2"><h3 class="bandhead">Semester 2<a href="year-4/semester-2/" aria-label="Open the Year 4 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3>
+<div class="course" id="y4s2-01">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/01_Astrophysics" title="Open the Astrophysics folder on GitHub"><span class="num">01</span> Astrophysics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
 <li><a class="entry" href="year-4/semester-2/Stellar/" data-topics="year 4 semester 2 astrophysics stars"><span class="n" aria-hidden="true">01</span><span class="t">Stellar Structure and Evolution</span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="entry" href="year-4/semester-2/Radiation/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">02</span><span class="t">Radiation in High-Energy Astrophysics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/Electronics/" data-topics="year 4 semester 2 physical electronics"><span class="n" aria-hidden="true">03</span><span class="t">Semiconductor Devices and Circuits</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/ReactionTheory/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">04</span><span class="t">Quantum Collision Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/NuclearReactions/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">05</span><span class="t">Symmetries and Reaction Observables</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/Complexity/" data-topics="year 4 semester 2 complexity"><span class="n" aria-hidden="true">06</span><span class="t">Complex Systems</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/QuantumInformation/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">07</span><span class="t">Quantum Information</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/Nanoelectronics/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">08</span><span class="t">Nanoelectronics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/QuantumFields/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">09</span><span class="t">Quantum Field Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/StandardModel/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">10</span><span class="t">The Standard Model</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/Thesis/" data-topics="year 4 semester 2 final project"><span class="n" aria-hidden="true">11</span><span class="t">Writing a Physics Thesis</span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="entry" href="year-4/semester-2/Typesetting/" data-topics="year 4 semester 2 typesetting final project"><span class="n" aria-hidden="true">12</span><span class="t">LaTeX for Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
-</ol></div>
+</ol>
+</div>
+<div class="course" id="y4s2-02">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/02_Physical_Electronics" title="Open the Physical Electronics folder on GitHub"><span class="num">02</span> Physical Electronics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/Electronics/" data-topics="year 4 semester 2 physical electronics"><span class="n" aria-hidden="true">01</span><span class="t">Semiconductor Devices and Circuits</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-03">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/03_Nuclear_Structure_Reactions" title="Open the Nuclear Structure Reactions folder on GitHub"><span class="num">03</span> Nuclear Structure Reactions<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/ReactionTheory/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">01</span><span class="t">Quantum Collision Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/NuclearReactions/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">02</span><span class="t">Symmetries and Reaction Observables</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-04">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/04_Complex_Systems" title="Open the Complex Systems folder on GitHub"><span class="num">04</span> Complex Systems<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/Complexity/" data-topics="year 4 semester 2 complexity"><span class="n" aria-hidden="true">01</span><span class="t">Complex Systems</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-05">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/05_Quantum_Information" title="Open the Quantum Information folder on GitHub"><span class="num">05</span> Quantum Information<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/QuantumInformation/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">01</span><span class="t">Quantum Information</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-06">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/06_Nanoelectronics" title="Open the Nanoelectronics folder on GitHub"><span class="num">06</span> Nanoelectronics<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/Nanoelectronics/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">01</span><span class="t">Nanoelectronics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-07">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/07_Fields_Particles" title="Open the Fields Particles folder on GitHub"><span class="num">07</span> Fields Particles<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/QuantumFields/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">01</span><span class="t">Quantum Field Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/StandardModel/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">02</span><span class="t">The Standard Model</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+<div class="course" id="y4s2-08">
+<h4><a href="https://github.com/AItoBit/physics-degree/tree/main/Year_4/Semester_2/08_Final_Project" title="Open the Final Project folder on GitHub"><span class="num">08</span> Final Project<span class="ext" aria-hidden="true">↗</span></a></h4>
+<ol>
+<li><a class="entry" href="year-4/semester-2/Thesis/" data-topics="year 4 semester 2 final project"><span class="n" aria-hidden="true">01</span><span class="t">Writing a Physics Thesis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Typesetting/" data-topics="year 4 semester 2 typesetting final project"><span class="n" aria-hidden="true">02</span><span class="t">LaTeX for Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol>
+</div>
+</div>
 </div></section>
-
 </main>
 <footer class="wrap"><span>Physics Degree &nbsp; · &nbsp; Lean 4 and Verso</span><a href="#top">Back to top ↑</a></footer>
 <script>
-const find=s=>document.querySelector(s);
+const find=(s,root=document)=>root.querySelector(s);
 const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
-const search=find('form'), box=find('#q'), reset=find('#clear'), fieldbook=find('#year-3 .entry');
-search.hidden=false;
-const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ');
-const entries=all('.entry').map(a=>({a,t:plain(a.querySelector('.t').textContent+' '+a.dataset.topics+(a===fieldbook?' '+find('details').textContent:''))}));
-const countText=n=>n+(n===1?' book':' books');
+const search=find('form'), box=find('#q'), reset=find('#clear'), view=find('#view');
+const selected=new URLSearchParams(location.search).get('view');
+if(['pending','empty'].includes(selected))view.value=selected;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ');
+const count=(n,word)=>n+' '+word+(n===1?'':'s');
+const courses=all('.course').map(el=>{
+  const heading=find('h4 a',el);
+  const path=heading.href.split('/main/')[1];
+  const chapter=find('.unit',el);
+  const extra={'y3s1-04':'groups representations','y3s2-02':'C++ python scientific computing','y3s2-06':'fourier'};
+  const shared=chapter ? 'physics in eleven experiments fieldbook '+(extra[el.id]||'') : '';
+  const items=all('.entry,.unit,.pending',el).map(link=>({
+    row:link.closest('li')||link,
+    text:plain([path,heading.textContent,shared,link.textContent,link.dataset.topics||''].join(' '))
+  }));
+  return {el,items,empty:!!find('.pending',el),owed:Number(el.dataset.pending||0)};
+});
 function apply(){
- const terms=plain(box.value.trim()).split(/\s+/);
- const active=terms[0]!=='';
- for(const {a,t} of entries)a.parentElement.hidden=active&&!terms.every(word=>t.includes(word));
- let total=0;
- for(const section of all('section')){
-  let count=0;
-  for(const g of all('.band',section)){
-   const hits=all('.entry',g).filter(a=>!a.parentElement.hidden).length;
-   g.hidden=!hits;
-   count+=hits;
+  const terms=plain(box.value).trim().split(/\s+/);
+  const filtered=view.value!=='all';
+  const active=terms[0]!=='' || filtered;
+  for(const {el,items,empty,owed} of courses){
+    const exclude=(view.value==='empty'&&!empty)||(view.value==='pending'&&!owed);
+    const note=find('.edition',el);
+    if(note)note.hidden=!filtered;
+    for(const {row,text} of items){
+      row.hidden=exclude||!terms.every(word=>text.includes(word));
+    }
+    el.hidden=items.every(({row})=>row.hidden);
   }
-  section.hidden=!count;
-  section.querySelector('.count').textContent=countText(count);
-  total+=count;
- }
- find('.empty').hidden=!!total;
- reset.hidden=!active;
- find('#results').textContent=active?total+' of '+countText(entries.length):countText(total);
+  let volumes=0, shownCourses=0, remaining=0;
+  for(const section of all('section')){
+    for(const band of all('.band',section)){
+      band.hidden=!find('.course:not([hidden])',band);
+      const related=find('.description',band);
+      if(related)related.hidden=active;
+    }
+    const shared=find('.shared',section);
+    if(shared)shared.hidden=!find('.unit:not([hidden])',section);
+    const books=all('li:not([hidden]) .entry',section).length + Number(!!shared&&!shared.hidden);
+    const shown=all('.course:not([hidden])',section);
+    const pending=shown.reduce((n,c)=>n+Number(c.dataset.pending||0),0);
+    section.hidden=!books&&!pending;
+    const label=shared&&books?'1 shared book':count(books,'book');
+    find('.count',section).textContent=filtered ? count(pending,'book')+' pending' : label;
+    volumes+=books;
+    shownCourses+=shown.length;
+    remaining+=pending;
+  }
+  find('.empty').hidden=!!(volumes+shownCourses);
+  reset.hidden=!active;
+  const summary=filtered ? count(remaining,'book')+' pending' : count(volumes,'book');
+  find('#results').textContent=summary+' · '+count(shownCourses,'course');
 }
-function clear(){box.value='';apply()}
-reset.onclick=()=>{clear();box.focus()};
+function changeView(){
+  const url=new URL(location.href);
+  if(view.value==='all')url.searchParams.delete('view');
+  else url.searchParams.set('view',view.value);
+  history.replaceState(null,'',url);
+  apply();
+}
+function clearFilters(){box.value='';view.value='all';changeView()}
+reset.onclick=()=>{clearFilters();box.focus()};
 box.oninput=apply;
-search.onsubmit=e=>{e.preventDefault();const matches=entries.filter(x=>!x.a.parentElement.hidden);if(matches.length===1)matches[0].a.click();else if(matches.length)matches[0].a.focus()};
-for(const a of all('.years a'))a.addEventListener('click',clear);
+view.onchange=changeView;
+search.onsubmit=e=>{
+  e.preventDefault();
+  const hits=all('li:not([hidden]) .entry,.unit:not([hidden]),.course:not([hidden]) .pending');
+  const target=hits[0];
+  if(!target)return;
+  if(target.classList.contains('pending'))find('h4 a',target.parentElement).focus();
+  else if(hits.length===1)target.click();
+  else target.focus();
+};
+for(const a of all('.years a'))a.addEventListener('click',clearFilters);
 window.addEventListener('pageshow',apply);
+search.hidden=false;
+apply();
 </script>
 </body>
 </html>
