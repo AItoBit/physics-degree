@@ -121,6 +121,14 @@ lemma midpointBound (a r b : ℝ) (ha : a ≤ r) (hb : r ≤ b) :
 /-!
 *Theorem.* One bisection step preserves the bracket and halves its width.
 
+*How to read the branch.* The definition below uses the exact root $r$
+to specify which half the proof must retain. In a calculation with a
+strictly increasing function, evaluate the function at the midpoint.
+A positive reading retains the left half and a negative reading retains
+the right. At zero we can stop with the exact root. The formal step
+keeps the left half in this case, with the root at its right endpoint.
+The next result explains why the sign test identifies the correct half.
+
 *Proof.* If the root is at or left of the midpoint, use the old lower
 bound and the new upper bound. Otherwise the midpoint becomes a lower
 bound and the old upper bound remains valid. Subtract the appropriate

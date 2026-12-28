@@ -59,8 +59,9 @@ lemma balance {ι : Type} (s : Finset ι) (x w : ι → ℝ) (hw : 0 < ∑ i ∈
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, mul_div_cancel₀ _ hw.ne', sub_self]
 
 /-!
-*Theorem.* Moving from any balanced center $m$ to $t$ increases loss by the total
-weight times $(t-m)^2$.
+*Theorem.* Moving from any balanced center $m$ to $t$ changes the loss by
+the total weight times $(t-m)^2$. The sign of this change depends on the
+total weight. The next corollary uses positive total weight to prove minimality.
 
 *Proof.* Write the new residual as $(x_i-m)-(t-m)$. Its square contributes
 the old residual square, a mixed term and the same displacement square for

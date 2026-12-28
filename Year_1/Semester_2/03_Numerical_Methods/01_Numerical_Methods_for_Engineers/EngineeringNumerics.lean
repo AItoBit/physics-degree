@@ -78,11 +78,11 @@ theorem cancellationBound (a b e f d : ℝ) (hab : a ≠ b)
   constructor <;> linarith
 
 /-!
-*Example.* A binary storage grid with spacing $2^{-8}$ has half-step
-$1/512$. Consider ideal readings $1+1/256$ and $1$ with errors
-$-1/512$ and $1/512$. Both recorded values are equal, so the entire
-difference is lost. These errors illustrate an allowed perturbation,
-without assuming a particular rule for rounding ties.
+*Example.* Two sensors should read $1+1/256$ and $1$ in the same units.
+Suppose the first reads low by $1/512$ and the second reads high by
+$1/512$. Both report $1+1/512$. Even exact subtraction now returns zero,
+so the entire difference has been lost. The errors here arise in the
+sensors before the readings reach the computer.
 -/
 theorem vanishedGap :
     (1 + 1 / 256 : ℝ) - 1 / 512 = 1 + 1 / 512 ∧

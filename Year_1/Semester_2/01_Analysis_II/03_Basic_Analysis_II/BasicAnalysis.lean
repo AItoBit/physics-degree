@@ -15,7 +15,7 @@ public import Mathlib.Tactic.Ring
 public section
 
 open Filter Set MeasureTheory
-open scoped Topology Polynomial
+open scoped Topology Polynomial BoundedContinuousFunction
 
 noncomputable section
 
@@ -586,7 +586,8 @@ functions.
 theorem transport (f : ℝ × ℝ → ℝ × ℝ) (A : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ × ℝ)
     (g : ℝ × ℝ → ℝ) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, HasFDerivWithinAt f (A x) s x) (hi : InjOn f s) :
-    (∫ y in f '' s, g y) = ∫ x in s, |(A x).det| * g (f x) := by
+    (∫ y in f '' s, g y ∂((volume : Measure ℝ).prod volume)) =
+      ∫ x in s, |(A x).det| * g (f x) ∂((volume : Measure ℝ).prod volume) := by
   simpa only [smul_eq_mul] using
     integral_image_eq_integral_abs_det_fderiv_smul ((volume : Measure ℝ).prod volume) hs hd hi g
 
@@ -656,7 +657,7 @@ theorem vanishing_bias (f : ℝ → ℝ) (e : ℕ → ℝ) (he : Tendsto e atTop
     TendstoUniformly (fun n x => f x + e n) f atTop := by
   apply uniform_by_budget _ _ (fun n => |e n|) (by simpa using he.abs)
   intro n x
-  simp [Real.dist_eq]
+  simp
 
 /-!
 *Exercise.* Estimate the discrepancy between two approximants whose

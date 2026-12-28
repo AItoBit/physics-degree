@@ -341,6 +341,7 @@ First associate $Q$ with the right input, then move $Q^T$ across the
 ordinary dot product. This yields the old metric applied to the old
 components of the two vectors.
 -/
+omit [DecidableEq I] in
 theorem metric_change (G Q : Matrix I I ℝ) (u v : I → ℝ) :
     u ⬝ᵥ ((Qᵀ*G*Q) *ᵥ v) = (Q *ᵥ u) ⬝ᵥ (G *ᵥ (Q *ᵥ v)) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose]

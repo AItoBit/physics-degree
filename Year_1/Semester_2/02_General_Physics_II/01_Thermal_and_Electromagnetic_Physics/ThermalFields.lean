@@ -1034,7 +1034,6 @@ the assumed interval for a reflection fraction.
 theorem inferReflection (S c f : ℝ) (hs : 0 < S) (hc : 0 < c)
     (h : 3 * S / (2 * c) = S / c - (-(f * S) / c)) : f = 1 / 2 := by
   field_simp at h
-  apply mul_left_cancel₀ hs.ne'
   linarith
 
 end ThermalFields
