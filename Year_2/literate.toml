@@ -1,0 +1,40 @@
+order = ["DirectCurrent","AlternatingCurrent","ClassicalMechanics","ComplexAnalysis","DifferentialEquations","Thermodynamics","StatisticalMechanics"]
+show_imports = false
+docstrings_as_text = true
+hide_commands = ["namespace", "end", "open", "set_option", "noncomputable section"]
+extra_css = ["reading.css"]
+extra_js = ["navigation.js"]
+
+[metadata]
+title = "Physics Degree · Year 2"
+description = "Seven independent courses with worked proofs and laboratories in Lean 4."
+
+[theme]
+text_font_family = "Georgia, Cambria, serif"
+link_color = "#02665d"
+background_color = "#fffcf6"
+
+[theme.dark]
+link_color = "#60dac7"
+background_color = "#102332"
+
+[modules."DirectCurrent"]
+title = "Direct Current"
+
+[modules."AlternatingCurrent"]
+title = "Alternating Current"
+
+[modules."ClassicalMechanics"]
+title = "Classical Mechanics"
+
+[modules."ComplexAnalysis"]
+title = "Complex Analysis"
+
+[modules."DifferentialEquations"]
+title = "Differential Equations"
+
+[modules."Thermodynamics"]
+title = "Thermodynamics and Chemical Change"
+
+[modules."StatisticalMechanics"]
+title = "Statistical Mechanics"
