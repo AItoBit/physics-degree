@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">A triangle built from vertical slices</title>
+  <desc id="desc">Chapter 9. Read each vertical slice from the horizontal axis to the diagonal. Its height x weights the right side more heavily, placing the mean horizontal coordinate at two thirds of the base.</desc>
+  <rect width="760" height="330" fill="#f5f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#143241">
+    <text x="28" y="36" font-size="24" font-weight="600" fill="#143241" text-anchor="start">A triangle built from vertical slices</text>
+    <path d="M28 51 H732" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M76 286 L280 82 V286 Z" stroke="#00766a" stroke-width="2.5" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M168 286 V194 L180 182 V286 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M212 286 V150" stroke="#c05632" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <circle cx="212" cy="218" r="6" fill="#c05632" stroke="#f5f7f4" stroke-width="2"/>
+    <path d="M56 286 L321 286" stroke="#143241" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M331 286 L321.0 281.0 L321.0 291.0 Z" stroke="#143241" stroke-width="1" fill="#143241" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M76 296 L76 78" stroke="#143241" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M76 68 L71.0 78.0 L81.0 78.0 Z" stroke="#143241" stroke-width="1" fill="#143241" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="55" y="308" font-size="18" font-weight="400" fill="#143241" text-anchor="start">0</text>
+    <text x="342" y="292" font-size="19" font-weight="600" fill="#143241" text-anchor="start">x</text>
+    <text x="91" y="73" font-size="19" font-weight="600" fill="#143241" text-anchor="start">y</text>
+    <text x="174" y="310" font-size="18" font-weight="600" fill="#00766a" text-anchor="middle">x</text>
+    <text x="212" y="310" font-size="17" font-weight="600" fill="#c05632" text-anchor="middle">2a/3</text>
+    <text x="280" y="310" font-size="18" font-weight="400" fill="#143241" text-anchor="middle">a</text>
+    <text x="155" y="133" font-size="18" font-weight="600" fill="#00766a" text-anchor="start">y = x</text>
+    <path d="M197 139 L208 150" stroke="#00766a" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M141 244 H166" stroke="#00766a" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="128" y="249" font-size="18" font-weight="600" fill="#00766a" text-anchor="start">x</text>
+    <path d="M79 82 H275" stroke="#a6bab9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="54" y="88" font-size="18" font-weight="400" fill="#143241" text-anchor="start">a</text>
+    <path d="M372 69 V301" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M400 85 h27" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="439" y="91" font-size="18" font-weight="600" fill="#00766a" text-anchor="start">Slice at position x</text>
+    <text x="400" y="123" font-size="18" font-weight="400" fill="#143241" text-anchor="start">Height = x</text>
+    <text x="400" y="152" font-size="19" font-weight="600" fill="#143241" text-anchor="start">Area of the triangle = a² / 2</text>
+    <path d="M400 179 H728" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="413" cy="203" r="6" fill="#c05632" stroke="#f5f7f4" stroke-width="2"/>
+    <text x="439" y="209" font-size="18" font-weight="600" fill="#c05632" text-anchor="start">Center of mass</text>
+    <text x="400" y="240" font-size="18" font-weight="400" fill="#143241" text-anchor="start">Moment about the y-axis = a³ / 3</text>
+    <text x="400" y="271" font-size="18" font-weight="400" fill="#143241" text-anchor="start">Mean x = (a³ / 3) / (a² / 2)</text>
+    <text x="400" y="301" font-size="20" font-weight="600" fill="#143241" text-anchor="start">Mean x = 2a / 3</text>
+  </g>
+</svg>

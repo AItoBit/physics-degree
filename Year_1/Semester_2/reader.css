@@ -1,0 +1,15 @@
+/* Keep display equations and Lean listings usable on narrow pages. */
+:root { --study-accent: #117369; }
+@media (prefers-color-scheme: dark) { :root { --study-accent: #6bd4c2; } }
+p,li { line-height: 1.65; }
+h1,h2 { text-wrap: balance; letter-spacing: -.02em; }
+h2 { margin-block-start: 2.2rem; scroll-margin-top: 4rem; }
+.code-box, .katex-display { overflow-x: auto; max-width: 100%; }
+.study-diagram { margin: 2rem 0; }
+.study-diagram img { display: block; width:100%; height:auto; border-radius:8px; }
+.study-diagram figcaption { font-size: .95rem; margin-block: .8rem; line-height:1.55; }
+.study-bar { display:flex; flex-wrap: wrap; align-items: center; gap:.8rem; margin: 1rem 0; }
+.study-bar button, .study-bar a { cursor:pointer; color:var(--study-accent); background:transparent; border:1px solid currentColor; border-radius: .3rem; padding:.42rem .8rem; font: 600 .92rem system-ui; text-decoration:none; }
+.study-bar button:focus-visible, .study-bar a:focus-visible {outline: 2px solid currentColor;outline-offset:4px;}
+body.reading .code-box {display:none}
+@media print { .study-bar {display:none} .study-diagram {break-inside:avoid} h2 {break-after:avoid} }

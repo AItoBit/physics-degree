@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">A shear changes the angle between basis vectors</title>
+  <desc id="desc">Chapter 6. Track the two coordinate steps through the shear with s = 1. Their dot product becomes one, so the squared length of a general displacement contains the mixed term 2xy.</desc>
+  <rect width="760" height="330" fill="#f5f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#143241">
+    <text x="28" y="36" font-size="24" font-weight="600" fill="#143241" text-anchor="start">A shear changes the angle between basis vectors</text>
+    <path d="M28 51 H732" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 229 V106 H215 V229 Z" stroke="#a6bab9" stroke-width="1.5" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 214 H107 V229" stroke="#143241" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 229 L202 229" stroke="#00766a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M215 229 L202.0 222.5 L202.0 235.5 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 229 L92 119" stroke="#c05632" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 106 L85.5 119.0 L98.5 119.0 Z" stroke="#c05632" stroke-width="1" fill="#c05632" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="92" cy="229" r="4.5" fill="#143241" stroke="#f5f7f4" stroke-width="2"/>
+    <text x="154" y="85" font-size="18" font-weight="600" fill="#143241" text-anchor="middle">Original axes</text>
+    <text x="153" y="254" font-size="17" font-weight="600" fill="#00766a" text-anchor="middle">(1, 0)</text>
+    <text x="77" y="170" font-size="17" font-weight="600" fill="#c05632" text-anchor="end">(0, 1)</text>
+    <text x="153" y="297" font-size="19" font-weight="600" fill="#143241" text-anchor="middle">Dot product = 0</text>
+    <path d="M264 161 L347 161" stroke="#143241" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M359 161 L347.0 155.0 L347.0 167.0 Z" stroke="#143241" stroke-width="1" fill="#143241" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="310" y="138" font-size="18" font-weight="600" fill="#143241" text-anchor="middle">s = 1</text>
+    <text x="310" y="193" font-size="17" font-weight="400" fill="#143241" text-anchor="middle">(x + y, y)</text>
+    <path d="M425 229 H548 L671 106 H548 Z" stroke="#a6bab9" stroke-width="1.5" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M425 229 V106 H548 V229" stroke="#a6bab9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <path d="M465 229 A40 40 0 0 0 453.284 200.716" stroke="#143241" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="498" y="211" font-size="17" font-weight="600" fill="#143241" text-anchor="middle">45°</text>
+    <path d="M425 229 L535 229" stroke="#00766a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M548 229 L535.0 222.5 L535.0 235.5 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M425 229 L538.81 115.19" stroke="#c05632" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M548 106 L534.2 110.6 L543.4 119.8 Z" stroke="#c05632" stroke-width="1" fill="#c05632" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="425" cy="229" r="4.5" fill="#143241" stroke="#f5f7f4" stroke-width="2"/>
+    <text x="548" y="85" font-size="18" font-weight="600" fill="#143241" text-anchor="middle">Transformed axes</text>
+    <text x="486" y="254" font-size="17" font-weight="600" fill="#00766a" text-anchor="middle">(1, 0)</text>
+    <text x="470" y="153" font-size="17" font-weight="600" fill="#c05632" text-anchor="middle">(1, 1)</text>
+    <text x="548" y="297" font-size="19" font-weight="600" fill="#143241" text-anchor="middle">Dot product = 1</text>
+  </g>
+</svg>
