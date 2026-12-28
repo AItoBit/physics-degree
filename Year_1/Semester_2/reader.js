@@ -1,7 +1,44 @@
+// Literate module comments are Markdown. Convert the inline dollar pairs
+// in prose only. Leave the Lean listings, links and literal code intact.
+(() => {
+  for (const a of document.querySelectorAll('a[href]')) {
+    const path = a.getAttribute('href');
+    if (path && /^[A-Za-z][A-Za-z0-9_]*\/(?:#.*)?$/.test(path)) {
+      a.setAttribute('href', path.replace('/', '/index.html'));
+    }
+  }
+  if (!window.katex) return;
+  for (const block of document.querySelectorAll('.md-text.mod-doc')) {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const runs = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (text.data.includes('$') && !text.parentElement.closest('pre,code,.math,.katex,a')) {
+        runs.push(text);
+      }
+    }
+    for (const text of runs) {
+      const fragment = document.createDocumentFragment();
+      let offset = 0;
+      for (const m of text.data.matchAll(/\$([^$]+)\$/g)) {
+        fragment.append(text.data.slice(offset, m.index));
+        const span = document.createElement('span');
+        window.katex.render(m[1], span, { throwOnError: false, strict: 'ignore', trust: false });
+        fragment.append(span);
+        offset = m.index + m[0].length;
+      }
+      if (offset) {
+        fragment.append(text.data.slice(offset));
+        text.replaceWith(fragment);
+      }
+    }
+  }
+})();
+
 // Optional study controls. All chapters and proofs also work without JavaScript.
 (() => {
   const book = location.pathname.split("/").filter(s => s && s !== "index.html").pop();
-  const title = document.querySelector("main h1, article h1") || document.querySelector("h1");
+  const title = document.querySelector("main .md-text.mod-doc h2, main h1, article h1");
   if (!title || !document.querySelector(".code-box")) return;
   const bar = document.createElement("div");
   bar.className = "study-bar";
@@ -15,7 +52,7 @@
   toggle(false);
   button.onclick = () => toggle(!document.body.classList.contains("reading"));
   const verify = document.createElement("a");
-  verify.href = "Verification/";
+  verify.href = "Verification/index.html";
   verify.textContent = "Verification";
   bar.append(button, verify);
   title.after(bar);
