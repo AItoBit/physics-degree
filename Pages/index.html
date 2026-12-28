@@ -497,7 +497,7 @@ const courses=all('.course').map(el=>{
     text:plain([path,heading.textContent,shared,link.textContent,link.dataset.topics||''].join(' '))
   }));
   const kind=chapter?'fieldbook':find('.pending',el)?'empty':'books';
-  return {el,items,kind,owed:Number(el.dataset.pending||0)};
+  return {el,items,kind,path:plain(path),owed:Number(el.dataset.pending||0)};
 });
 const outstanding=courses.filter(c=>c.owed);
 const totalOwed=outstanding.reduce((sum,c)=>sum+c.owed,0);
@@ -506,17 +506,22 @@ const chapters=outstanding.filter(c=>c.kind==='fieldbook').length;
 const emptyCourses=outstanding.filter(c=>c.kind==='empty').length;
 find('#breakdown').textContent='. Of these, '+chapters+' have only a fieldbook chapter and '+emptyCourses+' have no reading yet.';
 function apply(){
-  const terms=plain(box.value).trim().split(/\s+/);
+  // Match a pasted GitHub folder as a path so its semester number stays attached.
+  const query=plain(box.value.replace(/^.*\/tree\/main\//i,'').replaceAll('\\','/')).trim();
+  const folder=query.includes('/') ? query.replace(/\/+$/,'') : '';
+  const terms=query.split(/\s+/);
   const filtered=view.value!=='all';
   const showPending=filtered&&view.value!=='books';
   const active=terms[0]!=='' || filtered;
   find('.availability').hidden=active||!totalOwed;
-  for(const {el,items,kind,owed} of courses){
+  for(const {el,items,kind,path,owed} of courses){
     const exclude=filtered&&(view.value==='pending'?!owed:kind!==view.value);
     const note=find('.edition',el);
     if(note)note.hidden=!filtered;
     for(const {row,text} of items){
-      row.hidden=exclude||!terms.every(word=>text.includes(word));
+      const match=folder ? path.includes(folder) : terms.every(word=>
+        /^(i|ii|iii)$/.test(word) ? path.split(/[ /]/).includes(word) : text.includes(word));
+      row.hidden=exclude||!match;
     }
     el.hidden=items.every(({row})=>row.hidden);
   }
