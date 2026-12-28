@@ -1,4 +1,5 @@
 """Publish Verso readers and navigation under the GitHub course hierarchy."""
+import argparse
 from collections import defaultdict
 from html import escape, unescape
 from pathlib import Path
@@ -56,6 +57,11 @@ a{{color:#146363}} li{{margin:.5rem 0}} nav{{font:1rem system-ui}}
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-pdf", action="store_true")
+    parser.add_argument("--chromium", help="Use an installed Chromium executable")
+    options = parser.parse_args()
+    editions = []
     for semester, old in [(1, ""), (2, "Year_1/Semester_2")]:
         with zipfile.ZipFile(ROOT / f"Year_1/Semester_{semester}/Verso.zip") as archive:
             archive.extractall(SITE / old)
@@ -114,6 +120,9 @@ def main():
                 destination = (numbered[offset] if numbered else course + "/" + old.strip("/").split("/")[-1]) + "/"
                 published[old] = destination
                 reader_parents[destination] = course
+                if semester in {"Year_1/Semester_2", "Year_2/Semester_1"} or old == "year-2/StatisticalMechanics/":
+                    filename = old.strip("/").split("/")[-1] + ".pdf"
+                    editions.append((destination, destination + filename, unescape(label)))
             else:
                 old, fragment = old.split("#", 1)
                 destination = published[old] + "#" + fragment
@@ -123,6 +132,9 @@ def main():
 
         block = re.sub(r'<a class="(entry|unit)" href="([^"]+)"[^>]*>.*?<span class="t">(.*?)</span>',
                        arrange_reader, block, flags=re.S)
+        if options.export_pdf:
+            rows.extend((title + " (PDF)", posixpath.relpath(target, course))
+                        for reader, target, title in editions if reader_parents[reader] == course)
         pending = re.search(r'data-pending="(\d+)"', block)
         intro = f"<p>Standalone books pending: {pending[1]}.</p>" if pending else ""
         course_pages[course] = (title, [("GitHub course folder", GITHUB + course), *rows, *pdf_links(course)], intro)
@@ -217,6 +229,12 @@ def main():
             f'id="{anchor}"><h3 class="bandhead">{link("Semester " + s[-1], semester + "/")}',
         )
     write("", catalogue)
+    if options.export_pdf:
+        if len(editions) != 18:
+            raise ValueError(f"Expected 18 existing Verso print editions, found {len(editions)}.")
+        from export_pdf import export_books
+
+        export_books(SITE, editions, options.chromium)
     print(f"Published {len(folders)} courses, {books} books and {len(units)} experiment links.")
 
 
