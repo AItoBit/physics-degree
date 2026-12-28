@@ -1,0 +1,402 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alternating Current</title><style>*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#152e40;font:18px/1.65 Georgia,Cambria,serif}header{background:#122f3b;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}a{color:#006763;text-underline-offset:4px}header a,header small{color:#def6ea}small,summary,nav,button,figcaption,footer,strong,aside,input,label{font:600 .9rem/1.52 system-ui,sans-serif}small{color:#b14425;letter-spacing:.14em;text-transform:uppercase}main{width:min(850px,90%);margin:3rem auto}h1,h2{font-weight:normal;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(2.7rem,7vw,4.6rem);margin:.35em 0}h2{font-size:clamp(2rem,5vw,3rem);margin:.3em 0 .75em}strong{color:#055d57;font-size:1rem}section{border-top:2px solid #217366;margin:3em 0;padding-top:2em;scroll-margin-top:1rem}figure{margin:2.4em 0}svg{display:block;width:100%}figcaption{font-weight:400;color:#435965;margin:.9em auto;max-width:72ch}nav{background:#ecf1ec;border-radius:7px;padding:1.4em}nav a{display:block;padding:.35em}aside{margin:1rem 0;color:#365261}aside a{display:inline-block;padding:.15em .5em;margin:2px;border-radius:4px;background:#e2ece4;text-decoration:none}details{margin:1em 0 1.4em;background:white;border:1px solid #d2dfd8;border-radius:6px}summary{padding:12px 17px;cursor:pointer;overflow-wrap:anywhere;color:#12504b}details p{padding:0 1em}pre{overflow:auto;background:#132d3b;color:#f6f6eb;border-radius:5px;padding:20px;font:14px/1.58 Consolas,monospace;tab-size:2}details pre{margin:0}code{overflow-wrap:anywhere;font-size:.9em}button,input{border:1px solid #a4bfb9;background:white;color:#144c45;padding:.5em;border-radius:5px;max-width:100%}button{cursor:pointer}footer{border-top:1px solid #ced9d5;padding:16px 0;display:flex;justify-content:space-between;gap:12px}article{border-top:1px solid #c2d3ce;padding-top:1.2rem;margin-top:1.5rem}article a{font:600 .86rem system-ui,sans-serif}.index a{display:inline-block;margin:4px 10px 4px 0;overflow-wrap:anywhere;font:14px/1.45 Consolas,monospace}.scope{padding:14px 19px;border-left:4px solid #bf5423;background:#f8efe3}p{overflow-wrap:break-word}a:focus-visible,summary:focus-visible{outline:3px solid #b54021}@media print{section{break-before:page}header,button,input,footer{display:none}details,figure{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:none;color:black;font-size:10pt}main{width:100%}}</style></head><body><header><small>Physics degree &nbsp; / &nbsp; Year 2</small><a href="../../../index.html">All volumes</a></header><main><small>Volume 02 &nbsp; / &nbsp; 14 chapters · 56 named results</small><h1>Alternating Current</h1><p>An engineer records two 10 V sinusoids. Their sum might read 20 V, zero,
+or anything between. Which missing measurement decides the answer? This
+book follows phase from the clock on an oscilloscope to a reflected wave
+at the end of a cable.</p><p>Use seconds for time, hertz for cycles per second and radians for angles.
+A current is a signed rate of charge transfer in amperes. A voltage is
+energy per charge in volts. With current entering the positive terminal
+the absorbed power is voltage times current, in watts. A circuit node is
+a group of points held at one potential by ideal wires. Currents into a
+node sum to zero when counted with signs. Signed voltage changes sum to
+zero round a loop. These conservation rules and the specified element
+laws are inputs to our models.</p><p><strong>Reading routes.</strong> Follow 1–6 for the single-frequency method. Continue
+with 7, 8 and 12 for measurement, or 9–11 and 13 for energy conversion.
+Take 2, 5, 9 and 14 together for the impedance route. Work with real
+numbers, ordinary algebra and the derivatives of sine and cosine. In a
+Lean statement HasDerivAt f d t says that the instantaneous rate of
+change of f at t equals d.</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 255" role="img" aria-label="Series impedance in the inductive case. The horizontal leg is resistance. The signed vertical leg is the net reactance. Reflect it below the axis for a capacitive load."><rect width="690" height="255" rx="12" fill="#edf3ee"/><path d="M108 202H486V42Z" stroke="#14565b" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/><path d="M108 202L486 42" stroke="#ba4528" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/><path d="M459 202V175H486M186 202Q186 185 180 172" stroke="#14565b" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/><text x="299" y="230" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">R</text><text x="572" y="126" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">Xₗ − X꜀</text><text x="264" y="113" text-anchor="middle" fill="#ba4528" font-family="Arial,sans-serif" font-size="18">|Z|</text><text x="208" y="185" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">φ</text></svg><figcaption>Series impedance in the inductive case. The horizontal leg is resistance. The signed vertical leg is the net reactance. Reflect it below the axis for a capacitive load.</figcaption></figure><aside>Signal processing &nbsp; <a href="#c1">1</a><a href="#c2">2</a><a href="#c3">3</a><a href="#c4">4</a><a href="#c5">5</a><a href="#c7">7</a><a href="#c8">8</a></aside><aside>Power delivery &nbsp; <a href="#c1">1</a><a href="#c2">2</a><a href="#c5">5</a><a href="#c9">9</a><a href="#c10">10</a><a href="#c11">11</a><a href="#c12">12</a><a href="#c14">14</a></aside><nav id="contents"><small>Contents</small><a href="#c1">1. A voltage on a clock</a><a href="#c2">2. Building a phasor</a><a href="#c3">3. Resistors, coils and differentiation</a><a href="#c4">4. Capacitors and the inverse turn</a><a href="#c5">5. Series impedance and parallel admittance</a><a href="#c6">6. Resonance as an optimization problem</a><a href="#c7">7. A four-sample spectrum</a><a href="#c8">8. Two outputs of one filter</a><a href="#c9">9. Ideal transformers and reflected loads</a><a href="#c10">10. Balanced three-phase geometry</a><a href="#c11">11. Power and its quadrature component</a><a href="#c12">12. Phase, power and bridge measurements</a><a href="#c13">13. Rotation and induction</a><a href="#c14">14. A cable with a finite travel time</a><a href="#index">Index of results</a><a href="#verification">Verification</a></nav><p><button id="toggle">Expand all solutions and proofs</button></p><section id="c1"><small>Chapter 01</small><h2>A voltage on a clock</h2><p class="scope"><strong>Scope.</strong> A sinusoid is A cos(ωt + φ), where A is peak amplitude, ω is
+angular frequency and φ is the phase at time zero. One revolution advances
+the angle by 2π. The four equally spaced readings starting at phase x
+are A cos x, −A sin x, −A cos x and A sin x. We study the mean of
+their squares. Its nonnegative square root is a sampled root mean square,
+abbreviated RMS.</p><p><strong>Lemma.</strong> The arithmetic mean of the four signed readings vanishes.</p><p><strong>Proof.</strong> The third reading cancels the first and the fourth cancels
+the second, even if neither of the first two is zero.</p><details class="lean" id="proof-paired_mean"><summary>Lean 4 &nbsp; · &nbsp; paired_mean</summary><pre>lemma paired_mean (u v : ℝ) : (u + v + (-u) + (-v)) / 4 = 0 := by
+  ring</pre></details><p><strong>Theorem.</strong> Four quarter-turn samples of a sinusoid have mean square
+A²/2 regardless of the starting phase.</p><p><strong>Proof.</strong> Each of the two squared coordinates occurs twice. Factor out
+2A². The remaining sum of squared cosine and sine is the squared radius
+of the unit circle, equal to one. Division by four gives A²/2.</p><details class="lean" id="proof-quarter_mean"><summary>Lean 4 &nbsp; · &nbsp; quarter_mean</summary><pre>theorem quarter_mean (A x : ℝ) :
+    ((A * Real.cos x)^2 + (-A * Real.sin x)^2 + (-A * Real.cos x)^2 +
+      (A * Real.sin x)^2) / 4 = A^2 / 2 := by
+  have h := congrArg (fun y : ℝ =&gt; A^2 * y) (Real.sin_sq_add_cos_sq x)
+  linarith</pre></details><p><strong>Example.</strong> Find the mean square in V² for a 10 V peak sinusoid.</p><details><summary>Worked solution</summary><p>Apply the quarter-turn identity. Squaring the peak gives
+100 and halving it gives 50. The reading is independent of trigger time.</p></details><details class="lean" id="proof-ten_volt_peak"><summary>Lean 4 &nbsp; · &nbsp; ten_volt_peak</summary><pre>theorem ten_volt_peak (x : ℝ) :
+    ((10 * Real.cos x)^2 + (-10 * Real.sin x)^2 + (-10 * Real.cos x)^2 +
+      (10 * Real.sin x)^2) / 4 = 50 := by
+  rw [quarter_mean]
+  norm_num</pre></details><p><strong>Exercise.</strong> A trigger records phases x and x + π only. Can two such
+samples distinguish a zero signal from a unit sine for every x?</p><details><summary>Hint</summary><p>Start the clock at a zero crossing.</p></details><details><summary>Worked solution</summary><p>At zero and π both sine values vanish. A pair of zero
+readings therefore fits either the unit sine or the identically zero
+signal. The unit sine reaches one at the intervening quarter cycle.</p></details><details class="lean" id="proof-missed_signal"><summary>Lean 4 &nbsp; · &nbsp; missed_signal</summary><pre>theorem missed_signal :
+    Real.sin 0 = 0 ∧ Real.sin Real.pi = 0 ∧ Real.sin (Real.pi / 2) = 1 :=
+  ⟨Real.sin_zero, Real.sin_pi, Real.sin_pi_div_two⟩</pre></details><footer><a href="#contents">Contents</a><a href="#c2">Continue →</a></footer></section><section id="c2"><small>Chapter 02</small><h2>Building a phasor</h2><p class="scope"><strong>Scope.</strong> Store the two coefficients of a sinusoid as an ordered pair
+(a,b). The associated value at angle x is a cos x − b sin x. This sign
+makes multiplication by the imaginary unit j a positive quarter turn
+(a,b) ↦ (−b,a). The complex product of (a,b) and (c,d) is
+(ac − bd, ad + bc), obtained by distributing with j² = −1. The squared
+length is a² + b². Pair coordinates can represent peak or RMS values
+provided every term in a sum uses the same scale and frequency.</p><pre>noncomputable def wave (a b x : ℝ) := a * Real.cos x - b * Real.sin x</pre><p><strong>Lemma.</strong> The phasor (A cos φ, A sin φ) represents the wave A cos(x + φ).</p><p><strong>Proof.</strong> Expand the cosine of the sum and distribute the amplitude.
+The coefficients in front of cos x and −sin x give the two coordinates.</p><details class="lean" id="proof-polar_form"><summary>Lean 4 &nbsp; · &nbsp; polar_form</summary><pre>lemma polar_form (A φ x : ℝ) :
+    wave (A * Real.cos φ) (A * Real.sin φ) x = A * Real.cos (x + φ) := by
+  rw [wave, Real.cos_add]
+  ring</pre></details><p><strong>Theorem.</strong> Adding equal-frequency waves adds both coordinates.</p><p><strong>Proof.</strong> Collect the two terms containing cos x, then collect the
+terms containing −sin x. A single pair now gives the sum at every time.</p><details class="lean" id="proof-same_frequency"><summary>Lean 4 &nbsp; · &nbsp; same_frequency</summary><pre>theorem same_frequency (a b c d x : ℝ) :
+    wave a b x + wave c d x = wave (a+c) (b+d) x := by
+  unfold wave
+  ring</pre></details><p><strong>Example.</strong> Combine two equal signals in opposite phase.</p><details><summary>Worked solution</summary><p>Opposite vectors have opposite coordinates. Their sum
+has both coordinates zero, so its value vanishes at every angle.</p></details><details class="lean" id="proof-opposite"><summary>Lean 4 &nbsp; · &nbsp; opposite</summary><pre>theorem opposite (a b x : ℝ) : wave a b x + wave (-a) (-b) x = 0 := by
+  rw [same_frequency]
+  simp [wave]</pre></details><p><strong>Exercise.</strong> Prove that complex multiplication multiplies squared lengths.</p><details><summary>Hint</summary><p>Watch the two products containing all four coordinates.</p></details><details><summary>Worked solution</summary><p>Expand both squared components of the product. The mixed
+terms −2abcd and 2abcd cancel. The four remaining terms are the
+distributive expansion of (a² + b²)(c² + d²).</p></details><details class="lean" id="proof-product_size"><summary>Lean 4 &nbsp; · &nbsp; product_size</summary><pre>theorem product_size (a b c d : ℝ) :
+    (a*c - b*d)^2 + (a*d + b*c)^2 = (a^2 + b^2) * (c^2 + d^2) := by
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c3">Continue →</a></footer></section><section id="c3"><small>Chapter 03</small><h2>Resistors, coils and differentiation</h2><p class="scope"><strong>Scope.</strong> Impedance is the complex multiplier taking a current phasor
+to a voltage phasor. A resistor obeys v = Ri with R in ohms. An ideal
+inductor obeys v = L di/dt with L in henries. Series elements carry a
+common current and their voltages add. We study sinusoidal steady state.</p><p><strong>Lemma.</strong> A quarter turn preserves squared length.</p><p><strong>Proof.</strong> Squaring erases the sign change and the two squares simply
+exchange order.</p><details class="lean" id="proof-turn"><summary>Lean 4 &nbsp; · &nbsp; turn</summary><pre>lemma turn (a b : ℝ) : (-b)^2 + a^2 = a^2 + b^2 := by
+  ring</pre></details><p><strong>Theorem.</strong> Differentiating the signal with coordinates (a,b) at
+angular frequency ω produces coordinates (−ωb, ωa). A coil therefore
+multiplies current by jωL.</p><p><strong>Proof.</strong> The inner angle ωt has derivative ω. The chain rule changes
+cosine to negative sine and sine to cosine, both multiplied by ω.
+Collect the cosine coefficient and the negative sine coefficient.
+The coil law scales these coordinates by L.</p><details class="lean" id="proof-wave_rate"><summary>Lean 4 &nbsp; · &nbsp; wave_rate</summary><pre>theorem wave_rate (a b ω t : ℝ) :
+    HasDerivAt (fun s =&gt; wave a b (ω*s)) (wave (-ω*b) (ω*a) (ω*t)) t := by
+  have h := (hasDerivAt_id&#x27; t).const_mul ω
+  unfold wave
+  convert (h.cos.const_mul a).sub (h.sin.const_mul b) using 1
+  ring</pre></details><p><strong>Example.</strong> At 200 rad/s a 25 mH coil carries the phasor (2,0) A.
+Find the imaginary coordinate of its voltage.</p><details><summary>Worked solution</summary><p>Convert millihenries to henries by division by a thousand.
+The inductive reactance ωL is 5 Ω. Its product with 2 A is 10 V.</p></details><details class="lean" id="proof-coil_reading"><summary>Lean 4 &nbsp; · &nbsp; coil_reading</summary><pre>theorem coil_reading : (200 : ℝ) * (25 / 1000) * 2 = 10 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> Show that a series resistor and coil give squared voltage
+(R² + (ωL)²) times squared current.</p><details><summary>Hint</summary><p>Replace the pair of devices by the multiplier (R,ωL).</p></details><details><summary>Worked solution</summary><p>Add (Ra,Rb) and (−ωLb,ωLa). The result is the complex
+product of (R,ωL) with (a,b). Apply the product identity from Chapter 2.</p></details><details class="lean" id="proof-rl_size"><summary>Lean 4 &nbsp; · &nbsp; rl_size</summary><pre>theorem rl_size (R ω L a b : ℝ) :
+    (R*a - ω*L*b)^2 + (R*b + ω*L*a)^2 = (R^2 + (ω*L)^2) * (a^2 + b^2) :=
+  product_size R (ω*L) a b</pre></details><footer><a href="#contents">Contents</a><a href="#c4">Continue →</a></footer></section><section id="c4"><small>Chapter 04</small><h2>Capacitors and the inverse turn</h2><p class="scope"><strong>Scope.</strong> An ideal capacitor has current i = C dv/dt where C is
+capacitance in farads. Write k = ωC. The current coordinates for a
+voltage (u,v) are (−kv,ku). To express voltage in terms of current,
+we must invert this operation. We require k ≠ 0 and exclude any
+constant voltage offset from the phasor.</p><p><strong>Lemma.</strong> Two quarter turns give the negative of the original pair.</p><p><strong>Proof.</strong> Apply the rule (u,v) ↦ (−v,u) once more to (−v,u).
+Both coordinates now have their signs reversed.</p><details class="lean" id="proof-half_turn"><summary>Lean 4 &nbsp; · &nbsp; half_turn</summary><pre>lemma half_turn (u v : ℝ) :
+    let j : ℝ × ℝ → ℝ × ℝ := fun z =&gt; (-z.2,z.1)
+    j (j (u,v)) = (-u,-v) := by
+  rfl</pre></details><p><strong>Theorem.</strong> Current coordinates (a,b) uniquely determine the
+capacitor voltage as (b/k,−a/k).</p><p><strong>Proof.</strong> From a = −kv and b = ku divide each equation by k.
+Conversely, multiplying the proposed coordinates by k and turning them
+recovers a and b. This gives existence as well as uniqueness.</p><details class="lean" id="proof-capacitor_inverse"><summary>Lean 4 &nbsp; · &nbsp; capacitor_inverse</summary><pre>theorem capacitor_inverse (k u v a b : ℝ) (hk : k ≠ 0) :
+    (a = -k*v ∧ b = k*u) ↔ (u = b/k ∧ v = -a/k) := by
+  rw [eq_div_iff hk, eq_div_iff hk]
+  constructor &lt;;&gt; rintro ⟨h,g⟩ &lt;;&gt; constructor &lt;;&gt; linarith</pre></details><p><strong>Example.</strong> At 1000 rad/s the capacitance is 100 μF. Current
+coordinates are (3,0) A. Find the voltage pair in volts.</p><details><summary>Worked solution</summary><p>The product ωC equals 1/10. Divide zero and −3 by
+this value to obtain (0,−30).</p></details><details class="lean" id="proof-capacitor_reading"><summary>Lean 4 &nbsp; · &nbsp; capacitor_reading</summary><pre>theorem capacitor_reading :
+    (0 : ℝ)/(1000 * (100 / 1000000)) = 0 ∧
+    (-3 : ℝ)/(1000 * (100 / 1000000)) = -30 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> Diagnose the failure of the inverse formula at k = 0.</p><details><summary>Hint</summary><p>Test zero current with two different voltage pairs.</p></details><details><summary>Worked solution</summary><p>Every voltage pair produces zero current. The two
+distinct choices (0,0) and (1,0) are explicit witnesses. A DC offset
+cannot be inferred from a capacitor current alone.</p></details><details class="lean" id="proof-lost_offset"><summary>Lean 4 &nbsp; · &nbsp; lost_offset</summary><pre>theorem lost_offset :
+    ∃ u v : ℝ, u ≠ v ∧ 0 * u = 0 * v ∧ -(0 : ℝ)*0 = 0 := by
+  exact ⟨0, 1, by norm_num, by norm_num, by norm_num⟩</pre></details><footer><a href="#contents">Contents</a><a href="#c5">Continue →</a></footer></section><section id="c5"><small>Chapter 05</small><h2>Series impedance and parallel admittance</h2><p class="scope"><strong>Scope.</strong> Series impedances add because a common current passes through
+each element. In parallel the voltage is common. The convenient multiplier
+is now admittance Y, which takes voltage to current. Write Y = (G,B),
+where conductance G and susceptance B are in siemens. A finite inverse
+requires a nonzero impedance.</p><p><strong>Lemma.</strong> An impedance (R,X) with positive squared length D = R² + X²
+has reciprocal (R/D, −X/D).</p><p><strong>Proof.</strong> Multiply the two pairs. The real part is D divided by D.
+In the imaginary part the two terms RX/D cancel. The product (1,0)
+acts as the identity.</p><details class="lean" id="proof-inverse_pair"><summary>Lean 4 &nbsp; · &nbsp; inverse_pair</summary><pre>lemma inverse_pair (R X D : ℝ) (hd : D = R^2 + X^2) (h : 0 &lt; D) :
+    R*(R/D) - X*(-X/D) = 1 ∧ R*(-X/D) + X*(R/D) = 0 := by
+  constructor
+  · field_simp
+    nlinarith
+  · ring</pre></details><p><strong>Theorem.</strong> Branch admittances (G,B) and (H,K) in parallel give
+total admittance (G + H,B + K).</p><p><strong>Proof.</strong> Calculate each branch current using the common voltage (u,v).
+Add real coordinates and imaginary coordinates separately. Distribute in
+reverse to read off the coefficients of u and v.</p><details class="lean" id="proof-parallel_admittance"><summary>Lean 4 &nbsp; · &nbsp; parallel_admittance</summary><pre>theorem parallel_admittance (G B H K u v : ℝ) :
+    (G*u - B*v) + (H*u - K*v) = (G+H)*u - (B+K)*v ∧
+    (G*v + B*u) + (H*v + K*u) = (G+H)*v + (B+K)*u := by
+  constructor &lt;;&gt; ring</pre></details><p><strong>Example.</strong> Find the admittance in siemens of the impedance (3,4) Ω.</p><details><summary>Worked solution</summary><p>The squared length is 25. Conjugate the impedance by
+reversing the imaginary coordinate. Division by 25 gives (3/25,−4/25).
+Multiplication checks both coordinates.</p></details><details class="lean" id="proof-admittance_reading"><summary>Lean 4 &nbsp; · &nbsp; admittance_reading</summary><pre>theorem admittance_reading :
+    (3 : ℝ)*(3/25) - 4*(-4/25) = 1 ∧ (3 : ℝ)*(-4/25) + 4*(3/25) = 0 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> Connect a branch of impedance (R,X) in parallel with a
+capacitor of susceptance B. Find B to make the input current purely
+real for a real nonzero voltage u. Let D be the positive squared impedance.</p><details><summary>Hint</summary><p>The first branch contributes −X/D siemens to susceptance.</p></details><details><summary>Worked solution</summary><p>With voltage (u,0), imaginary current is (B − X/D)u.
+Since u is nonzero, this vanishes exactly when B = X/D. A positive
+capacitor at positive frequency can realize this choice when X is positive.</p></details><details class="lean" id="proof-parallel_tuning"><summary>Lean 4 &nbsp; · &nbsp; parallel_tuning</summary><pre>theorem parallel_tuning (u X D B : ℝ) (hu : u ≠ 0) :
+    (B - X/D)*u = 0 ↔ B = X/D := by
+  simp [mul_eq_zero, hu, sub_eq_zero]</pre></details><footer><a href="#contents">Contents</a><a href="#c6">Continue →</a></footer></section><section id="c6"><small>Chapter 06</small><h2>Resonance as an optimization problem</h2><p class="scope"><strong>Scope.</strong> A series resistance R, inductance L and capacitance C have
+net reactance X = ωL − 1/(ωC). Fix the applied voltage magnitude.
+Current squared is then voltage squared divided by R² + X². The
+following results identify the maximum and the half-power criterion.</p><p><strong>Lemma.</strong> When ω and C are positive, cancellation of the reactances
+is equivalent to ω²LC = 1.</p><p><strong>Proof.</strong> Move the capacitive term to the right and multiply through by
+ωC. This product is positive, so division reverses the step exactly.
+Reorder the factors to obtain the stated condition.</p><details class="lean" id="proof-series_tuning"><summary>Lean 4 &nbsp; · &nbsp; series_tuning</summary><pre>lemma series_tuning (ω L C : ℝ) (hw : 0 &lt; ω) (hc : 0 &lt; C) :
+    ω*L - 1/(ω*C) = 0 ↔ ω^2*L*C = 1 := by
+  rw [sub_eq_zero, eq_div_iff (mul_pos hw hc).ne&#x27;]
+  ring_nf</pre></details><p><strong>Theorem.</strong> For positive resistance and nonnegative squared voltage S,
+the squared current is at most S/R². The bound is attained at X = 0.</p><p><strong>Proof.</strong> The denominator gains the nonnegative quantity X². Both
+denominators are positive. After cross multiplication the difference
+between the two sides is SX², which is nonnegative. Putting X = 0
+in the original expression yields the bound.</p><details class="lean" id="proof-resonance_peak"><summary>Lean 4 &nbsp; · &nbsp; resonance_peak</summary><pre>theorem resonance_peak (R X S : ℝ) (hr : 0 &lt; R) (hs : 0 ≤ S) :
+    S/(R^2 + X^2) ≤ S/R^2 ∧ S/(R^2 + (0 : ℝ)^2) = S/R^2 := by
+  constructor
+  · exact div_le_div_of_nonneg_left hs (by positivity) (le_add_of_nonneg_right (sq_nonneg X))
+  · simp</pre></details><p><strong>Example.</strong> Let L = 20 mH and C = 50 μF. Check the proposed resonance
+at 1000 rad/s.</p><details><summary>Worked solution</summary><p>The product LC in SI units is one millionth. The square
+of 1000 is one million, giving a product of one and zero net reactance.</p></details><details class="lean" id="proof-tuned_pair"><summary>Lean 4 &nbsp; · &nbsp; tuned_pair</summary><pre>theorem tuned_pair :
+    (1000 : ℝ) * (20 / 1000) - 1/(1000*(50/1000000)) = 0 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> At fixed positive resistance, power dissipated in R is
+proportional to current squared. Show that the fraction R²/(R² + X²)
+of resonant power equals one half precisely when X² = R².</p><details><summary>Hint</summary><p>Cross multiply using the positive denominator.</p></details><details><summary>Worked solution</summary><p>Twice R² must equal R² + X². Subtraction gives equality of
+the squares. Adding R² back gives the reverse implication.</p></details><details class="lean" id="proof-half_power"><summary>Lean 4 &nbsp; · &nbsp; half_power</summary><pre>theorem half_power (R X : ℝ) (hr : 0 &lt; R) :
+    R^2/(R^2 + X^2) = 1/2 ↔ X^2 = R^2 := by
+  rw [div_eq_div_iff (by positivity) (by norm_num : (2 : ℝ) ≠ 0)]
+  constructor &lt;;&gt; intro h &lt;;&gt; linarith</pre></details><footer><a href="#contents">Contents</a><a href="#c7">Continue →</a></footer></section><section id="c7"><small>Chapter 07</small><h2>A four-sample spectrum</h2><p class="scope"><strong>Scope.</strong> Distinct frequencies do not share a single rotating frame.
+Instead, look at four evenly spaced samples from one repeating pattern.
+The constant mode is (1,1,1,1), the cosine and sine modes are (1,0,−1,0)
+and (0,1,0,−1), and the fastest alternating mode is (1,−1,1,−1).
+We can reconstruct any four real readings as a sum of these modes.
+This model concerns the samples alone. Faster waves can agree on them.</p><p><strong>Lemma.</strong> The difference of opposite samples recovers twice the
+corresponding fundamental coordinate.</p><p><strong>Proof.</strong> Constant and alternating terms agree at opposite indices.
+Subtraction removes both, leaving a coefficient minus its negative.</p><details class="lean" id="proof-recover_pair"><summary>Lean 4 &nbsp; · &nbsp; recover_pair</summary><pre>lemma recover_pair (m a b h : ℝ) :
+    (m+a+h) - (m-a+h) = 2*a ∧ (m+b-h) - (m-b-h) = 2*b := by
+  constructor &lt;;&gt; ring</pre></details><p><strong>Theorem.</strong> For readings w,x,y,z choose their average m, the two
+half-differences a,b and the alternating average h. The mode sum returns
+every reading exactly.</p><p><strong>Proof.</strong> The sum m + h equals (w + y)/2, while m − h equals (x + z)/2.
+Adding and subtracting a from the first average returns w and y.
+Doing the same with b and the second average returns x and z.</p><details class="lean" id="proof-synthesis"><summary>Lean 4 &nbsp; · &nbsp; synthesis</summary><pre>theorem synthesis (w x y z : ℝ) :
+    let m := (w+x+y+z)/4
+    let a := (w-y)/2
+    let b := (x-z)/2
+    let h := (w-x+y-z)/4
+    m+a+h = w ∧ m+b-h = x ∧ m-a+h = y ∧ m-b-h = z := by
+  dsimp
+  refine ⟨?_,?_,?_,?_⟩ &lt;;&gt; ring</pre></details><p><strong>Example.</strong> The sample record (3,1,−1,1) has average one, cosine
+coefficient two and no sine or alternating part.</p><details><summary>Worked solution</summary><p>The sum is four. The opposite differences are four and
+zero. Alternately subtracting and adding the samples gives zero.</p></details><details class="lean" id="proof-four_point_record"><summary>Lean 4 &nbsp; · &nbsp; four_point_record</summary><pre>theorem four_point_record :
+    ((3 : ℝ)+1-1+1)/4 = 1 ∧ ((3 : ℝ)-(-1))/2 = 2 ∧
+    ((1 : ℝ)-1)/2 = 0 ∧ ((3 : ℝ)-1-1-1)/4 = 0 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> Derive a mean-square formula from the four spectral
+coefficients. Which coefficients carry a factor one half?</p><details><summary>Hint</summary><p>Pair the samples at opposite indices before expanding.</p></details><details><summary>Worked solution</summary><p>The first pair contributes 2(m + h)² + 2a². The other
+contributes 2(m − h)² + 2b². Adding cancels the mh terms. Dividing
+by four leaves m² and h² in full and half of a² + b².</p></details><details class="lean" id="proof-four_point_energy"><summary>Lean 4 &nbsp; · &nbsp; four_point_energy</summary><pre>theorem four_point_energy (m a b h : ℝ) :
+    ((m+a+h)^2 + (m+b-h)^2 + (m-a+h)^2 + (m-b-h)^2)/4 =
+      m^2 + h^2 + (a^2 + b^2)/2 := by
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c8">Continue →</a></footer></section><section id="c8"><small>Chapter 08</small><h2>Two outputs of one filter</h2><p class="scope"><strong>Scope.</strong> Let x = ωRC. In a series RC network the input voltage is
+(1,x) times the capacitor voltage in complex notation, meaning the
+multiplier has real coordinate 1 and imaginary coordinate x. This follows
+from i = C dv/dt and the resistor law. The squared gain to the capacitor
+is 1/(1 + x²). The resistor receives squared gain x²/(1 + x²).</p><p><strong>Lemma.</strong> The two squared gains add to one.</p><p><strong>Proof.</strong> Add the fractions over the common denominator. The numerator
+equals the denominator and the denominator is at least one. This is a
+statement about quadrature voltages, with no assumption of equal loads.</p><details class="lean" id="proof-complementary"><summary>Lean 4 &nbsp; · &nbsp; complementary</summary><pre>lemma complementary (x : ℝ) : 1/(1+x^2) + x^2/(1+x^2) = 1 := by
+  rw [← add_div, div_self (by positivity : (1 : ℝ) + x^2 ≠ 0)]</pre></details><p><strong>Theorem.</strong> On the nonnegative frequency axis the capacitor squared
+gain strictly decreases as x increases.</p><p><strong>Proof.</strong> If y &gt; x ≥ 0 then y² − x² = (y − x)(y + x) is positive.
+Adding one preserves order. Taking reciprocals of these positive
+numbers reverses the strict inequality.</p><details class="lean" id="proof-low_pass"><summary>Lean 4 &nbsp; · &nbsp; low_pass</summary><pre>theorem low_pass (x y : ℝ) (hx : 0 ≤ x) (hxy : x &lt; y) :
+    1/(1+y^2) &lt; 1/(1+x^2) := by
+  apply one_div_lt_one_div_of_lt (by positivity)
+  nlinarith [mul_pos (sub_pos.mpr hxy) (by linarith : 0 &lt; y+x)]</pre></details><p><strong>Example.</strong> For R = 2000 Ω and C = 1 μF, check the squared gain at
+500 rad/s.</p><details><summary>Worked solution</summary><p>The time constant RC is 0.002 seconds. Angular frequency
+times the time constant equals one, giving squared gain one half.</p></details><details class="lean" id="proof-filter_corner"><summary>Lean 4 &nbsp; · &nbsp; filter_corner</summary><pre>theorem filter_corner :
+    (1 : ℝ)/(1+(500*2000*(1/1000000))^2) = 1/2 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> Two ideal isolated stages each have the same x. The
+first takes the resistor output and the second the capacitor output.
+Prove that the squared gain x²/(1 + x²)² cannot exceed one quarter.</p><details><summary>Hint</summary><p>Compare 4x² to the square of 1 + x².</p></details><details><summary>Worked solution</summary><p>The difference is (1 − x²)², hence nonnegative.
+Division by the positive denominator proves the bound. At x = 1
+the square vanishes, giving a band-pass maximum.</p></details><details class="lean" id="proof-cascade"><summary>Lean 4 &nbsp; · &nbsp; cascade</summary><pre>theorem cascade (x : ℝ) :
+    x^2/(1+x^2)^2 ≤ 1/4 ∧ (1 : ℝ)^2/(1+1^2)^2 = 1/4 := by
+  constructor
+  · rw [div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) &lt; 4)]
+    nlinarith [sq_nonneg (1-x^2)]
+  · norm_num</pre></details><footer><a href="#contents">Contents</a><a href="#c9">Continue →</a></footer></section><section id="c9"><small>Chapter 09</small><h2>Ideal transformers and reflected loads</h2><p class="scope"><strong>Scope.</strong> Let n be primary turns divided by secondary turns. Use primary
+current entering the device and secondary current leaving it. Both
+voltages are measured from like winding ends. For the ideal lossless
+model the primary voltage u is n times the secondary voltage v and the
+secondary current j is n times the primary current i. Begin with scalar
+instantaneous values and then use in-phase RMS coordinates for resistive
+loads. Leakage, losses and saturation are outside this model.</p><p><strong>Lemma.</strong> The instantaneous power supplied at the primary equals the
+power delivered by the secondary.</p><p><strong>Proof.</strong> Substitute u = nv on the input side and j = ni on the output
+side. Both expressions become nvi.</p><details class="lean" id="proof-ideal_power"><summary>Lean 4 &nbsp; · &nbsp; ideal_power</summary><pre>lemma ideal_power (u v i j n : ℝ) (hu : u = n*v) (hj : j = n*i) : u*i = v*j := by
+  rw [hu,hj]
+  ring</pre></details><p><strong>Theorem.</strong> A load of resistance r on the secondary appears as n²r
+on the primary.</p><p><strong>Proof.</strong> The secondary voltage equals rj. Substituting j = ni gives
+rni. The primary voltage is n times this number, giving u = n²ri.
+No division by current is needed, so the law includes the zero reading.</p><details class="lean" id="proof-reflected_load"><summary>Lean 4 &nbsp; · &nbsp; reflected_load</summary><pre>theorem reflected_load (u v i j n r : ℝ)
+    (hu : u = n*v) (hj : j = n*i) (hr : v = r*j) : u = n^2*r*i := by
+  rw [hu,hr,hj]
+  ring</pre></details><p><strong>Example.</strong> What load does an amplifier see through a transformer
+with n = 5 driving an 8 Ω speaker model?</p><details><summary>Worked solution</summary><p>The squared ratio is 25. Multiplying 8 Ω by 25 gives
+200 Ω. The model treats the speaker as a pure resistance.</p></details><details class="lean" id="proof-speaker_load"><summary>Lean 4 &nbsp; · &nbsp; speaker_load</summary><pre>theorem speaker_load : (5 : ℝ)^2 * 8 = 200 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> Two ideal transformers of ratios m and n occur in
+succession. With a final load r, express its reflected resistance
+using a single ratio. What happens when mn = 1?</p><details><summary>Hint</summary><p>Reflect the resistance through the last device first.</p></details><details><summary>Worked solution</summary><p>The last primary sees n²r and the first sees m²(n²r).
+Regroup these factors to obtain (mn)²r. Unit total ratio restores r.</p></details><details class="lean" id="proof-winding_cascade"><summary>Lean 4 &nbsp; · &nbsp; winding_cascade</summary><pre>theorem winding_cascade (m n r : ℝ) :
+    m^2*(n^2*r) = (m*n)^2*r ∧ (m*n = 1 → m^2*(n^2*r) = r) := by
+  have h : m^2*(n^2*r) = (m*n)^2*r := by ring
+  refine ⟨h, fun hmn =&gt; ?_⟩
+  rw [h,hmn]
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c10">Continue →</a></footer></section><section id="c10"><small>Chapter 10</small><h2>Balanced three-phase geometry</h2><p class="scope"><strong>Scope.</strong> At one instant represent a rotating wave by coordinates
+(a,b). Project onto three unit axes separated by a third of a turn.
+Their directions are (1,0), (−1/2,s) and (−1/2,−s) with s² = 3/4.
+The three readings are a, −a/2 + sb and −a/2 − sb. In a star
+connection one end of each branch meets the same neutral point.
+In a delta connection each branch lies between two lines.</p><p><strong>Lemma.</strong> Three balanced phase currents need no neutral return current.</p><p><strong>Proof.</strong> Adding the last two currents cancels the b terms. Their sum
+is −a, exactly the negative of the first current.</p><details class="lean" id="proof-neutral"><summary>Lean 4 &nbsp; · &nbsp; neutral</summary><pre>lemma neutral (a b s : ℝ) : a + (-a/2 + s*b) + (-a/2 - s*b) = 0 := by
+  ring</pre></details><p><strong>Theorem.</strong> The sum of the three squared readings equals three halves
+of a² + b². For a rotating vector of fixed length feeding equal positive
+resistances, this gives constant total dissipation after division by
+the common resistance.</p><p><strong>Proof.</strong> The mixed terms between a and b cancel between the second
+and third squares. The remaining a terms add to 3a²/2. The b terms
+give 2s²b², which is 3b²/2 by the axis condition.</p><details class="lean" id="proof-phase_square"><summary>Lean 4 &nbsp; · &nbsp; phase_square</summary><pre>theorem phase_square (a b s : ℝ) (hs : s^2 = 3/4) :
+    a^2 + (-a/2 + s*b)^2 + (-a/2 - s*b)^2 = 3/2*(a^2+b^2) := by
+  have h := congrArg (fun y : ℝ =&gt; y * b^2) hs
+  linarith</pre></details><p><strong>Example.</strong> A common harmonic contributes 2 A to each line at one
+instant. Find its neutral contribution in the return direction.</p><details><summary>Worked solution</summary><p>Equal contributions have the same sign. Adding the three
+readings gives 6 A even if the balanced fundamental cancels.</p></details><details class="lean" id="proof-common_mode"><summary>Lean 4 &nbsp; · &nbsp; common_mode</summary><pre>theorem common_mode (a b s : ℝ) :
+    (a+2) + (-a/2 + s*b+2) + (-a/2 - s*b+2) = 6 := by
+  ring</pre></details><p><strong>Exercise.</strong> Two line-to-neutral phasors are (A,0) and (−A/2,sA).
+Find the squared magnitude of the voltage between these lines.</p><details><summary>Hint</summary><p>Form a difference vector before squaring.</p></details><details><summary>Worked solution</summary><p>The vector between the lines has coordinates (3A/2,−sA).
+Its squared length is (9/4 + 3/4)A² = 3A². The phase magnitude
+squared is A². This explains the factor of three in squared voltage.</p></details><details class="lean" id="proof-line_voltage"><summary>Lean 4 &nbsp; · &nbsp; line_voltage</summary><pre>theorem line_voltage (A s : ℝ) (hs : s^2 = 3/4) :
+    (A - (-A/2))^2 + (0-s*A)^2 = 3*A^2 := by
+  have h := congrArg (fun y : ℝ =&gt; y * A^2) hs
+  linarith</pre></details><footer><a href="#contents">Contents</a><a href="#c11">Continue →</a></footer></section><section id="c11"><small>Chapter 11</small><h2>Power and its quadrature component</h2><p class="scope"><strong>Scope.</strong> A pair (u,v) now denotes RMS voltage coefficients. Its
+instantaneous signal has coefficients (ku,kv), with positive k satisfying
+k² = 2. Use the same convention for current (a,b). Define active power
+P = ua + vb in watts, reactive power Q = va − ub in vars and apparent
+power S as the product of RMS lengths in volt-amperes. The power factor
+is P/S when S is positive. The convention makes Q positive for an
+inductive load at positive frequency.</p><p><strong>Lemma.</strong> Mean instantaneous power at four quarter-turn samples
+starting at phase zero equals P.</p><p><strong>Proof.</strong> The voltage samples are ku, −kv, −ku and kv. The paired
+current samples have the same pattern with a,b. Two products equal
+k²ua and two equal k²vb. Substitution of k² = 2 gives the result.</p><details class="lean" id="proof-active_mean"><summary>Lean 4 &nbsp; · &nbsp; active_mean</summary><pre>lemma active_mean (k u v a b : ℝ) (hk : k^2 = 2) :
+    ((k*u)*(k*a) + (-k*v)*(-k*b) + (-k*u)*(-k*a) + (k*v)*(k*b))/4 =
+      u*a + v*b := by
+  have h := congrArg (fun y : ℝ =&gt; y*(u*a+v*b)) hk
+  linarith</pre></details><p><strong>Theorem.</strong> Active and reactive powers satisfy P² + Q² = S².</p><p><strong>Proof.</strong> Complex multiplication of voltage by the conjugate current
+(a,−b) gives (P,Q). Its squared length is the product of the two
+squared lengths. Equivalently, expand directly and cancel the mixed
+terms of opposite sign.</p><details class="lean" id="proof-power_triangle"><summary>Lean 4 &nbsp; · &nbsp; power_triangle</summary><pre>theorem power_triangle (u v a b : ℝ) :
+    (u*a + v*b)^2 + (v*a - u*b)^2 = (u^2+v^2)*(a^2+b^2) := by
+  ring</pre></details><p><strong>Example.</strong> A 100 V reference phasor (100,0) supplies current (4,−3) A.
+Find the active and reactive power and the power factor.</p><details><summary>Worked solution</summary><p>The coordinates give P = 400 W and Q = 300 var.
+The current has length five, so S = 500 VA. The ratio is four fifths.</p></details><details class="lean" id="proof-power_reading"><summary>Lean 4 &nbsp; · &nbsp; power_reading</summary><pre>theorem power_reading :
+    (100 : ℝ)*4 + 0*(-3) = 400 ∧ (0 : ℝ)*4 - 100*(-3) = 300 ∧
+    ((100 : ℝ)^2 + 0^2)*(4^2+(-3)^2) = 500^2 ∧ (400 : ℝ)/500 = 4/5 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> At a real supply voltage a load draws (a,b). An ideal
+shunt adds purely imaginary current c. For which c is the squared
+supply current minimal?</p><details><summary>Hint</summary><p>Regard a² as a fixed part of the objective.</p></details><details><summary>Worked solution</summary><p>The variable part (b + c)² is nonnegative and vanishes
+exactly at c = −b. This value therefore attains the lower bound a²
+and is its unique minimizer.</p></details><details class="lean" id="proof-compensation"><summary>Lean 4 &nbsp; · &nbsp; compensation</summary><pre>theorem compensation (a b c : ℝ) :
+    a^2 ≤ a^2 + (b+c)^2 ∧ (a^2 + (b+c)^2 = a^2 ↔ c = -b) := by
+  refine ⟨le_add_of_nonneg_right (sq_nonneg _), ?_⟩
+  constructor
+  · intro h
+    have hz : b+c = 0 := sq_eq_zero_iff.mp (by linarith)
+    linarith
+  · intro h
+    rw [h]
+    ring</pre></details><footer><a href="#contents">Contents</a><a href="#c12">Continue →</a></footer></section><section id="c12"><small>Chapter 12</small><h2>Phase, power and bridge measurements</h2><p class="scope"><strong>Scope.</strong> A meter maps a sequence of readings to a number. Its meaning
+depends on that map. The signed mean, the mean square, and the mean of
+simultaneous voltage-current products answer different questions.
+A null bridge instead compares complex voltage fractions by detecting
+when their difference is zero.</p><p><strong>Lemma.</strong> A time delay d in a tone of frequency f shifts the argument
+back by 2πfd radians.</p><p><strong>Proof.</strong> Substitute t − d for t and distribute multiplication by 2πf.
+The term independent of t is the phase change.</p><details class="lean" id="proof-delay"><summary>Lean 4 &nbsp; · &nbsp; delay</summary><pre>lemma delay (f t d : ℝ) :
+    2*Real.pi*f*(t-d) = 2*Real.pi*f*t - 2*Real.pi*f*d := by
+  ring</pre></details><p><strong>Theorem.</strong> With four evenly spaced readings u,v,−u,−v, the mean
+square exceeds the square of the signed mean whenever u is nonzero.</p><p><strong>Proof.</strong> The signed mean vanishes. Two copies of u² contribute a
+strictly positive amount and the two copies of v² are nonnegative.
+Positive division by four preserves strictness.</p><details class="lean" id="proof-meter_distinction"><summary>Lean 4 &nbsp; · &nbsp; meter_distinction</summary><pre>theorem meter_distinction (u v : ℝ) (hu : u ≠ 0) :
+    ((u+v+(-u)+(-v))/4)^2 &lt; (u^2+v^2+(-u)^2+(-v)^2)/4 := by
+  rw [paired_mean]
+  nlinarith [sq_pos_of_ne_zero hu, sq_nonneg v]</pre></details><p><strong>Example.</strong> Simultaneous samples are (2,1), (0,3), (−2,−1) and
+(0,−3) in volts and amperes. Compute the mean power.</p><details><summary>Worked solution</summary><p>Multiply before averaging. Only the first and third
+products contribute, each two watts. Their total divided by four is
+one watt even though the signed means of both records vanish.</p></details><details class="lean" id="proof-wattmeter"><summary>Lean 4 &nbsp; · &nbsp; wattmeter</summary><pre>theorem wattmeter :
+    ((2 : ℝ)*1 + 0*3 + (-2)*(-1) + 0*(-3))/4 = 1 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> Let a,b and c,d be complex impedances in two series arms.
+Assume their sums are nonzero. Characterize equal middle-node voltage
+fractions by an equation free of division.</p><details><summary>Hint</summary><p>Cross multiply b/(a + b) = d/(c + d).</p></details><details><summary>Worked solution</summary><p>The left product becomes bc + bd. The right product
+becomes da + db. The common bd term cancels, leaving bc = ad.
+Nonzero arm sums ensure the argument works in both directions.</p></details><details class="lean" id="proof-ac_bridge"><summary>Lean 4 &nbsp; · &nbsp; ac_bridge</summary><pre>theorem ac_bridge (a b c d : ℂ) (h : a+b ≠ 0) (g : c+d ≠ 0) :
+    b/(a+b) = d/(c+d) ↔ b*c = a*d := by
+  rw [div_eq_div_iff h g, mul_add, mul_add, mul_comm d b, mul_comm d a]
+  constructor
+  · intro heq
+    exact add_right_cancel heq
+  · intro heq
+    rw [heq]</pre></details><footer><a href="#contents">Contents</a><a href="#c13">Continue →</a></footer></section><section id="c13"><small>Chapter 13</small><h2>Rotation and induction</h2><p class="scope"><strong>Scope.</strong> In a machine with p pole pairs, one mechanical revolution
+of the field corresponds to p electrical cycles. The synchronous speed
+N in revolutions per minute satisfies pN = 60f at frequency f hertz.
+For an induction rotor of speed n, slip is (N − n)/N. In the idealized
+air-gap model rotor heating is the slip fraction of transferred power.
+We make no torque or startup assumptions.</p><p><strong>Lemma.</strong> The electrical frequency of the rotating field determines
+its mechanical speed when p is positive.</p><p><strong>Proof.</strong> There are 60f electrical cycles per minute. Divide the
+balance pN = 60f by the positive number of pole pairs.</p><details class="lean" id="proof-synchronous"><summary>Lean 4 &nbsp; · &nbsp; synchronous</summary><pre>lemma synchronous (p N f : ℝ) (hp : 0 &lt; p) (h : p*N = 60*f) : N = 60*f/p := by
+  rw [eq_div_iff hp.ne&#x27;, mul_comm N]
+  exact h</pre></details><p><strong>Theorem.</strong> For positive synchronous speed, a rotor between rest
+and synchronous speed has slip between zero and one, inclusive.</p><p><strong>Proof.</strong> The speed gap is nonnegative because n ≤ N. It is at most
+N because n ≥ 0. Divide both comparisons by the positive N.</p><details class="lean" id="proof-slip_range"><summary>Lean 4 &nbsp; · &nbsp; slip_range</summary><pre>theorem slip_range (N n : ℝ) (h : 0 &lt; N) (hn : 0 ≤ n) (hs : n ≤ N) :
+    0 ≤ (N-n)/N ∧ (N-n)/N ≤ 1 := by
+  exact ⟨div_nonneg (sub_nonneg.mpr hs) h.le, (div_le_one h).mpr (sub_le_self N hn)⟩</pre></details><p><strong>Example.</strong> A 50 Hz machine with two pole pairs runs at 1440 rpm.
+Calculate the synchronous speed and the slip.</p><details><summary>Worked solution</summary><p>Divide 3000 cycles per minute by two. The speed gap is
+60 rpm, which is 4 percent of 1500 rpm.</p></details><details class="lean" id="proof-rotor_reading"><summary>Lean 4 &nbsp; · &nbsp; rotor_reading</summary><pre>theorem rotor_reading :
+    (60 : ℝ)*50/2 = 1500 ∧ ((1500 : ℝ)-1440)/1500 = 4/100 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> Express the converted mechanical power in terms of air-gap
+power A and the speed ratio n/N, given the heating model.</p><details><summary>Hint</summary><p>Subtract the heating term from A before introducing friction.</p></details><details><summary>Worked solution</summary><p>Express A as AN/N and subtract A(N − n)/N.
+The terms AN cancel and the numerator becomes An. This converted power
+still includes any power subsequently consumed by mechanical losses.</p></details><details class="lean" id="proof-converted"><summary>Lean 4 &nbsp; · &nbsp; converted</summary><pre>theorem converted (A N n : ℝ) (h : 0 &lt; N) :
+    A - A*((N-n)/N) = A*(n/N) := by
+  field_simp
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c14">Continue →</a></footer></section><section id="c14"><small>Chapter 14</small><h2>A cable with a finite travel time</h2><p class="scope"><strong>Scope.</strong> A uniform lossless line has positive real characteristic
+impedance Z. At a resistive termination R let f denote incident voltage
+and b reflected voltage. The total voltage is f + b. Current toward
+the load is (f − b)/Z because the reflected wave travels backward.
+With a single frequency and real termination we may use real amplitudes
+here. Complex loads would require a complex coefficient.</p><p><strong>Lemma.</strong> The load equation implies (R + Z)b = (R − Z)f.</p><p><strong>Proof.</strong> Substitute the total voltage and current into the load law.
+Multiplication by Z gives Zf + Zb = Rf − Rb. Collect terms carrying b
+on one side and terms carrying f on the other.</p><details class="lean" id="proof-wave_balance"><summary>Lean 4 &nbsp; · &nbsp; wave_balance</summary><pre>lemma wave_balance (R Z f b : ℝ) (hz : 0 &lt; Z)
+    (load : f+b = R*((f-b)/Z)) : (R+Z)*b = (R-Z)*f := by
+  have h := congrArg (fun x : ℝ =&gt; x*Z) load
+  rw [mul_assoc, div_mul_cancel₀ _ hz.ne&#x27;] at h
+  linarith</pre></details><p><strong>Theorem.</strong> For a passive resistive load the reflected voltage equals
+the incident voltage times (R − Z)/(R + Z). Matching R to Z eliminates
+the reflection for any incident voltage.</p><p><strong>Proof.</strong> Since R ≥ 0 and Z &gt; 0, the sum R + Z cannot vanish.
+Divide the balance by that sum. At a match its numerator is zero,
+which forces the reflected amplitude to vanish.</p><details class="lean" id="proof-reflection"><summary>Lean 4 &nbsp; · &nbsp; reflection</summary><pre>theorem reflection (R Z f b : ℝ) (hr : 0 ≤ R) (hz : 0 &lt; Z)
+    (load : f+b = R*((f-b)/Z)) :
+    b = (R-Z)/(R+Z)*f ∧ (R = Z → b = 0) := by
+  have h := wave_balance R Z f b hz load
+  have g : b = (R-Z)/(R+Z)*f := by
+    rw [div_mul_eq_mul_div, eq_div_iff (by positivity : R+Z ≠ 0), mul_comm b]
+    exact h
+  refine ⟨g, fun hm =&gt; ?_⟩
+  rw [g,hm]
+  simp</pre></details><p><strong>Example.</strong> A 50 Ω cable ends in a 75 Ω load. Find the reflected
+voltage for a 10 V incident wave.</p><details><summary>Worked solution</summary><p>The load difference is 25 Ω and the sum 125 Ω.
+One fifth of the incident amplitude returns, giving a positive 2 V.</p></details><details class="lean" id="proof-cable_reading"><summary>Lean 4 &nbsp; · &nbsp; cable_reading</summary><pre>theorem cable_reading : ((75 : ℝ)-50)/(75+50)*10 = 2 := by
+  norm_num</pre></details><p><strong>Exercise.</strong> Incident and reflected wave powers on the same line are
+proportional to their squared RMS amplitudes. Show that the fraction
+of incident power left after reflection is 4RZ/(R + Z)².</p><details><summary>Hint</summary><p>Use one minus the square of the reflection coefficient.</p></details><details><summary>Worked solution</summary><p>Put the two terms over (R + Z)². The difference of
+the squared sum and squared difference leaves 4RZ. In particular
+the expression covers a short circuit R = 0 without dividing by R.</p></details><details class="lean" id="proof-delivered_fraction"><summary>Lean 4 &nbsp; · &nbsp; delivered_fraction</summary><pre>theorem delivered_fraction (R Z : ℝ) (hr : 0 ≤ R) (hz : 0 &lt; Z) :
+    1 - ((R-Z)/(R+Z))^2 = 4*R*Z/(R+Z)^2 := by
+  have h : R+Z ≠ 0 := by positivity
+  field_simp
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#index">Continue →</a></footer></section><section class="index" id="index"><h2>Index of results</h2><input placeholder="Filter by declaration" aria-label="Filter by declaration" id="query"><p><a href="#proof-ac_bridge">ac_bridge</a> <a href="#proof-active_mean">active_mean</a> <a href="#proof-admittance_reading">admittance_reading</a> <a href="#proof-cable_reading">cable_reading</a> <a href="#proof-capacitor_inverse">capacitor_inverse</a> <a href="#proof-capacitor_reading">capacitor_reading</a> <a href="#proof-cascade">cascade</a> <a href="#proof-coil_reading">coil_reading</a> <a href="#proof-common_mode">common_mode</a> <a href="#proof-compensation">compensation</a> <a href="#proof-complementary">complementary</a> <a href="#proof-converted">converted</a> <a href="#proof-delay">delay</a> <a href="#proof-delivered_fraction">delivered_fraction</a> <a href="#proof-filter_corner">filter_corner</a> <a href="#proof-four_point_energy">four_point_energy</a> <a href="#proof-four_point_record">four_point_record</a> <a href="#proof-half_power">half_power</a> <a href="#proof-half_turn">half_turn</a> <a href="#proof-ideal_power">ideal_power</a> <a href="#proof-inverse_pair">inverse_pair</a> <a href="#proof-line_voltage">line_voltage</a> <a href="#proof-lost_offset">lost_offset</a> <a href="#proof-low_pass">low_pass</a> <a href="#proof-meter_distinction">meter_distinction</a> <a href="#proof-missed_signal">missed_signal</a> <a href="#proof-neutral">neutral</a> <a href="#proof-opposite">opposite</a> <a href="#proof-paired_mean">paired_mean</a> <a href="#proof-parallel_admittance">parallel_admittance</a> <a href="#proof-parallel_tuning">parallel_tuning</a> <a href="#proof-phase_square">phase_square</a> <a href="#proof-polar_form">polar_form</a> <a href="#proof-power_reading">power_reading</a> <a href="#proof-power_triangle">power_triangle</a> <a href="#proof-product_size">product_size</a> <a href="#proof-quarter_mean">quarter_mean</a> <a href="#proof-recover_pair">recover_pair</a> <a href="#proof-reflected_load">reflected_load</a> <a href="#proof-reflection">reflection</a> <a href="#proof-resonance_peak">resonance_peak</a> <a href="#proof-rl_size">rl_size</a> <a href="#proof-rotor_reading">rotor_reading</a> <a href="#proof-same_frequency">same_frequency</a> <a href="#proof-series_tuning">series_tuning</a> <a href="#proof-slip_range">slip_range</a> <a href="#proof-speaker_load">speaker_load</a> <a href="#proof-synchronous">synchronous</a> <a href="#proof-synthesis">synthesis</a> <a href="#proof-ten_volt_peak">ten_volt_peak</a> <a href="#proof-tuned_pair">tuned_pair</a> <a href="#proof-turn">turn</a> <a href="#proof-wattmeter">wattmeter</a> <a href="#proof-wave_balance">wave_balance</a> <a href="#proof-wave_rate">wave_rate</a> <a href="#proof-winding_cascade">winding_cascade</a> </p></section><section id="verification"><h2>Verification</h2><p>Lean 4.36.0 checked every named result below. The audit allows only propext, Classical.choice and Quot.sound. The per-declaration record identifies the subset used.</p><p>Physical assumptions are explicit inputs. Lean checks the stated consequences within each model. Open the record for declaration names, line numbers and foundational dependencies.</p><pre>lake env python verify.py AlternatingCurrent</pre><a href="Verification.md">Verification record</a> · <a href="AlternatingCurrent.lean">Lean source</a> · <a href="#contents">Contents</a></section><script>
+const details=document.querySelectorAll("details"),btn=document.querySelector("#toggle");
+function show(v){details.forEach(x=>x.open=v);btn.textContent=(v?"Collapse":"Expand")+" all solutions and proofs"}
+btn.onclick=()=>show(!Array.from(details).every(x=>x.open));
+document.querySelector("#query").oninput=e=>document.querySelectorAll(".index a").forEach(a=>a.style.display=a.textContent.toLowerCase().includes(e.target.value.toLowerCase())?"":"none");
+function jump(){const x=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(x&&x.tagName==="DETAILS")x.open=true}
+window.addEventListener("hashchange",jump);jump();
+window.addEventListener("beforeprint",()=>show(true));
+</script></main></body></html>

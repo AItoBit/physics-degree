@@ -1,0 +1,445 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Differential Equations</title><style>*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#152e40;font:18px/1.65 Georgia,Cambria,serif}header{background:#122f3b;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}a{color:#006763;text-underline-offset:4px}header a,header small{color:#def6ea}small,summary,nav,button,figcaption,footer,strong,aside,input,label{font:600 .9rem/1.52 system-ui,sans-serif}small{color:#b14425;letter-spacing:.14em;text-transform:uppercase}main{width:min(850px,90%);margin:3rem auto}h1,h2{font-weight:normal;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(2.7rem,7vw,4.6rem);margin:.35em 0}h2{font-size:clamp(2rem,5vw,3rem);margin:.3em 0 .75em}strong{color:#055d57;font-size:1rem}section{border-top:2px solid #217366;margin:3em 0;padding-top:2em;scroll-margin-top:1rem}figure{margin:2.4em 0}svg{display:block;width:100%}figcaption{font-weight:400;color:#435965;margin:.9em auto;max-width:72ch}nav{background:#ecf1ec;border-radius:7px;padding:1.4em}nav a{display:block;padding:.35em}aside{margin:1rem 0;color:#365261}aside a{display:inline-block;padding:.15em .5em;margin:2px;border-radius:4px;background:#e2ece4;text-decoration:none}details{margin:1em 0 1.4em;background:white;border:1px solid #d2dfd8;border-radius:6px}summary{padding:12px 17px;cursor:pointer;overflow-wrap:anywhere;color:#12504b}details p{padding:0 1em}pre{overflow:auto;background:#132d3b;color:#f6f6eb;border-radius:5px;padding:20px;font:14px/1.58 Consolas,monospace;tab-size:2}details pre{margin:0}code{overflow-wrap:anywhere;font-size:.9em}button,input{border:1px solid #a4bfb9;background:white;color:#144c45;padding:.5em;border-radius:5px;max-width:100%}button{cursor:pointer}footer{border-top:1px solid #ced9d5;padding:16px 0;display:flex;justify-content:space-between;gap:12px}article{border-top:1px solid #c2d3ce;padding-top:1.2rem;margin-top:1.5rem}article a{font:600 .86rem system-ui,sans-serif}.index a{display:inline-block;margin:4px 10px 4px 0;overflow-wrap:anywhere;font:14px/1.45 Consolas,monospace}.scope{padding:14px 19px;border-left:4px solid #bf5423;background:#f8efe3}p{overflow-wrap:break-word}a:focus-visible,summary:focus-visible{outline:3px solid #b54021}@media print{section{break-before:page}header,button,input,footer{display:none}details,figure{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:none;color:black;font-size:10pt}main{width:100%}}</style></head><body><header><small>Physics degree &nbsp; / &nbsp; Year 2</small><a href="../../../index.html">All volumes</a></header><main><small>Volume 05 &nbsp; / &nbsp; 13 chapters · 52 named results</small><h1>Differential Equations</h1><p>A detector gives a reading and a rate of change. How much of tomorrow&#x27;s
+signal do they determine? We will turn that question into a succession
+of precise problems, ranging from a single drift rate to a temperature
+field. Along the way we distinguish finding a candidate, verifying the
+equation, fitting data and proving uniqueness.</p><p><strong>Reading routes.</strong> Read Chapters 1 and 2 first. For computations, continue
+through 3 and 4, then try the series workshop. For vibrations, follow
+5 through 7 and compare the wave chapter. For diffusion, study the spatial
+modes before the heat and transform chapters.</p><p><strong>Tools.</strong> Time, positions and parameters are real numbers unless an index
+is a natural number, beginning at zero. A prime denotes the derivative.
+In Lean, HasDerivAt y v t means that the difference quotient
+(y(t+h)−y(t))/h tends to v as nonzero h tends to zero. We use the product
+rule (fg)′ = f′g + fg′ and chain rule (f ∘ g)′ = (f′ ∘ g)g′. A derivative
+value at a given point is unique. The functions exp, sin and cos have
+derivatives exp, cos and −sin. Angles are measured in radians.</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 255" role="img" aria-label="Decay with y′ = −y and y(0) = 1. The exact curve is continuous. Euler values at intervals of one half follow the broken line and fall below the curve."><rect width="690" height="255" rx="12" fill="#edf3ee"/><path d="M85 19V209H626" stroke="#829a9c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/><path d="M85 35.00 L90 40.14 L95 45.13 L100 49.98 L105 54.68 L110 59.24 L115 63.66 L120 67.96 L125 72.13 L130 76.17 L135 80.10 L140 83.91 L145 87.60 L150 91.19 L155 94.67 L160 98.05 L165 101.33 L170 104.51 L175 107.60 L180 110.60 L185 113.51 L190 116.33 L195 119.07 L200 121.73 L205 124.31 L210 126.81 L215 129.24 L220 131.59 L225 133.88 L230 136.10 L235 138.26 L240 140.35 L245 142.38 L250 144.35 L255 146.26 L260 148.11 L265 149.91 L270 151.66 L275 153.35 L280 155.00 L285 156.59 L290 158.14 L295 159.64 L300 161.10 L305 162.52 L310 163.89 L315 165.23 L320 166.52 L325 167.77 L330 168.99 L335 170.18 L340 171.32 L345 172.44 L350 173.52 L355 174.57 L360 175.58 L365 176.57 L370 177.53 L375 178.46 L380 179.36 L385 180.24 L390 181.09 L395 181.91 L400 182.71 L405 183.49 L410 184.24 L415 184.98 L420 185.69 L425 186.38 L430 187.04 L435 187.69 L440 188.32 L445 188.93 L450 189.53 L455 190.10 L460 190.66 L465 191.20 L470 191.73 L475 192.24 L480 192.73 L485 193.22 L490 193.68 L495 194.13 L500 194.57 L505 195.00 L510 195.41 L515 195.82 L520 196.20 L525 196.58 L530 196.95 L535 197.31 L540 197.65 L545 197.99 L550 198.31 L555 198.63 L560 198.94 L565 199.23 L570 199.52 L575 199.80 L580 200.07 L585 200.34" stroke="#14565b" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/><path d="M85.00 35.00 L168.33 122.00 L251.67 165.50 L335.00 187.25 L418.33 198.12 L501.67 203.56 L585.00 206.28" stroke="#ba4528" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><circle cx="85.0" cy="35.0" r="4.5" fill="#c14c29"/><circle cx="168.33333333333331" cy="122.0" r="4.5" fill="#c14c29"/><circle cx="251.66666666666666" cy="165.5" r="4.5" fill="#c14c29"/><circle cx="335.0" cy="187.25" r="4.5" fill="#c14c29"/><circle cx="418.3333333333333" cy="198.125" r="4.5" fill="#c14c29"/><circle cx="501.6666666666667" cy="203.5625" r="4.5" fill="#c14c29"/><circle cx="585.0" cy="206.28125" r="4.5" fill="#c14c29"/><text x="85.0" y="233" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">0</text><text x="251.66666666666666" y="233" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">1</text><text x="418.3333333333333" y="233" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">2</text><text x="585.0" y="233" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">3</text><text x="62" y="40" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">1</text><text x="635" y="232" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">t</text><text x="440" y="51" text-anchor="middle" fill="#123c4a" font-family="Arial,sans-serif" font-size="18">exp(−t)</text><text x="441" y="80" text-anchor="middle" fill="#ba4528" font-family="Arial,sans-serif" font-size="18">Euler  ·  h = ½</text></svg><figcaption>Decay with y′ = −y and y(0) = 1. The exact curve is continuous. Euler values at intervals of one half follow the broken line and fall below the curve.</figcaption></figure><aside>Dynamical systems &nbsp; <a href="#c1">1</a><a href="#c2">2</a><a href="#c3">3</a><a href="#c4">4</a><a href="#c5">5</a><a href="#c6">6</a><a href="#c7">7</a></aside><aside>Modes and boundary data &nbsp; <a href="#c1">1</a><a href="#c2">2</a><a href="#c5">5</a><a href="#c7">7</a><a href="#c8">8</a><a href="#c9">9</a><a href="#c10">10</a></aside><nav id="contents"><small>Contents</small><a href="#c1">1. Data, drift and uniqueness</a><a href="#c2">2. A rate proportional to the reading</a><a href="#c3">3. Equilibria and nonlinear saturation</a><a href="#c4">4. Euler steps and numerical stability</a><a href="#c5">5. The free oscillator</a><a href="#c6">6. External driving and resonance</a><a href="#c7">7. Two linked reservoirs</a><a href="#c8">8. Boundary data and sine modes</a><a href="#c9">9. A cooling rod</a><a href="#c10">10. Travelling signals</a><a href="#c11">11. The Laplace transform</a><a href="#c12">12. Series coefficients as a recurrence</a><a href="#c13">13. Nonlinear motion around a circle</a><a href="#index">Index of results</a><a href="#verification">Verification</a></nav><p><button id="toggle">Expand all solutions and proofs</button></p><section id="c1"><small>Chapter 01</small><h2>Data, drift and uniqueness</h2><p>An ordinary differential equation constrains a function of one variable
+and its derivatives. Its order is the highest derivative that occurs.
+An initial condition specifies a reading at a chosen time. A solution
+must satisfy both requirements on the stated domain.</p><p class="scope"><strong>Scope.</strong> On the entire real line we study y′ = v with constant drift v.
+The mean value theorem used below says that the secant slope between
+two distinct points equals an intermediate derivative for a function
+continuous on that closed interval and differentiable inside.</p><p><strong>Lemma.</strong> The derivative of b + vt is v at every t.</p><p><strong>Proof.</strong> The identity has derivative one. Scale by v and add the
+constant b, whose derivative is zero. The resulting rate is v.</p><details class="lean" id="proof-drift"><summary>Lean 4 &nbsp; · &nbsp; drift</summary><pre>lemma drift (b v t : ℝ) : HasDerivAt (fun s : ℝ =&gt; b + v*s) v t := by
+  simpa using ((hasDerivAt_id&#x27; t).const_mul v).const_add b</pre></details><p><strong>Theorem.</strong> A differentiable function with derivative zero everywhere
+has the same value at every pair of times.</p><p><strong>Proof.</strong> Equal times give the same value directly. For distinct times
+the mean value theorem gives a secant slope of zero. Multiplying by
+the nonzero time difference makes the change in value zero.</p><details class="lean" id="proof-conserved"><summary>Lean 4 &nbsp; · &nbsp; conserved</summary><pre>theorem conserved (u : ℝ → ℝ) (h : ∀ t, HasDerivAt u 0 t) (a b : ℝ) :
+    u a = u b :=
+  is_const_of_deriv_eq_zero (fun t =&gt; (h t).differentiableAt)
+    (fun t =&gt; (h t).deriv) a b</pre></details><p><strong>Example.</strong> A cart at position 7 moves at velocity −2 for three time
+units. Confirm its rate and final position.</p><p><strong>Proof.</strong> In the drift formula use b = 7 and v = −2. The displacement
+is −6, so the final coordinate is 1.</p><details class="lean" id="proof-cart"><summary>Lean 4 &nbsp; · &nbsp; cart</summary><pre>theorem cart : (∀ t : ℝ, HasDerivAt (fun s : ℝ =&gt; 7 + (-2)*s) (-2) t) ∧
+    (7 : ℝ) + (-2)*3 = 1 := by
+  exact ⟨drift 7 (-2), by norm_num⟩</pre></details><p><strong>Exercise.</strong> Prove that every solution of y′ = v with value b at time a
+has the form b + v(t−a).</p><details><summary>Hint</summary><p>Find a quantity whose derivative is zero.</p></details><details><summary>Worked solution</summary><p>Subtract vt from the unknown function. The two rates
+cancel. The difference at time t equals its value b−va at time a.
+Adding vt to both sides gives the formula.</p></details><details class="lean" id="proof-unique_drift"><summary>Lean 4 &nbsp; · &nbsp; unique_drift</summary><pre>theorem unique_drift (y : ℝ → ℝ) (v a b : ℝ) (h : ∀ t, HasDerivAt y v t)
+    (ha : y a = b) (t : ℝ) : y t = b + v*(t-a) := by
+  have k (s : ℝ) : HasDerivAt (fun x =&gt; y x - v*x) 0 s := by
+    simpa using! (h s).sub (drift 0 v s)
+  have he : y t - v*t = y a - v*a := conserved _ k t a
+  rw [ha] at he
+  linarith</pre></details><footer><a href="#contents">Contents</a><a href="#c2">Continue →</a></footer></section><section id="c2"><small>Chapter 02</small><h2>A rate proportional to the reading</h2><p>Consider y′ = ky. Positive k describes growth for positive y, while
+negative k gives decay. A first-order linear equation has the form
+y′ + a(t)y = b(t). An integrating factor is a multiplier that turns
+its left side into a single product derivative.</p><p class="scope"><strong>Scope.</strong> The coefficient k is constant. The integrating factor below
+works even for zero initial data and never divides by the unknown y.</p><p><strong>Lemma.</strong> A mode t ↦ exp(kt) has derivative k times itself.</p><p><strong>Proof.</strong> Differentiate the exponent kt to obtain k. The chain rule
+multiplies exp(kt) by k. Commute the factors to place the rate first.</p><details class="lean" id="proof-mode"><summary>Lean 4 &nbsp; · &nbsp; mode</summary><pre>lemma mode (k t : ℝ) :
+    HasDerivAt (fun s : ℝ =&gt; exp (k*s)) (k*exp (k*t)) t := by
+  simpa [mul_comm] using ((hasDerivAt_id&#x27; t).const_mul k).exp</pre></details><p><strong>Theorem.</strong> Every global solution of y′ = ky satisfies
+y(t) = y(0) exp(kt).</p><p><strong>Proof.</strong> Differentiate y(t) exp(−kt). The terms ky(t) exp(−kt)
+and −ky(t) exp(−kt) cancel. The result is constant by Chapter 1,
+hence equals y(0). Since exp(−kt) is the reciprocal of exp(kt),
+multiplication by exp(kt) recovers the solution.</p><details class="lean" id="proof-unique_mode"><summary>Lean 4 &nbsp; · &nbsp; unique_mode</summary><pre>theorem unique_mode (y : ℝ → ℝ) (k : ℝ)
+    (h : ∀ t, HasDerivAt y (k*y t) t) (t : ℝ) : y t = y 0 * exp (k*t) := by
+  have hi (s : ℝ) : HasDerivAt (fun u =&gt; y u * exp (-k*u)) 0 s := by
+    convert (h s).mul (mode (-k) s) using 1
+    ring
+  have he : y t * exp (-k*t) = y 0 * exp (-k*0) := conserved _ hi t 0
+  rw [neg_mul, exp_neg, ← div_eq_mul_inv, mul_zero, exp_zero, mul_one] at he
+  exact (div_eq_iff (exp_pos _).ne&#x27;).mp he</pre></details><p><strong>Example.</strong> An initial amplitude A times exp(kt) indeed solves y′ = ky
+and takes the value A at time zero.</p><p><strong>Proof.</strong> The constant multiplier scales the mode derivative. Regroup
+the factors to give k times the reading. At time zero the exponential is one.</p><details class="lean" id="proof-fit_mode"><summary>Lean 4 &nbsp; · &nbsp; fit_mode</summary><pre>theorem fit_mode (A k : ℝ) :
+    (∀ t, HasDerivAt (fun s : ℝ =&gt; A * exp (k*s)) (k*(A*exp (k*t))) t) ∧
+    A * exp (k*0) = A := by
+  refine ⟨fun t =&gt; ?_, by simp⟩
+  convert (mode k t).const_mul A using 1
+  ring</pre></details><p><strong>Exercise.</strong> A body at temperature y cools towards a constant bath
+temperature b according to y′ = −k(y−b). Recover y at every time.</p><details><summary>Hint</summary><p>Use the difference from the bath as the dependent variable.</p></details><details><summary>Worked solution</summary><p>The difference y−b has the same derivative as y. It
+satisfies the homogeneous equation with coefficient −k, so its initial
+value is multiplied by exp(−kt). Add the bath temperature back.</p></details><details class="lean" id="proof-cooling"><summary>Lean 4 &nbsp; · &nbsp; cooling</summary><pre>theorem cooling (y : ℝ → ℝ) (k b : ℝ)
+    (h : ∀ t, HasDerivAt y (-k*(y t-b)) t) (t : ℝ) :
+    y t = b + (y 0-b)*exp (-k*t) := by
+  have he : y t-b = (y 0-b)*exp (-k*t) :=
+    unique_mode (fun u =&gt; y u - b) (-k) (fun s =&gt; (h s).sub_const b) t
+  linarith</pre></details><footer><a href="#contents">Contents</a><a href="#c3">Continue →</a></footer></section><section id="c3"><small>Chapter 03</small><h2>Equilibria and nonlinear saturation</h2><p>An autonomous equation y′ = F(y) has no explicit dependence on time.
+A root of F produces a constant solution called an equilibrium.
+Normalize a population by its carrying capacity and rescale time to
+obtain the logistic law y′ = y(1−y).</p><p class="scope"><strong>Scope.</strong> We classify the scalar field on all real inputs and build
+a trajectory within the physical interval between zero and one.</p><p><strong>Lemma.</strong> The logistic field vanishes exactly at 0 and 1.</p><p><strong>Proof.</strong> A real product vanishes precisely when a factor does.
+The first factor gives zero, while 1−y = 0 gives one.</p><details class="lean" id="proof-logistic_rest"><summary>Lean 4 &nbsp; · &nbsp; logistic_rest</summary><pre>lemma logistic_rest (y : ℝ) : y*(1-y) = 0 ↔ y = 0 ∨ y = 1 := by
+  rw [mul_eq_zero, sub_eq_zero, eq_comm (a := (1 : ℝ))]</pre></details><p><strong>Theorem.</strong> The function y(t) = 1/(1+exp(−t)) solves the logistic law.</p><p><strong>Proof.</strong> The denominator is strictly positive. Its derivative is
+−exp(−t), so the derivative of the reciprocal is exp(−t)/(1+exp(−t))².
+Subtract the reciprocal from one to get exp(−t)/(1+exp(−t)). Multiplying
+by y gives the same expression as the derivative.</p><details class="lean" id="proof-logistic"><summary>Lean 4 &nbsp; · &nbsp; logistic</summary><pre>theorem logistic (t : ℝ) :
+    HasDerivAt (fun s : ℝ =&gt; (1 + exp (-s))⁻¹)
+      ((1 + exp (-t))⁻¹ * (1 - (1 + exp (-t))⁻¹)) t := by
+  have hp : 0 &lt; 1 + exp (-t) := by positivity
+  have hi : HasDerivAt (fun s : ℝ =&gt; -s) (-1) t := (hasDerivAt_id&#x27; t).neg
+  convert (hi.exp.const_add 1).inv hp.ne&#x27; using 1
+  field_simp
+  ring</pre></details><p><strong>Example.</strong> At time zero our logistic curve has slope one quarter.</p><p><strong>Proof.</strong> The exponential is one there. The population and its
+remaining fraction are both one half, giving one quarter.</p><details class="lean" id="proof-midpoint"><summary>Lean 4 &nbsp; · &nbsp; midpoint</summary><pre>theorem midpoint : HasDerivAt (fun s : ℝ =&gt; (1 + exp (-s))⁻¹) (1/4) 0 := by
+  convert logistic 0 using 1
+  norm_num</pre></details><p><strong>Exercise.</strong> Prove that this midpoint slope is the largest possible
+logistic growth rate and identify all states attaining it.</p><details><summary>Hint</summary><p>Complete a square in y.</p></details><details><summary>Worked solution</summary><p>The difference between 1/4 and y(1−y) is (y−1/2)².
+The square is nonnegative, and it vanishes exactly when y = 1/2.</p></details><details class="lean" id="proof-growth_ceiling"><summary>Lean 4 &nbsp; · &nbsp; growth_ceiling</summary><pre>theorem growth_ceiling (y : ℝ) :
+    y*(1-y) ≤ 1/4 ∧ (y*(1-y) = 1/4 ↔ y = 1/2) := by
+  have h : 1/4 - y*(1-y) = (y - 1/2)^2 := by ring
+  constructor
+  · nlinarith [sq_nonneg (y - 1/2)]
+  · rw [← sub_eq_zero, ← neg_sub (1/4 : ℝ), h, neg_eq_zero]
+    simp [sub_eq_zero]</pre></details><footer><a href="#contents">Contents</a><a href="#c4">Continue →</a></footer></section><section id="c4"><small>Chapter 04</small><h2>Euler steps and numerical stability</h2><p>Euler&#x27;s method advances the state by h times its current slope. For
+y′ = ky this gives the recurrence yₙ₊₁ = (1+hk)yₙ. The amplification
+factor controls how errors propagate, independently of units.</p><p class="scope"><strong>Scope.</strong> Constant time step h and exact arithmetic. The contraction
+criterion concerns a single step and permits equality at the endpoints.</p><pre>noncomputable def step (h k x : ℝ) := x + h*(k*x)</pre><p><strong>Lemma.</strong> One Euler step on the linear field multiplies the state by 1+hk.</p><p><strong>Proof.</strong> Distribute the factor x and associate the product hkx.</p><details class="lean" id="proof-step_factor"><summary>Lean 4 &nbsp; · &nbsp; step_factor</summary><pre>lemma step_factor (h k x : ℝ) : step h k x = (1+h*k)*x := by
+  unfold step
+  ring</pre></details><p><strong>Theorem.</strong> After n Euler steps the amplitude is the initial amplitude
+times the nth power of the amplification factor.</p><p><strong>Proof.</strong> The zeroth power is one. If the formula holds after n steps,
+the next step contributes one additional factor. Multiplication of
+powers increases the exponent to n+1, completing induction.</p><details class="lean" id="proof-steps"><summary>Lean 4 &nbsp; · &nbsp; steps</summary><pre>theorem steps (y : ℕ → ℝ) (h k : ℝ) (hy : ∀ n, y (n+1) = step h k (y n))
+    (n : ℕ) : y n = (1+h*k)^n * y 0 := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    rw [hy, step_factor, ih, pow_succ]
+    ring</pre></details><p><strong>Example.</strong> For y′ = −y, a step of length 3 takes an amplitude 1
+to −2, then to 4.</p><p><strong>Proof.</strong> Each step multiplies by 1−3 = −2. Two such multiplications
+give four and reverse the sign twice.</p><details class="lean" id="proof-unstable"><summary>Lean 4 &nbsp; · &nbsp; unstable</summary><pre>theorem unstable :
+    step 3 (-1) 1 = -2 ∧ step 3 (-1) (step 3 (-1) 1) = 4 := by
+  norm_num [step]</pre></details><p><strong>Workshop.</strong> Determine precisely when a step on the unit decay equation
+does not enlarge the magnitude of any input.</p><details><summary>Hint</summary><p>For necessity test the initial value 1.</p></details><details><summary>Worked solution</summary><p>Testing one requires |1−h| ≤ 1. This is equivalent to
+−1 ≤ 1−h ≤ 1, or 0 ≤ h ≤ 2. Conversely this bound on the factor
+multiplied by the nonnegative input magnitude bounds every output.</p></details><details class="lean" id="proof-stable_window"><summary>Lean 4 &nbsp; · &nbsp; stable_window</summary><pre>theorem stable_window (h : ℝ) :
+    (∀ x, |step h (-1) x| ≤ |x|) ↔ 0 ≤ h ∧ h ≤ 2 := by
+  constructor
+  · intro hs
+    have he := hs 1
+    rw [step_factor, mul_one, abs_one, abs_le] at he
+    constructor &lt;;&gt; linarith
+  · intro hh x
+    rw [step_factor, abs_mul]
+    have hb : |1+h*(-1)| ≤ 1 := abs_le.mpr (by constructor &lt;;&gt; linarith)
+    simpa using mul_le_mul_of_nonneg_right hb (abs_nonneg x)</pre></details><footer><a href="#contents">Contents</a><a href="#c5">Continue →</a></footer></section><section id="c5"><small>Chapter 05</small><h2>The free oscillator</h2><p>A mass attached to a spring experiences a force opposite to displacement.
+Choose units with mass and stiffness one. Introducing velocity v writes
+the second-order equation as a pair of first-order equations x′ = v
+and v′ = −x. A pair of functions satisfying this system is a trajectory.</p><p class="scope"><strong>Scope.</strong> Free motion on the whole line, without damping or forcing.
+Twice the mechanical energy is x² + v².</p><p><strong>Lemma.</strong> If y has derivative a at t then y² has derivative 2y(t)a.</p><p><strong>Proof.</strong> Use the product rule on y times itself. The two summands
+are equal by commutativity and add to twice either summand.</p><details class="lean" id="proof-square_rate"><summary>Lean 4 &nbsp; · &nbsp; square_rate</summary><pre>lemma square_rate (y : ℝ → ℝ) (a t : ℝ) (h : HasDerivAt y a t) :
+    HasDerivAt (fun s =&gt; y s ^ 2) (2*y t*a) t := by
+  have hsq : HasDerivAt (fun s =&gt; y s ^ 2) (a*y t+y t*a) t := by
+    simpa only [sq] using! h.mul h
+  rw [show 2*y t*a = a*y t+y t*a by ring]
+  exact hsq</pre></details><p><strong>Theorem.</strong> Twice the energy of a free oscillator is constant.</p><p><strong>Proof.</strong> Differentiate the displacement square and the velocity square.
+The rates 2xv and −2vx cancel. Chapter 1 makes their sum constant.</p><details class="lean" id="proof-energy"><summary>Lean 4 &nbsp; · &nbsp; energy</summary><pre>theorem energy (x v : ℝ → ℝ) (hx : ∀ t, HasDerivAt x (v t) t)
+    (hv : ∀ t, HasDerivAt v (-x t) t) (a b : ℝ) :
+    x a ^ 2 + v a ^ 2 = x b ^ 2 + v b ^ 2 := by
+  apply conserved (fun t =&gt; x t ^ 2 + v t ^ 2) _ a b
+  intro t
+  convert (square_rate _ _ _ (hx t)).add (square_rate _ _ _ (hv t)) using 1
+  ring</pre></details><p><strong>Example.</strong> The pair sin t and cos t solves the oscillator system and
+has twice-energy one.</p><p><strong>Proof.</strong> Differentiating sine gives cosine. Differentiating cosine
+gives negative sine. At zero the pair is (0,1), and conservation extends
+the sum of squares there to all times.</p><details class="lean" id="proof-orbit"><summary>Lean 4 &nbsp; · &nbsp; orbit</summary><pre>theorem orbit (t : ℝ) : HasDerivAt sin (cos t) t ∧
+    HasDerivAt cos (-sin t) t ∧ sin t ^ 2 + cos t ^ 2 = 1 := by
+  exact ⟨hasDerivAt_sin t, hasDerivAt_cos t,
+    sin_sq_add_cos_sq t⟩</pre></details><p><strong>Exercise.</strong> Prove that two free motions agreeing in position and
+velocity at a single time are identical.</p><details><summary>Hint</summary><p>Consider the energy of the difference.</p></details><details><summary>Worked solution</summary><p>Subtracting the equations shows that the differences
+also form a free oscillator. Their initial sum of squares is zero.
+Conservation keeps this sum zero. Both squares are nonnegative, so
+each difference vanishes at every time.</p></details><details class="lean" id="proof-oscillator_unique"><summary>Lean 4 &nbsp; · &nbsp; oscillator_unique</summary><pre>theorem oscillator_unique (x v y w : ℝ → ℝ) (a : ℝ)
+    (hx : ∀ t, HasDerivAt x (v t) t) (hv : ∀ t, HasDerivAt v (-x t) t)
+    (hy : ∀ t, HasDerivAt y (w t) t) (hw : ∀ t, HasDerivAt w (-y t) t)
+    (h : x a = y a) (k : v a = w a) (t : ℝ) : x t = y t ∧ v t = w t := by
+  have he := energy (x-y) (v-w) (fun u =&gt; (hx u).sub (hy u))
+    (fun u =&gt; by simpa [Pi.sub_apply, sub_eq_add_neg, add_comm] using! (hv u).sub (hw u)) t a
+  simp only [Pi.sub_apply, h, k, sub_self, zero_pow (by decide : 2 ≠ 0), add_zero] at he
+  constructor &lt;;&gt; nlinarith [sq_nonneg (x t-y t), sq_nonneg (v t-w t)]</pre></details><footer><a href="#contents">Contents</a><a href="#c6">Continue →</a></footer></section><section id="c6"><small>Chapter 06</small><h2>External driving and resonance</h2><p>A force cos(ωt) changes the velocity equation to v′ = −x + cos(ωt).
+When the drive frequency equals the free frequency, a bounded periodic
+trial can fail even though the forcing itself remains bounded.</p><p class="scope"><strong>Scope.</strong> Unit mass and stiffness, zero damping. We test a single
+cosine mode away from resonance and construct an exact resonant response.</p><p><strong>Lemma.</strong> A displacement A cos(ωt) has velocity −Aω sin(ωt).</p><p><strong>Proof.</strong> Differentiate the cosine and multiply by the inner rate ω
+and by the outer amplitude A. Regroup the three factors.</p><details class="lean" id="proof-driven_speed"><summary>Lean 4 &nbsp; · &nbsp; driven_speed</summary><pre>lemma driven_speed (A ω t : ℝ) :
+    HasDerivAt (fun u =&gt; A*cos (ω*u)) (-A*ω*sin (ω*t)) t := by
+  convert (((hasDerivAt_id&#x27; t).const_mul ω).cos).const_mul A using 1
+  ring</pre></details><p><strong>Theorem.</strong> For ω² different from one, A = 1/(1−ω²) makes this velocity
+satisfy the forced acceleration equation.</p><p><strong>Proof.</strong> Differentiating the velocity gives −Aω² cos(ωt).
+Adding the displacement leaves A(1−ω²) cos(ωt). The nonzero denominator
+allows cancellation, giving the desired forcing.</p><details class="lean" id="proof-forced"><summary>Lean 4 &nbsp; · &nbsp; forced</summary><pre>theorem forced (A ω t : ℝ) (ho : 1-ω^2 ≠ 0) (ha : A = 1/(1-ω^2)) :
+    HasDerivAt (fun u =&gt; -A*ω*sin (ω*u)) (-(A*cos (ω*t))+cos (ω*t)) t := by
+  convert (((hasDerivAt_id&#x27; t).const_mul ω).sin).const_mul (-A*ω) using 1
+  rw [ha]
+  field_simp
+  ring</pre></details><p><strong>Example.</strong> At ω = 1 no constant amplitude can satisfy the matching
+condition A(1−ω²) = 1.</p><p><strong>Proof.</strong> The left side vanishes for every A. This rules out the
+single cosine trial and leaves open another form of solution.</p><details class="lean" id="proof-failed_trial"><summary>Lean 4 &nbsp; · &nbsp; failed_trial</summary><pre>theorem failed_trial (A : ℝ) : A*(1-(1:ℝ)^2) ≠ 1 := by
+  norm_num</pre></details><p><strong>Workshop.</strong> At resonance verify x(t) = t sin(t)/2 and its velocity
+v(t) = (sin t + t cos t)/2, starting from rest at the origin.</p><details><summary>Hint</summary><p>The derivative of the factor t contributes an extra term.</p></details><details><summary>Worked solution</summary><p>The product rule gives the claimed velocity. In its
+derivative, the two cosine terms combine into cos t and the remaining
+term is −t sin(t)/2. This is the required acceleration. Evaluating
+the two functions at zero gives the zero initial conditions.</p></details><details class="lean" id="proof-resonant"><summary>Lean 4 &nbsp; · &nbsp; resonant</summary><pre>theorem resonant (t : ℝ) :
+    HasDerivAt (fun u =&gt; u*sin u/2) ((sin t + t*cos t)/2) t ∧
+    HasDerivAt (fun u =&gt; (sin u + u*cos u)/2) (-(t*sin t/2)+cos t) t ∧
+    0*sin 0/2 = 0 ∧ (sin 0 + 0*cos 0)/2 = 0 := by
+  refine ⟨?_, ?_, by simp, by simp⟩
+  · convert ((hasDerivAt_id&#x27; t).mul (hasDerivAt_sin t)).div_const 2 using 1
+    ring
+  · convert ((hasDerivAt_sin t).add ((hasDerivAt_id&#x27; t).mul
+      (hasDerivAt_cos t))).div_const 2 using 1
+    ring</pre></details><footer><a href="#contents">Contents</a><a href="#c7">Continue →</a></footer></section><section id="c7"><small>Chapter 07</small><h2>Two linked reservoirs</h2><p>Suppose the exchange rate between two well-mixed reservoirs is k times
+their concentration difference. With equal volumes and no external
+exchange the rates are x′ = k(y−x) and y′ = k(x−y). A mode is a
+combination of the readings satisfying its own scalar equation.</p><p class="scope"><strong>Scope.</strong> The algebra holds for any real coefficient. For physical
+exchange take k positive. Add and subtract the readings to separate modes.</p><p><strong>Lemma.</strong> The total x+y is conserved.</p><p><strong>Proof.</strong> Add the two rates. Each outflow appears as an equal inflow
+to the other chamber, leaving zero. Apply the constant-rate theorem.</p><details class="lean" id="proof-total"><summary>Lean 4 &nbsp; · &nbsp; total</summary><pre>lemma total (x y : ℝ → ℝ) (k : ℝ)
+    (hx : ∀ t, HasDerivAt x (k*(y t-x t)) t)
+    (hy : ∀ t, HasDerivAt y (k*(x t-y t)) t) (t : ℝ) :
+    x t+y t = x 0+y 0 := by
+  apply conserved (x+y) _ t 0
+  intro u
+  convert (hx u).add (hy u) using 1
+  ring</pre></details><p><strong>Theorem.</strong> The concentration difference evolves as a mode of rate −2k.</p><p><strong>Proof.</strong> Subtract the two equations. The difference derivative is
+−2k times the difference itself. The integrating-factor theorem recovers
+the exact exponential time dependence.</p><details class="lean" id="proof-contrast"><summary>Lean 4 &nbsp; · &nbsp; contrast</summary><pre>theorem contrast (x y : ℝ → ℝ) (k : ℝ)
+    (hx : ∀ t, HasDerivAt x (k*(y t-x t)) t)
+    (hy : ∀ t, HasDerivAt y (k*(x t-y t)) t) (t : ℝ) :
+    x t-y t = (x 0-y 0)*exp (-2*k*t) := by
+  apply unique_mode (x-y) (-2*k) _ t
+  intro u
+  simp only [Pi.sub_apply]
+  convert (hx u).sub (hy u) using 1
+  ring</pre></details><p><strong>Example.</strong> Two equal initial concentrations remain equal.</p><p><strong>Proof.</strong> The initial contrast vanishes. Multiplication by any
+exponential leaves zero, so subtraction of the readings gives zero.</p><details class="lean" id="proof-balanced"><summary>Lean 4 &nbsp; · &nbsp; balanced</summary><pre>theorem balanced (x y : ℝ → ℝ) (k : ℝ)
+    (hx : ∀ t, HasDerivAt x (k*(y t-x t)) t)
+    (hy : ∀ t, HasDerivAt y (k*(x t-y t)) t) (h : x 0 = y 0) (t : ℝ) :
+    x t = y t := by
+  simpa [h, sub_eq_zero] using contrast x y k hx hy t</pre></details><p><strong>Exercise.</strong> Reconstruct the first reading from both initial readings.</p><details><summary>Hint</summary><p>Add the total and contrast equations.</p></details><details><summary>Worked solution</summary><p>Their sum cancels y(t), leaving 2x(t). Replace the total
+by its initial value and the contrast by its decaying mode. Divide by two.</p></details><details class="lean" id="proof-first_tank"><summary>Lean 4 &nbsp; · &nbsp; first_tank</summary><pre>theorem first_tank (x y : ℝ → ℝ) (k : ℝ)
+    (hx : ∀ t, HasDerivAt x (k*(y t-x t)) t)
+    (hy : ∀ t, HasDerivAt y (k*(x t-y t)) t) (t : ℝ) :
+    x t = (x 0+y 0 + (x 0-y 0)*exp (-2*k*t))/2 := by
+  linarith [total x y k hx hy t, contrast x y k hx hy t]</pre></details><footer><a href="#contents">Contents</a><a href="#c8">Continue →</a></footer></section><section id="c8"><small>Chapter 08</small><h2>Boundary data and sine modes</h2><p>A boundary value problem prescribes data at separated positions.
+For a string on [0,π] with fixed ends we seek spatial profiles X
+satisfying −X″ = λX and X(0) = X(π) = 0. A nonzero such profile
+is an eigenfunction and λ its eigenvalue. Fourier methods build
+spatial approximations by adding weighted profiles.</p><p class="scope"><strong>Scope.</strong> We construct the sine family and prove a coefficient
+recovery identity for two modes. Completeness of infinite expansions
+lies outside the finite calculation.</p><p><strong>Lemma.</strong> The derivative of sin(nx) is n cos(nx).</p><p><strong>Proof.</strong> The inner linear function has derivative n. Apply the chain
+rule and commute the factors.</p><details class="lean" id="proof-sine_rate"><summary>Lean 4 &nbsp; · &nbsp; sine_rate</summary><pre>lemma sine_rate (n x : ℝ) :
+    HasDerivAt (fun u =&gt; sin (n*u)) (n*cos (n*x)) x := by
+  convert ((hasDerivAt_id&#x27; x).const_mul n).sin using 1
+  ring</pre></details><p><strong>Theorem.</strong> The sine mode has second derivative −n² sin(nx). For
+natural n it vanishes at both endpoints.</p><p><strong>Proof.</strong> Differentiate the first derivative using the cosine rule.
+Each differentiation contributes a factor n. At zero the angle
+is zero. At π the angle is an integer multiple of π whose sine
+vanishes by repeated application of the angle-addition formula.</p><details class="lean" id="proof-sine_mode"><summary>Lean 4 &nbsp; · &nbsp; sine_mode</summary><pre>theorem sine_mode (n : ℕ) (x : ℝ) :
+    HasDerivAt (fun u =&gt; (n:ℝ)*cos (n*u)) (-(n:ℝ)^2*sin (n*x)) x ∧
+    sin ((n:ℝ)*0) = 0 ∧ sin ((n:ℝ)*π) = 0 := by
+  refine ⟨?_, by simp, Real.sin_nat_mul_pi n⟩
+  convert (((hasDerivAt_id&#x27; x).const_mul (n:ℝ)).cos).const_mul (n:ℝ) using 1
+  ring</pre></details><p><strong>Example.</strong> The first mode has value one at the midpoint while the
+second mode vanishes there.</p><p><strong>Proof.</strong> The two arguments are π/2 and π, giving one and zero.</p><details class="lean" id="proof-node"><summary>Lean 4 &nbsp; · &nbsp; node</summary><pre>theorem node : sin (π/2) = 1 ∧ sin (2*(π/2)) = 0 := by
+  rw [show 2*(π/2) = π by ring]
+  exact ⟨sin_pi_div_two, sin_pi⟩</pre></details><p><strong>Exercise.</strong> A profile consists of A sin x + B sin(2x). What does
+the midpoint reading tell us about A?</p><details><summary>Hint</summary><p>Use the node calculation before solving for any coefficients.</p></details><details><summary>Worked solution</summary><p>At the midpoint the first basis signal becomes one and
+the second zero. The weighted sum reduces to A. The reading is
+insensitive to B.</p></details><details class="lean" id="proof-read_mode"><summary>Lean 4 &nbsp; · &nbsp; read_mode</summary><pre>theorem read_mode (A B : ℝ) : A*sin (π/2)+B*sin (2*(π/2)) = A := by
+  rw [node.1, node.2]
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c9">Continue →</a></footer></section><section id="c9"><small>Chapter 09</small><h2>A cooling rod</h2><p>A partial differential equation relates rates in several variables.
+Write u(t,x) for the temperature relative to a fixed bath. The heat
+equation uₜ = κuₓₓ balances the temporal rate with spatial curvature.
+Here a subscript indicates the variable differentiated while the
+other is held fixed. Choosing a single sine shape turns the evolution
+into an ordinary equation for its amplitude.</p><p class="scope"><strong>Scope.</strong> We verify one classical solution on a rod with zero endpoint
+data. A physical diffusivity κ is positive, though the identities hold
+for every real κ. Time evolution for the physical model begins at zero.</p><pre>noncomputable def heat (κ t x : ℝ) := exp (-κ*t) * sin x</pre><p><strong>Lemma.</strong> The temperature rate at fixed x equals −κ times the temperature.</p><p><strong>Proof.</strong> The spatial factor is constant in time. Differentiate the
+decaying mode of rate −κ and multiply by that factor.</p><details class="lean" id="proof-heat_time"><summary>Lean 4 &nbsp; · &nbsp; heat_time</summary><pre>lemma heat_time (κ t x : ℝ) :
+    HasDerivAt (fun u =&gt; heat κ u x) (-κ * heat κ t x) t := by
+  unfold heat
+  convert (mode (-κ) t).mul_const (sin x) using 1
+  ring</pre></details><p><strong>Theorem.</strong> The field satisfies the heat equation pointwise.</p><p><strong>Proof.</strong> At fixed time the spatial derivative is exp(−κt) cos x.
+Another derivative gives −exp(−κt) sin x. Multiplying this curvature
+by κ gives the temporal derivative in the preceding lemma.</p><details class="lean" id="proof-heat_equation"><summary>Lean 4 &nbsp; · &nbsp; heat_equation</summary><pre>theorem heat_equation (κ t x : ℝ) :
+    HasDerivAt (fun u =&gt; heat κ u x)
+      (κ * deriv (deriv (heat κ t)) x) t := by
+  have dx : deriv (heat κ t) = fun s =&gt; exp (-κ*t) * cos s := by
+    funext s
+    exact ((hasDerivAt_sin s).const_mul (exp (-κ*t))).deriv
+  rw [dx, ((hasDerivAt_cos x).const_mul (exp (-κ*t))).deriv]
+  convert heat_time κ t x using 1
+  unfold heat
+  ring</pre></details><p><strong>Example.</strong> The initial temperature is sin x and the endpoints stay
+at zero.</p><p><strong>Proof.</strong> At t = 0 the exponential is one. At either endpoint the
+sine vanishes independently of t.</p><details class="lean" id="proof-heat_data"><summary>Lean 4 &nbsp; · &nbsp; heat_data</summary><pre>theorem heat_data (κ t x : ℝ) :
+    heat κ 0 x = sin x ∧ heat κ t 0 = 0 ∧ heat κ t π = 0 := by
+  simp [heat]</pre></details><p><strong>Exercise.</strong> Suppose κ is strictly positive. Prove that a later
+midpoint measurement is strictly lower.</p><details><summary>Hint</summary><p>Compare the two exponents at the midpoint.</p></details><details><summary>Worked solution</summary><p>At π/2 the spatial multiplier is one. Multiplication
+by −κ reverses the time inequality, and the exponential is strictly
+increasing. Combining these facts proves the strict drop.</p></details><details class="lean" id="proof-cooling_centre"><summary>Lean 4 &nbsp; · &nbsp; cooling_centre</summary><pre>theorem cooling_centre (κ t u : ℝ) (hk : 0 &lt; κ) (htu : t &lt; u) :
+    heat κ u (π/2) &lt; heat κ t (π/2) := by
+  simp only [heat, sin_pi_div_two, mul_one, exp_lt_exp]
+  exact mul_lt_mul_of_neg_left htu (neg_neg_of_pos hk)</pre></details><footer><a href="#contents">Contents</a><a href="#c10">Continue →</a></footer></section><section id="c10"><small>Chapter 10</small><h2>Travelling signals</h2><p>Without dissipation a profile can retain its shape while moving.
+For a pulse F the field u(t,x) = F(x−ct) translates by c times the
+elapsed time. The wave equation is uₜₜ = c²uₓₓ. Unlike diffusion,
+it requires both an initial displacement and an initial velocity.</p><p class="scope"><strong>Scope.</strong> A twice differentiable profile on the entire line. Write
+G and H for its first and second derivatives. This construction gives
+the single family of right-moving profiles when c is positive.</p><pre>noncomputable def pulse (F : ℝ → ℝ) (c t x : ℝ) := F (x-c*t)</pre><p><strong>Lemma.</strong> The time derivative of the pulse is −c times the slope of
+the original profile at the translated coordinate.</p><p><strong>Proof.</strong> The argument x−ct changes at rate −c. Apply the chain rule
+to the profile at that argument.</p><details class="lean" id="proof-pulse_rate"><summary>Lean 4 &nbsp; · &nbsp; pulse_rate</summary><pre>lemma pulse_rate (F G : ℝ → ℝ) (hf : ∀ u, HasDerivAt F (G u) u) (c t x : ℝ) :
+    HasDerivAt (fun s =&gt; pulse F c s x) (G (x-c*t)*(-c)) t := by
+  have h : HasDerivAt (fun s : ℝ =&gt; x-c*s) (-c) t := by
+    simpa using ((hasDerivAt_id&#x27; t).const_mul c).const_sub x
+  exact (hf (x-c*t)).comp t h</pre></details><p><strong>Theorem.</strong> The translating pulse solves the wave equation.</p><p><strong>Proof.</strong> Each spatial derivative contributes the inner rate one.
+The spatial second derivative is therefore H(x−ct). Each time derivative
+instead contributes −c, giving H(x−ct)(−c)². Their ratio of factors
+is c², proving the equation without division, including at c = 0.</p><details class="lean" id="proof-wave"><summary>Lean 4 &nbsp; · &nbsp; wave</summary><pre>theorem wave (F G H : ℝ → ℝ) (hf : ∀ u, HasDerivAt F (G u) u)
+    (hg : ∀ u, HasDerivAt G (H u) u) (c t x : ℝ) :
+    deriv (deriv (fun s =&gt; pulse F c s x)) t =
+      c^2 * deriv (deriv (pulse F c t)) x := by
+  have dx (A B : ℝ → ℝ) (ha : ∀ u, HasDerivAt A (B u) u) :
+      deriv (pulse A c t) = pulse B c t := by
+    funext v
+    have h := (ha (v-c*t)).comp v ((hasDerivAt_id&#x27; v).sub_const (c*t))
+    rw [mul_one] at h
+    exact h.deriv
+  have dt : deriv (fun s =&gt; pulse F c s x) = fun s =&gt; pulse G c s x * (-c) :=
+    funext fun s =&gt; (pulse_rate F G hf c s x).deriv
+  rw [dt, ((pulse_rate G H hg c t x).mul_const (-c)).deriv, dx F G hf, dx G H hg]
+  unfold pulse
+  ring</pre></details><p><strong>Example.</strong> A sinusoidal pulse has initial displacement sin x and
+initial velocity −c cos x.</p><p><strong>Proof.</strong> At zero the shift vanishes. Insert the derivative cosine
+into the temporal chain rule at that time.</p><details class="lean" id="proof-wave_data"><summary>Lean 4 &nbsp; · &nbsp; wave_data</summary><pre>theorem wave_data (c x : ℝ) : pulse sin c 0 x = sin x ∧
+    HasDerivAt (fun s =&gt; pulse sin c s x) (-c*cos x) 0 := by
+  refine ⟨by simp [pulse], ?_⟩
+  simpa only [mul_zero, sub_zero, mul_comm (cos x) (-c)] using pulse_rate sin cos hasDerivAt_sin c 0 x</pre></details><p><strong>Exercise.</strong> A probe starts at a and travels at speed c. Which reading
+does it see at time t?</p><details><summary>Hint</summary><p>Evaluate along the line x = a + ct.</p></details><details><summary>Worked solution</summary><p>The displacement of the probe cancels the translation
+of the pulse. The argument of F stays a for every time.</p></details><details class="lean" id="proof-moving_probe"><summary>Lean 4 &nbsp; · &nbsp; moving_probe</summary><pre>theorem moving_probe (F : ℝ → ℝ) (a c t : ℝ) :
+    pulse F c t (a+c*t) = F a := by
+  simp [pulse]</pre></details><footer><a href="#contents">Contents</a><a href="#c11">Continue →</a></footer></section><section id="c11"><small>Chapter 11</small><h2>The Laplace transform</h2><p>For a signal y on positive times the Laplace transform at s integrates
+exp(−st)y(t) from zero to infinity. Absolute integrability makes this a
+finite number. In Lean the integral over Ioi 0 runs over t &gt; 0. For
+continuous bounded signals near zero the endpoint itself contributes
+no area. IntegrableOn is a separate assertion and must be established.</p><p class="scope"><strong>Scope.</strong> Real s and a single exponential signal, including the unit
+step on positive times. Restrict to the convergence region s &gt; k.</p><pre>noncomputable def transform (y : ℝ → ℝ) (s : ℝ) :=
+  ∫ t in Ioi (0:ℝ), exp (-s*t) * y t</pre><p><strong>Lemma.</strong> The weighted mode exp(−st) exp(kt) is integrable on
+positive times for s &gt; k.</p><p><strong>Proof.</strong> Combine the exponents into (k−s)t. With negative coefficient,
+the positive integrand has antiderivative exp((k−s)t)/(k−s) tending
+to zero at infinity. Its absolute integral is therefore finite.</p><details class="lean" id="proof-transform_exists"><summary>Lean 4 &nbsp; · &nbsp; transform_exists</summary><pre>lemma transform_exists (k s : ℝ) (h : k &lt; s) :
+    IntegrableOn (fun t =&gt; exp (-s*t)*exp (k*t)) (Ioi (0:ℝ)) := by
+  have he (t : ℝ) : exp (-s*t)*exp (k*t) = exp ((k-s)*t) := by
+    rw [← exp_add]
+    congr 1
+    ring
+  simp_rw [he]
+  exact integrableOn_exp_mul_Ioi (sub_neg.mpr h) 0</pre></details><p><strong>Theorem.</strong> The transform of exp(kt) is 1/(s−k) for s &gt; k.</p><p><strong>Proof.</strong> Use the integrable exponential in the lemma and evaluate its
+primitive at the two limits. The upper contribution is zero. Subtracting
+the value at zero gives −1/(k−s), which equals 1/(s−k).</p><details class="lean" id="proof-transformed_mode"><summary>Lean 4 &nbsp; · &nbsp; transformed_mode</summary><pre>theorem transformed_mode (k s : ℝ) (h : k &lt; s) :
+    transform (fun t =&gt; exp (k*t)) s = 1/(s-k) := by
+  have he (t : ℝ) : exp (-s*t)*exp (k*t) = exp ((k-s)*t) := by
+    rw [← exp_add]
+    congr 1
+    ring
+  unfold transform
+  simp_rw [he]
+  rw [integral_exp_mul_Ioi (sub_neg.mpr h) 0, mul_zero, exp_zero,
+    ← neg_sub s k, neg_div_neg_eq]</pre></details><p><strong>Example.</strong> The constant signal one has transform 1/s at positive s.</p><p><strong>Proof.</strong> It is the exponential of rate zero. Substitute zero for k
+and simplify the denominator.</p><details class="lean" id="proof-unit_signal"><summary>Lean 4 &nbsp; · &nbsp; unit_signal</summary><pre>theorem unit_signal (s : ℝ) (h : 0 &lt; s) : transform (fun _ =&gt; 1) s = 1/s := by
+  simpa using transformed_mode 0 s h</pre></details><p><strong>Workshop.</strong> A signal starts at one and satisfies y′ = ky. Show
+directly that its transform Y obeys (s−k)Y = 1 for s &gt; k.</p><details><summary>Hint</summary><p>Combine uniqueness with the transform computation.</p></details><details><summary>Worked solution</summary><p>The initial-value theorem in Chapter 2 forces y(t) =
+exp(kt). Substitute its transform and cancel the nonzero factor s−k.
+This derives the algebraic equation without a general transform rule
+for derivatives.</p></details><details class="lean" id="proof-resolvent"><summary>Lean 4 &nbsp; · &nbsp; resolvent</summary><pre>theorem resolvent (y : ℝ → ℝ) (k s : ℝ) (h : k &lt; s)
+    (hy : ∀ t, HasDerivAt y (k*y t) t) (h0 : y 0 = 1) :
+    (s-k)*transform y s = 1 := by
+  have he : y = fun t =&gt; exp (k*t) := by
+    funext t
+    simpa [h0] using unique_mode y k hy t
+  rw [he, transformed_mode k s h]
+  have hp := sub_pos.mpr h
+  field_simp</pre></details><footer><a href="#contents">Contents</a><a href="#c12">Continue →</a></footer></section><section id="c12"><small>Chapter 12</small><h2>Series coefficients as a recurrence</h2><p>A power-series ansatz writes y(t) as a sum of aₙ tⁿ. Differentiating
+formally shifts the sequence of coefficients, so the coefficient of
+tⁿ becomes (n+1)aₙ₊₁. For y′ = ky this yields a recurrence. Work
+coefficient by coefficient before asking where a series converges.</p><p class="scope"><strong>Scope.</strong> The results concern the exact coefficient recurrence and a
+finite polynomial residual. No interchange of an infinite sum and a
+derivative is needed. The actual exponential solution was proved in
+Chapter 2. For a natural number n, n! is the product of the positive
+integers up to n, with 0! = 1.</p><p><strong>Lemma.</strong> A coefficient satisfying (n+1)aₙ₊₁ = kaₙ is uniquely
+determined by its predecessor.</p><p><strong>Proof.</strong> The natural index starts at zero. Thus n+1 is strictly
+positive as a real number. Divide the recurrence by this nonzero number.</p><details class="lean" id="proof-next_term"><summary>Lean 4 &nbsp; · &nbsp; next_term</summary><pre>lemma next_term (a : ℕ → ℝ) (k : ℝ)
+    (h : ∀ n : ℕ, ((n:ℝ)+1)*a (n+1) = k*a n) (n : ℕ) :
+    a (n+1) = k*a n / ((n:ℝ)+1) := by
+  rw [eq_div_iff (by positivity : (n:ℝ)+1 ≠ 0), mul_comm]
+  exact h n</pre></details><p><strong>Theorem.</strong> For any coefficient sequence obeying the recurrence,
+aₙ equals a₀ kⁿ/n!.</p><p><strong>Proof.</strong> The formula at zero uses 0! = 1. Assume it holds at n.
+Multiply by k and divide by n+1 using the lemma. The extra factor k
+raises the power by one, and (n+1)n! gives the next factorial.</p><details class="lean" id="proof-coefficients"><summary>Lean 4 &nbsp; · &nbsp; coefficients</summary><pre>theorem coefficients (a : ℕ → ℝ) (k : ℝ)
+    (h : ∀ n : ℕ, ((n:ℝ)+1)*a (n+1) = k*a n) (n : ℕ) :
+    a n = a 0 * k^n / (n.factorial : ℝ) := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    rw [next_term a k h n, ih, Nat.factorial_succ, pow_succ]
+    push_cast
+    simp only [div_eq_mul_inv, mul_inv_rev]
+    ring</pre></details><p><strong>Example.</strong> With a₀ = 3 and k = 2, find the third coefficient.</p><p><strong>Proof.</strong> The numerator is 3 times 8, and 3! is 6. Their quotient is 4.</p><details class="lean" id="proof-third_term"><summary>Lean 4 &nbsp; · &nbsp; third_term</summary><pre>theorem third_term (a : ℕ → ℝ) (h0 : a 0 = 3)
+    (h : ∀ n : ℕ, ((n:ℝ)+1)*a (n+1) = 2*a n) : a 3 = 4 := by
+  rw [coefficients a 2 h 3, h0]
+  norm_num [Nat.factorial]</pre></details><p><strong>Exercise.</strong> For k = 1 and a₀ = 1, the quadratic approximation is
+p(t) = 1+t+t²/2. Find the residual r for which p′ = p + r.</p><details><summary>Hint</summary><p>Compare powers after differentiation.</p></details><details><summary>Worked solution</summary><p>The derivative of p is 1+t. Subtract p itself. The
+constant and linear terms cancel, leaving −t²/2. This exposes the
+first error induced by truncation.</p></details><details class="lean" id="proof-residual"><summary>Lean 4 &nbsp; · &nbsp; residual</summary><pre>theorem residual (t : ℝ) :
+    HasDerivAt (fun s : ℝ =&gt; 1+s+s^2/2) ((1+t+t^2/2) - t^2/2) t := by
+  convert ((hasDerivAt_id&#x27; t).const_add 1).add
+    ((square_rate _ _ _ (hasDerivAt_id&#x27; t)).div_const 2) using 1
+  ring</pre></details><footer><a href="#contents">Contents</a><a href="#c13">Continue →</a></footer></section><section id="c13"><small>Chapter 13</small><h2>Nonlinear motion around a circle</h2><p>A phase portrait draws each pair of state variables as a point in
+a plane. Put r² = x²+y². The vector field (−y,x) gives unit angular
+speed. Adding (1−r²)(x,y) gives a radial correction. Its direction
+depends on whether the point lies inside or outside the unit circle.</p><p class="scope"><strong>Scope.</strong> We establish the exact radial rate, its signs and a trajectory
+on the circle. Claims about convergence from all initial states would
+also require existence and long-time arguments.</p><pre>noncomputable def vx (x y : ℝ) := -y + (1-(x^2+y^2))*x
+noncomputable def vy (x y : ℝ) := x + (1-(x^2+y^2))*y</pre><p><strong>Lemma.</strong> Twice the dot product of the state with the field equals
+2r²(1−r²).</p><p><strong>Proof.</strong> The two cross terms −2xy and 2yx from the rotation cancel.
+Factor 2(1−r²) out of the remaining terms, leaving x²+y².</p><details class="lean" id="proof-radial_identity"><summary>Lean 4 &nbsp; · &nbsp; radial_identity</summary><pre>lemma radial_identity (x y : ℝ) :
+    2*x*vx x y + 2*y*vy x y = 2*(x^2+y^2)*(1-(x^2+y^2)) := by
+  unfold vx vy
+  ring</pre></details><p><strong>Theorem.</strong> Along any trajectory the squared radius ρ satisfies
+ρ′ = 2ρ(1−ρ).</p><p><strong>Proof.</strong> Apply the derivative rule for squares separately to both
+state components. Adding gives the left side of the radial identity.
+Its right side is the announced scalar equation.</p><details class="lean" id="proof-radial"><summary>Lean 4 &nbsp; · &nbsp; radial</summary><pre>theorem radial (x y : ℝ → ℝ) (t : ℝ)
+    (hx : HasDerivAt x (vx (x t) (y t)) t)
+    (hy : HasDerivAt y (vy (x t) (y t)) t) :
+    HasDerivAt (fun u =&gt; x u ^ 2 + y u ^ 2)
+      (2*(x t ^ 2+y t ^ 2)*(1-(x t ^ 2+y t ^ 2))) t := by
+  rw [← radial_identity]
+  exact (square_rate _ _ _ hx).add (square_rate _ _ _ hy)</pre></details><p><strong>Example.</strong> The radial rate is positive at every 0 &lt; ρ &lt; 1 and
+negative whenever ρ &gt; 1.</p><p><strong>Proof.</strong> The first factor 2ρ is positive in both regions. The factor
+1−ρ changes sign as ρ crosses one, so the product has the stated signs.</p><details class="lean" id="proof-radial_sign"><summary>Lean 4 &nbsp; · &nbsp; radial_sign</summary><pre>theorem radial_sign (ρ : ℝ) (hp : 0 &lt; ρ) :
+    (ρ &lt; 1 → 0 &lt; 2*ρ*(1-ρ)) ∧ (1 &lt; ρ → 2*ρ*(1-ρ) &lt; 0) := by
+  exact ⟨fun h =&gt; mul_pos (by positivity) (sub_pos.mpr h),
+    fun h =&gt; mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr h)⟩</pre></details><p><strong>Workshop.</strong> Verify that x = cos t and y = sin t trace an exact
+trajectory of this nonlinear field.</p><details><summary>Hint</summary><p>Evaluate the radial correction before differentiating.</p></details><details><summary>Worked solution</summary><p>The trigonometric identity makes the squared radius one.
+The radial correction vanishes and the two field components become
+−sin t and cos t. These are precisely the derivatives of the proposed
+coordinates, giving a complete orbit on the circle.</p></details><details class="lean" id="proof-circle_path"><summary>Lean 4 &nbsp; · &nbsp; circle_path</summary><pre>theorem circle_path (t : ℝ) :
+    HasDerivAt cos (vx (cos t) (sin t)) t ∧
+    HasDerivAt sin (vy (cos t) (sin t)) t := by
+  have hs : cos t ^ 2 + sin t ^ 2 = 1 := by
+    rw [add_comm, sin_sq_add_cos_sq]
+  simp only [vx, vy, hs, sub_self, zero_mul, add_zero]
+  exact ⟨hasDerivAt_cos t, hasDerivAt_sin t⟩</pre></details><footer><a href="#contents">Contents</a><a href="#index">Continue →</a></footer></section><section class="index" id="index"><h2>Index of results</h2><input placeholder="Filter by declaration" aria-label="Filter by declaration" id="query"><p><a href="#proof-balanced">balanced</a> <a href="#proof-cart">cart</a> <a href="#proof-circle_path">circle_path</a> <a href="#proof-coefficients">coefficients</a> <a href="#proof-conserved">conserved</a> <a href="#proof-contrast">contrast</a> <a href="#proof-cooling">cooling</a> <a href="#proof-cooling_centre">cooling_centre</a> <a href="#proof-drift">drift</a> <a href="#proof-driven_speed">driven_speed</a> <a href="#proof-energy">energy</a> <a href="#proof-failed_trial">failed_trial</a> <a href="#proof-first_tank">first_tank</a> <a href="#proof-fit_mode">fit_mode</a> <a href="#proof-forced">forced</a> <a href="#proof-growth_ceiling">growth_ceiling</a> <a href="#proof-heat_data">heat_data</a> <a href="#proof-heat_equation">heat_equation</a> <a href="#proof-heat_time">heat_time</a> <a href="#proof-logistic">logistic</a> <a href="#proof-logistic_rest">logistic_rest</a> <a href="#proof-midpoint">midpoint</a> <a href="#proof-mode">mode</a> <a href="#proof-moving_probe">moving_probe</a> <a href="#proof-next_term">next_term</a> <a href="#proof-node">node</a> <a href="#proof-orbit">orbit</a> <a href="#proof-oscillator_unique">oscillator_unique</a> <a href="#proof-pulse_rate">pulse_rate</a> <a href="#proof-radial">radial</a> <a href="#proof-radial_identity">radial_identity</a> <a href="#proof-radial_sign">radial_sign</a> <a href="#proof-read_mode">read_mode</a> <a href="#proof-residual">residual</a> <a href="#proof-resolvent">resolvent</a> <a href="#proof-resonant">resonant</a> <a href="#proof-sine_mode">sine_mode</a> <a href="#proof-sine_rate">sine_rate</a> <a href="#proof-square_rate">square_rate</a> <a href="#proof-stable_window">stable_window</a> <a href="#proof-step_factor">step_factor</a> <a href="#proof-steps">steps</a> <a href="#proof-third_term">third_term</a> <a href="#proof-total">total</a> <a href="#proof-transform_exists">transform_exists</a> <a href="#proof-transformed_mode">transformed_mode</a> <a href="#proof-unique_drift">unique_drift</a> <a href="#proof-unique_mode">unique_mode</a> <a href="#proof-unit_signal">unit_signal</a> <a href="#proof-unstable">unstable</a> <a href="#proof-wave">wave</a> <a href="#proof-wave_data">wave_data</a> </p></section><section id="verification"><h2>Verification</h2><p>Lean 4.36.0 checked every named result below. The audit allows only propext, Classical.choice and Quot.sound. The per-declaration record identifies the subset used.</p><p>Physical assumptions are explicit inputs. Lean checks the stated consequences within each model. Open the record for declaration names, line numbers and foundational dependencies.</p><pre>lake env python verify.py DifferentialEquations</pre><a href="Verification.md">Verification record</a> · <a href="DifferentialEquations.lean">Lean source</a> · <a href="#contents">Contents</a></section><script>
+const details=document.querySelectorAll("details"),btn=document.querySelector("#toggle");
+function show(v){details.forEach(x=>x.open=v);btn.textContent=(v?"Collapse":"Expand")+" all solutions and proofs"}
+btn.onclick=()=>show(!Array.from(details).every(x=>x.open));
+document.querySelector("#query").oninput=e=>document.querySelectorAll(".index a").forEach(a=>a.style.display=a.textContent.toLowerCase().includes(e.target.value.toLowerCase())?"":"none");
+function jump(){const x=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(x&&x.tagName==="DETAILS")x.open=true}
+window.addEventListener("hashchange",jump);jump();
+window.addEventListener("beforeprint",()=>show(true));
+</script></main></body></html>

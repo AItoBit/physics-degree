@@ -1,0 +1,55 @@
+name: Year 2 Lean and Verso
+on:
+  pull_request:
+    paths:
+      - "Year_2/**"
+      - ".github/workflows/year-two-books.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: year-two-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: Year_2
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Restore the required Mathlib modules
+        working-directory: Year_2
+        run: |
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Semester_*/*/*/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+      - name: Verify each volume and record dependencies
+        working-directory: Year_2
+        run: |
+          lake env python3 verify.py
+          python3 readers.py
+          git diff --exit-code -- .
+      - name: Keep verification records
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: verification
+          path: Year_2/Semester_*/*/*/verification.json
+      - name: Build the interactive edition
+        working-directory: Year_2
+        run: lake build :literateHtml
+      - uses: actions/upload-artifact@v6
+        with:
+          name: year-two-verso
+          path: Year_2/.lake/build/literate-html/
+          if-no-files-found: error

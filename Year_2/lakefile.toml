@@ -1,0 +1,40 @@
+name = "YearTwo"
+defaultTargets = ["DirectCurrent","AlternatingCurrent","ClassicalMechanics","ComplexAnalysis","DifferentialEquations","Thermodynamics","StatisticalMechanics"]
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.36.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DirectCurrent"
+srcDir = "Semester_1/01_Circuits/01_Direct_Current"
+
+[[lean_lib]]
+name = "AlternatingCurrent"
+srcDir = "Semester_1/01_Circuits/02_Alternating_Current"
+
+[[lean_lib]]
+name = "ClassicalMechanics"
+srcDir = "Semester_1/02_Mechanics/01_Classical_Mechanics"
+
+[[lean_lib]]
+name = "ComplexAnalysis"
+srcDir = "Semester_1/03_Mathematical_Methods_I/01_Complex_Analysis"
+
+[[lean_lib]]
+name = "DifferentialEquations"
+srcDir = "Semester_1/04_Mathematical_Methods_II/01_Differential_Equations"
+
+[[lean_lib]]
+name = "Thermodynamics"
+srcDir = "Semester_1/05_Thermodynamics/01_Thermodynamics_and_Chemistry"
+
+[[lean_lib]]
+name = "StatisticalMechanics"
+srcDir = "Semester_2/06_Thermodynamics_II/01_Statistical_Mechanics"
