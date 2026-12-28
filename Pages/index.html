@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#102e38">
+<meta name="description" content="Explore 53 English-language physics and mathematics books across four years, with worked examples and Lean 4 proofs in Verso.">
+<title>Physics Degree · Verso Library</title>
+<style>
+:root{--ink:#102e38;--sea:#00675e;--paper:#fbfaf6;--soft:#50676a;--line:#c9d4ce;--gold:#ffc283;--mint:#98e1ce;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.25rem}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cc5a16;outline-offset:4px}
+a,button,summary{touch-action:manipulation}
+[hidden]{display:none!important}
+.wrap{width:min(87%,1150px);margin:auto}
+.skip{position:absolute;left:12px;top:-100px;z-index:10;background:white;color:#033f39;padding:10px}
+.skip:focus{top:10px}
+header{background:var(--ink);color:var(--paper)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border-bottom:1px solid #37555c;font-size:.85rem}
+.mark,.github{display:flex;align-items:center;gap:10px}
+.mark{letter-spacing:.16em;font-size:.72rem;font-weight:670;text-transform:uppercase}
+.mark svg{color:var(--mint)}
+.github{color:#d5e3e3;text-decoration:none}
+.github:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:57fr 43fr;align-items:center;gap:12px;position:relative;padding:35px 0 49px}
+.small, .n,.bandhead,.figurelabel{font:600 .72rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.small{color:var(--mint);margin:0 0 15px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.07;letter-spacing:-.042em}
+h1{font-size:clamp(3.3rem,6.85vw,6rem)}
+.deck{max-width:49ch;color:#d5e3e3;font:1.12rem/1.55 system-ui,sans-serif;margin:18px 0 25px;text-wrap:pretty}
+.years{display:flex;gap:8px;flex-wrap:wrap}
+.years a{padding:10px 15px;border:1px solid #738f91;text-decoration:none;border-radius:3px;display:flex;align-items:center;gap:13px;font-size:.92rem}
+.years a:hover,.years a:focus-visible{background:#264a52;border-color:var(--mint)}
+.years span{color:var(--mint)}
+.art{display:block;width:100%;max-height:308px}
+.figurelabel{color:#b9d6d2;text-align:center;font-size:.61rem;letter-spacing:.17em}
+.search{position:relative;display:flex;flex-wrap:wrap;gap:15px 24px;align-items:center;justify-content:space-between;margin-top:38px}
+.search label{background:#fff;border-radius:4px;display:flex;align-items:center;gap:12px;flex:1;min-width:min(100%,300px);max-width:650px;border:1px solid #96aaa5;padding:0 18px;color:var(--sea)}
+.search label:focus-within{outline:2px solid var(--sea);outline-offset:2px}
+input{font:inherit;width:100%;min-width:0;padding:14px 0;background:none;border:none;outline:none;color:var(--ink)}
+input::placeholder{color:#596e73}
+.search button{cursor:pointer;border:0;background:none;color:var(--sea);font-size:.93rem;text-decoration:underline;text-underline-offset:.22em}
+#results,.count,footer{font-size:.91rem;color:var(--soft)}
+h2{font-size:clamp(2.45rem,4.5vw,3.2rem)}
+section{margin:55px auto 76px}
+.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.count{font-variant-numeric:tabular-nums}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%}
+.bandhead{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--sea);margin:24px 0 13px}
+.bandhead a{font-size:.82rem;font-weight:500;letter-spacing:0;text-transform:none;text-decoration:none}
+.bandhead a:hover{text-decoration:underline}
+.bandhead [aria-hidden]{padding-left:4px}
+ol{padding:0;margin:0;list-style:none}
+li{border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:28px 1fr 20px;align-items:center;gap:8px;padding:15px 0;min-height:55px;font:1.3rem/1.21 var(--serif);text-decoration:none}
+.n{color:#52686c;font:normal .75rem/1.5 Consolas,monospace;letter-spacing:.05em}
+.arrow{color:var(--sea);font:1.02rem/1 system-ui;text-align:right;padding-right:4px}
+.entry:hover,.entry:focus-visible,.unit:hover,.unit:focus-visible{color:var(--sea);background:#e8f2ec}
+.entry:hover .t,.unit:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+#year-3 .columns{display:block}
+#year-3 .entry{font-size:clamp(1.55rem,3.1vw,2.25rem);padding:23px 0}
+#year-3 .entry .arrow{font-size:1.45rem}
+#year-3 .description{margin:20px 0 15px;max-width:70ch;font:1.05rem/1.55 system-ui;color:#3d565c}
+summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:.95rem;min-height:44px;display:list-item;padding:9px 0}
+.unitlist{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;margin-top:8px}
+.unit{display:block;text-decoration:none;padding:13px 0}
+.unit strong,.unit span{display:block}
+.unit strong{font:1.18rem/1.35 var(--serif)}
+.unit span{font-size:.8rem;color:var(--soft);padding-bottom:4px}
+footer{border-top:1px solid var(--line);padding:25px 0 42px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.empty{padding:55px 0 85px}
+.empty h2{font-size:2.1rem;margin-bottom:10px}
+@media(max-width:960px){
+.wrap{width:90%}.hero{grid-template-columns:60fr 40fr}
+.years a{padding:10px 12px;gap:6px}.deck{font-size:1rem}.entry{font-size:1.2rem}
+}
+@media(max-width:740px){
+.hero{display:block;position:relative;padding:36px 0}
+.wrap{max-width:600px}.hero>div{position:relative;z-index:1}
+.hero figure{position:absolute;top:0;right:-5.5%;width:60%;height:100%;overflow:hidden;opacity:.18;pointer-events:none}
+.art{position:absolute;width:170%;max-height:100%;height:100%;left:0}.figurelabel{display:none}
+.deck{color:#f0f8f5;max-width:43ch}
+.columns,.unitlist{display:block}
+.band+.band{margin-top:38px}
+.search{margin-top:26px}
+section{margin:36px 0 55px}
+.years{gap:6px}
+.years a{font-size:.86rem;flex:1 0 19%;justify-content:center;padding:10px 4px;min-height:44px;white-space:nowrap}
+}
+@media(max-width:410px){
+h1{font-size:13vw}.years span{display:none}
+.github{font-size:.8rem}.mark{letter-spacing:.1em}
+.search label{padding:0 10px;font-size:1rem}
+}
+@media print{.hero figure,.years,.github,.search,footer,.bandhead a{display:none}header,.deck,.small,.mark{background:white;color:black}.hero{padding:12px 0;display:block}h1{font-size:36pt}.entry{min-height:0;font-size:12pt;padding:5px 0}li{break-inside:avoid}.sectionhead,.bandhead{break-after:avoid}section{margin:16px 0}h2{font-size:22pt}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#library">Skip to books</a>
+<header><div class="wrap">
+<div class="top"><div class="mark"><svg aria-hidden="true" width="35" height="30" viewBox="-21 -19 42 38" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="19" ry="7" transform="rotate(-41)"/><ellipse rx="19" ry="7" transform="rotate(41)"/><circle r="2" fill="#ffc283" stroke="none"/></svg>Verso Library</div>
+<a class="github" href="https://github.com/AItoBit/physics-degree">GitHub <span aria-hidden="true">↗</span></a></div>
+<div class="hero"><div><p class="small">53 books &nbsp;·&nbsp; 4 years</p><h1>Physics Degree</h1><p class="deck">Study physics and mathematics in English. Read the reasoning behind each result and explore the Lean 4 proofs alongside the text.</p>
+<nav class="years" aria-label="Jump to year"><a href="#year-1">Year 1 <span aria-hidden="true">↓</span></a><a href="#year-2">Year 2 <span aria-hidden="true">↓</span></a><a href="#year-3">Year 3 <span aria-hidden="true">↓</span></a><a href="#year-4">Year 4 <span aria-hidden="true">↓</span></a></nav></div>
+<figure><svg class="art" viewBox="-243 -161 486 322" role="img" aria-labelledby="phase"><title id="phase">A Lissajous curve traced by two perpendicular oscillations in a three-to-two frequency ratio</title>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#335762" stroke-width=".85" fill="none"/></pattern>
+<path id="orbit" d="M170.0 44.8L169.2 50.5L167.0 56.1L163.2 61.4L158.1 66.5L151.5 71.3L143.5 75.8L134.3 80.0L123.9 83.9L112.4 87.5L99.9 90.8L86.5 93.6L72.4 96.1L57.6 98.3L42.3 100.0L26.6 101.4L10.7 102.3L-5.3 102.9L-21.3 103.0L-37.1 102.7L-52.5 102.1L-67.5 101.0L-81.9 99.5L-95.6 97.6L-108.4 95.4L-120.2 92.7L-131.0 89.7L-140.6 86.4L-149.0 82.7L-156.0 78.7L-161.7 74.4L-165.9 69.7L-168.7 64.8L-169.9 59.7L-169.7 54.3L-167.9 48.7L-164.7 42.9L-159.9 36.9L-153.8 30.8L-146.3 24.6L-137.5 18.3L-127.5 11.9L-116.4 5.4L-104.2 -1.0L-91.1 -7.5L-77.2 -13.9L-62.6 -20.3L-47.4 -26.6L-31.9 -32.8L-16.0 -38.9L-0.0 -44.8L16.0 -50.5L31.9 -56.1L47.4 -61.4L62.6 -66.5L77.2 -71.3L91.1 -75.8L104.2 -80.0L116.4 -83.9L127.5 -87.5L137.5 -90.8L146.3 -93.6L153.8 -96.1L159.9 -98.3L164.7 -100.0L167.9 -101.4L169.7 -102.3L169.9 -102.9L168.7 -103.0L165.9 -102.7L161.7 -102.1L156.0 -101.0L149.0 -99.5L140.6 -97.6L131.0 -95.4L120.2 -92.7L108.4 -89.7L95.6 -86.4L81.9 -82.7L67.5 -78.7L52.5 -74.4L37.1 -69.7L21.3 -64.8L5.3 -59.7L-10.7 -54.3L-26.6 -48.7L-42.3 -42.9L-57.6 -36.9L-72.4 -30.8L-86.5 -24.6L-99.9 -18.3L-112.4 -11.9L-123.9 -5.4L-134.3 1.0L-143.5 7.5L-151.5 13.9L-158.1 20.3L-163.2 26.6L-167.0 32.8L-169.2 38.9L-170.0 44.8L-169.2 50.5L-167.0 56.1L-163.2 61.4L-158.1 66.5L-151.5 71.3L-143.5 75.8L-134.3 80.0L-123.9 83.9L-112.4 87.5L-99.9 90.8L-86.5 93.6L-72.4 96.1L-57.6 98.3L-42.3 100.0L-26.6 101.4L-10.7 102.3L5.3 102.9L21.3 103.0L37.1 102.7L52.5 102.1L67.5 101.0L81.9 99.5L95.6 97.6L108.4 95.4L120.2 92.7L131.0 89.7L140.6 86.4L149.0 82.7L156.0 78.7L161.7 74.4L165.9 69.7L168.7 64.8L169.9 59.7L169.7 54.3L167.9 48.7L164.7 42.9L159.9 36.9L153.8 30.8L146.3 24.6L137.5 18.3L127.5 11.9L116.4 5.4L104.2 -1.0L91.1 -7.5L77.2 -13.9L62.6 -20.3L47.4 -26.6L31.9 -32.8L16.0 -38.9L0.0 -44.8L-16.0 -50.5L-31.9 -56.1L-47.4 -61.4L-62.6 -66.5L-77.2 -71.3L-91.1 -75.8L-104.2 -80.0L-116.4 -83.9L-127.5 -87.5L-137.5 -90.8L-146.3 -93.6L-153.8 -96.1L-159.9 -98.3L-164.7 -100.0L-167.9 -101.4L-169.7 -102.3L-169.9 -102.9L-168.7 -103.0L-165.9 -102.7L-161.7 -102.1L-156.0 -101.0L-149.0 -99.5L-140.6 -97.6L-131.0 -95.4L-120.2 -92.7L-108.4 -89.7L-95.6 -86.4L-81.9 -82.7L-67.5 -78.7L-52.5 -74.4L-37.1 -69.7L-21.3 -64.8L-5.3 -59.7L10.7 -54.3L26.6 -48.7L42.3 -42.9L57.6 -36.9L72.4 -30.8L86.5 -24.6L99.9 -18.3L112.4 -11.9L123.9 -5.4L134.3 1.0L143.5 7.5L151.5 13.9L158.1 20.3L163.2 26.6L167.0 32.8L169.2 38.9L170.0 44.8Z" vector-effect="non-scaling-stroke"/></defs>
+<rect x="-220" y="-132" width="440" height="264" fill="url(#grid)"/>
+<path d="M-220 0H220 M0 -132V132" stroke="#618084" stroke-width=".8"/>
+<g fill="none" stroke="#89d6c3"><use href="#orbit" transform="rotate(-8.56) scale(0.896)" stroke-opacity="0.11" stroke-width=".95"/><use href="#orbit" transform="rotate(-7.49) scale(0.909)" stroke-opacity="0.17" stroke-width=".95"/><use href="#orbit" transform="rotate(-6.42) scale(0.922)" stroke-opacity="0.22" stroke-width=".95"/><use href="#orbit" transform="rotate(-5.3500000000000005) scale(0.935)" stroke-opacity="0.28" stroke-width=".95"/><use href="#orbit" transform="rotate(-4.28) scale(0.948)" stroke-opacity="0.34" stroke-width=".95"/><use href="#orbit" transform="rotate(-3.21) scale(0.961)" stroke-opacity="0.39" stroke-width=".95"/><use href="#orbit" transform="rotate(-2.14) scale(0.974)" stroke-opacity="0.45" stroke-width=".95"/><use href="#orbit" transform="rotate(-1.07) scale(0.987)" stroke-opacity="0.50" stroke-width=".95"/><use href="#orbit" transform="rotate(0) scale(1.000)" stroke-opacity="0.56" stroke-width=".95"/><use href="#orbit" transform="rotate(1.07) scale(0.987)" stroke-opacity="0.50" stroke-width=".95"/><use href="#orbit" transform="rotate(2.14) scale(0.974)" stroke-opacity="0.45" stroke-width=".95"/><use href="#orbit" transform="rotate(3.21) scale(0.961)" stroke-opacity="0.39" stroke-width=".95"/><use href="#orbit" transform="rotate(4.28) scale(0.948)" stroke-opacity="0.34" stroke-width=".95"/><use href="#orbit" transform="rotate(5.3500000000000005) scale(0.935)" stroke-opacity="0.28" stroke-width=".95"/><use href="#orbit" transform="rotate(6.42) scale(0.922)" stroke-opacity="0.22" stroke-width=".95"/><use href="#orbit" transform="rotate(7.49) scale(0.909)" stroke-opacity="0.17" stroke-width=".95"/><use href="#orbit" transform="rotate(8.56) scale(0.896)" stroke-opacity="0.11" stroke-width=".95"/></g>
+<use href="#orbit" fill="none" stroke="#ffc283" stroke-width="1.9"/><circle cx="170" cy="44.8" r="5.5" fill="#ffc283" stroke="#102e38" stroke-width="2"/>
+</svg><figcaption class="figurelabel">Lissajous figure &nbsp; / &nbsp; frequency ratio 3&nbsp;∶&nbsp;2</figcaption></figure>
+</div></div></header>
+<main id="library" class="wrap">
+<form class="search" role="search" hidden><label><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<input id="q" aria-label="Search books and topics" type="search" placeholder="Search books and topics" autocomplete="off" spellcheck="false"></label>
+<button hidden type="button" id="clear">Clear search</button>
+<span role="status" id="results" aria-live="polite">53 books</span></form>
+<div class="empty" hidden><h2>No matching books</h2><p>Try a broader topic, such as waves, motion or quantum physics.</p></div>
+<section id="year-1" aria-labelledby="h1"><div class="sectionhead"><h2 id="h1">Year 1</h2><span class="count">22 books</span></div><div class="columns">
+<div class="band"><h3 class="bandhead">Semester 1<a href="SemesterOne/" aria-label="Open the Year 1 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<li><a class="entry" href="AnalysisI/Differential/" data-topics="year 1 semester 1 analysis derivatives limits continuity"><span class="n" aria-hidden="true">01</span><span class="t">Differential Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="AnalysisI/Integral/" data-topics="year 1 semester 1 analysis integration"><span class="n" aria-hidden="true">02</span><span class="t">Integral Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="AnalysisI/RealAnalysis/" data-topics="year 1 semester 1 limits sequences"><span class="n" aria-hidden="true">03</span><span class="t">Real Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralPhysicsI/Laws/" data-topics="year 1 semester 1 general motion"><span class="n" aria-hidden="true">04</span><span class="t">Laws of Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralPhysicsI/Mechanics/" data-topics="year 1 semester 1 general"><span class="n" aria-hidden="true">05</span><span class="t">Mechanics and Waves</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralPhysicsI/Models/" data-topics="year 1 semester 1 general physics"><span class="n" aria-hidden="true">06</span><span class="t">Physical Models</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Programming/C/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">07</span><span class="t">Programming in C</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Programming/Cpp/" data-topics="year 1 semester 1 computer science cpp"><span class="n" aria-hidden="true">08</span><span class="t">Programming in C++</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Programming/Python/" data-topics="year 1 semester 1 computer science"><span class="n" aria-hidden="true">09</span><span class="t">Programming in Python</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="GeneralChemistry/Chemistry/" data-topics="year 1 semester 1 "><span class="n" aria-hidden="true">10</span><span class="t">General Chemistry</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="LinearAlgebraI/LinearAlgebra/" data-topics="year 1 semester 1 vectors matrices"><span class="n" aria-hidden="true">11</span><span class="t">Linear Algebra</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol></div>
+<div class="band"><h3 class="bandhead">Semester 2<a href="Year_1/Semester_2/" aria-label="Open the Year 1 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<li><a class="entry" href="Year_1/Semester_2/Multivariable/" data-topics="year 1 semester 2 analysis"><span class="n" aria-hidden="true">01</span><span class="t">Multivariable Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/VectorCalculus/" data-topics="year 1 semester 2 analysis"><span class="n" aria-hidden="true">02</span><span class="t">Vector Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/BasicAnalysis/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">03</span><span class="t">Basic Analysis II</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/ThermalFields/" data-topics="year 1 semester 2 thermal and electromagnetic physics fields"><span class="n" aria-hidden="true">04</span><span class="t">Heat, Charge and Light</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/ModernPhysics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">05</span><span class="t">Optics and Modern Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/EngineeringNumerics/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">06</span><span class="t">Numerical Methods for Engineers</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/NumericalAnalysis/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">07</span><span class="t">Numerical Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/Laboratory/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">08</span><span class="t">Physics Laboratory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/DataFitting/" data-topics="year 1 semester 2 experimental"><span class="n" aria-hidden="true">09</span><span class="t">Data Analysis and Fitting</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/LinearAlgebraII/" data-topics="year 1 semester 2 "><span class="n" aria-hidden="true">10</span><span class="t">Linear Algebra II</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="Year_1/Semester_2/TensorCalculus/" data-topics="year 1 semester 2 linear algebra"><span class="n" aria-hidden="true">11</span><span class="t">Tensor Calculus</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol></div>
+</div></section>
+<section id="year-2" aria-labelledby="h2"><div class="sectionhead"><h2 id="h2">Year 2</h2><span class="count">7 books</span></div><div class="columns">
+<div class="band"><h3 class="bandhead">Semester 1<a href="year-2/" aria-label="Open the Year 2 reader">Year reader <span aria-hidden="true">↗</span></a></h3><ol>
+<li><a class="entry" href="year-2/DirectCurrent/" data-topics="year 2 semester 1 circuits dc"><span class="n" aria-hidden="true">01</span><span class="t">Direct Current</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-2/AlternatingCurrent/" data-topics="year 2 semester 1 circuits ac"><span class="n" aria-hidden="true">02</span><span class="t">Alternating Current</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-2/ClassicalMechanics/" data-topics="year 2 semester 1 "><span class="n" aria-hidden="true">03</span><span class="t">Classical Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-2/ComplexAnalysis/" data-topics="year 2 semester 1 mathematical methods"><span class="n" aria-hidden="true">04</span><span class="t">Complex Analysis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-2/DifferentialEquations/" data-topics="year 2 semester 1 mathematical methods ode"><span class="n" aria-hidden="true">05</span><span class="t">Differential Equations</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-2/Thermodynamics/" data-topics="year 2 semester 1 chemistry"><span class="n" aria-hidden="true">06</span><span class="t">Thermodynamics and Chemical Change</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol></div>
+<div class="band"><h3 class="bandhead">Semester 2</h3><ol>
+<li><a class="entry" href="year-2/StatisticalMechanics/" data-topics="year 2 semester 2 thermodynamics statistics"><span class="n" aria-hidden="true">01</span><span class="t">Statistical Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol><p class="description">For a link between statistical mechanics and measurements, try the <a href="year-3/Fieldbook/#09___-Magnetization-can-hide-order">paired magnets experiment</a> in Year 3.</p></div>
+</div></section>
+<section id="year-3" aria-labelledby="h3"><div class="sectionhead"><h2 id="h3">Year 3</h2><span class="count">1 book</span></div><div class="columns">
+<div class="band"><h3 class="bandhead">Fieldbook</h3><ol>
+<li><a class="entry" href="year-3/Fieldbook/" data-topics="year 3  optics fourier physics fieldbook statistical radioactivity quantum analytical continuum mathematical mechanics geophysics computational mathematics c++ python electromagnetism"><span class="n" aria-hidden="true">01</span><span class="t">Physics in Eleven Experiments</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol><p class="description">One introductory volume brings eleven courses together. Start with two paths through a detector, follow an earthquake from its arrival times or investigate why a camera loses contrast.</p><details><summary>Browse the 11 experiments</summary><ol class="unitlist"><li><a class="unit" href="year-3/Fieldbook/#01___-A-dark-port-with-two-open-paths"><span>01 &nbsp; · &nbsp; Quantum Physics I</span><strong>A dark port with two open paths</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#02___-Four-turns___-one-symmetry"><span>02 &nbsp; · &nbsp; Mathematical Physics</span><strong>Four turns, one symmetry</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#03___-An-earthquake-with-no-start-time"><span>03 &nbsp; · &nbsp; Geophysics</span><strong>An earthquake with no start time</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#04___-A-shear-that-fools-an-area-gauge"><span>04 &nbsp; · &nbsp; Analytical Continuum Mechanics</span><strong>A shear that fools an area gauge</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#05___-Where-does-a-lens-send-a-ray___"><span>05 &nbsp; · &nbsp; Optics I</span><strong>Where does a lens send a ray?</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#06___-The-energy-lost-in-sharing-charge"><span>06 &nbsp; · &nbsp; Electromagnetism II</span><strong>The energy lost in sharing charge</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#07___-A-numerical-oscillator-that-gains-energy"><span>07 &nbsp; · &nbsp; Computational Physics</span><strong>A numerical oscillator that gains energy</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#08___-A-spin-measurement-that-forgets-the-sign"><span>08 &nbsp; · &nbsp; Quantum Physics II</span><strong>A spin measurement that forgets the sign</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#09___-Magnetization-can-hide-order"><span>09 &nbsp; · &nbsp; Statistical Physics</span><strong>Magnetization can hide order</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#10___-A-background-that-refuses-to-decay"><span>10 &nbsp; · &nbsp; Radioactivity</span><strong>A background that refuses to decay</strong></a></li>
+<li><a class="unit" href="year-3/Fieldbook/#11___-When-a-camera-erases-stripes"><span>11 &nbsp; · &nbsp; Optics II</span><strong>When a camera erases stripes</strong></a></li></ol></details></div>
+</div></section>
+<section id="year-4" aria-labelledby="h4"><div class="sectionhead"><h2 id="h4">Year 4</h2><span class="count">23 books</span></div><div class="columns">
+<div class="band"><h3 class="bandhead">Semester 1<a href="year-4/semester-1/" aria-label="Open the Year 4 Semester 1 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<li><a class="entry" href="year-4/semester-1/Electrodynamics/" data-topics="year 4 semester 1 electromagnetism"><span class="n" aria-hidden="true">01</span><span class="t">Electrodynamics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/Spectroscopy/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">02</span><span class="t">Atomic Spectroscopy</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/ElectronicStructure/" data-topics="year 4 semester 1 atomic molecular physics"><span class="n" aria-hidden="true">03</span><span class="t">Electronic Structure and Density Functionals</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/QuantumChemistry/" data-topics="year 4 semester 1 atomic quantum chemistry"><span class="n" aria-hidden="true">04</span><span class="t">Molecular Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/NuclearModels/" data-topics="year 4 semester 1 particle physics"><span class="n" aria-hidden="true">05</span><span class="t">Nuclear Models and Symmetries</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/AppliedPhysics/" data-topics="year 4 semester 1 particle applied physics"><span class="n" aria-hidden="true">06</span><span class="t">Quantum Methods for Nuclear Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/FluidPhysics/" data-topics="year 4 semester 1 mechanics"><span class="n" aria-hidden="true">07</span><span class="t">Fluid Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/SolidState/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">08</span><span class="t">Solid State Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/QuantumMechanics/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">09</span><span class="t">Quantum Mechanics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/Projects/" data-topics="year 4 semester 1 "><span class="n" aria-hidden="true">10</span><span class="t">Managing a Physics Project</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-1/Relativity/" data-topics="year 4 semester 1 general relativity"><span class="n" aria-hidden="true">11</span><span class="t">Spacetime and Gravitation</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol></div>
+<div class="band"><h3 class="bandhead">Semester 2<a href="year-4/semester-2/" aria-label="Open the Year 4 Semester 2 reader">Semester reader <span aria-hidden="true">↗</span></a></h3><ol>
+<li><a class="entry" href="year-4/semester-2/Stellar/" data-topics="year 4 semester 2 astrophysics stars"><span class="n" aria-hidden="true">01</span><span class="t">Stellar Structure and Evolution</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Radiation/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">02</span><span class="t">Radiation in High-Energy Astrophysics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Electronics/" data-topics="year 4 semester 2 physical electronics"><span class="n" aria-hidden="true">03</span><span class="t">Semiconductor Devices and Circuits</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/ReactionTheory/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">04</span><span class="t">Quantum Collision Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/NuclearReactions/" data-topics="year 4 semester 2 nuclear structure reactions"><span class="n" aria-hidden="true">05</span><span class="t">Symmetries and Reaction Observables</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Complexity/" data-topics="year 4 semester 2 complexity"><span class="n" aria-hidden="true">06</span><span class="t">Complex Systems</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/QuantumInformation/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">07</span><span class="t">Quantum Information</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Nanoelectronics/" data-topics="year 4 semester 2 "><span class="n" aria-hidden="true">08</span><span class="t">Nanoelectronics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/QuantumFields/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">09</span><span class="t">Quantum Field Theory</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/StandardModel/" data-topics="year 4 semester 2 fields particles"><span class="n" aria-hidden="true">10</span><span class="t">The Standard Model</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Thesis/" data-topics="year 4 semester 2 final project"><span class="n" aria-hidden="true">11</span><span class="t">Writing a Physics Thesis</span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="entry" href="year-4/semester-2/Typesetting/" data-topics="year 4 semester 2 typesetting final project"><span class="n" aria-hidden="true">12</span><span class="t">LaTeX for Physics</span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ol></div>
+</div></section>
+
+</main>
+<footer class="wrap"><span>Physics Degree &nbsp; · &nbsp; Lean 4 and Verso</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const find=s=>document.querySelector(s);
+const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const search=find('form'), box=find('#q'), reset=find('#clear'), fieldbook=find('#year-3 .entry');
+search.hidden=false;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ');
+const entries=all('.entry').map(a=>({a,t:plain(a.querySelector('.t').textContent+' '+a.dataset.topics+(a===fieldbook?' '+find('details').textContent:''))}));
+const countText=n=>n+(n===1?' book':' books');
+function apply(){
+ const terms=plain(box.value.trim()).split(/\s+/);
+ const active=terms[0]!=='';
+ for(const {a,t} of entries)a.parentElement.hidden=active&&!terms.every(word=>t.includes(word));
+ let total=0;
+ for(const section of all('section')){
+  let count=0;
+  for(const g of all('.band',section)){
+   const hits=all('.entry',g).filter(a=>!a.parentElement.hidden).length;
+   g.hidden=!hits;
+   count+=hits;
+  }
+  section.hidden=!count;
+  section.querySelector('.count').textContent=countText(count);
+  total+=count;
+ }
+ find('.empty').hidden=!!total;
+ reset.hidden=!active;
+ find('#results').textContent=active?total+' of '+countText(entries.length):countText(total);
+}
+function clear(){box.value='';apply()}
+reset.onclick=()=>{clear();box.focus()};
+box.oninput=apply;
+search.onsubmit=e=>{e.preventDefault();const matches=entries.filter(x=>!x.a.parentElement.hidden);if(matches.length===1)matches[0].a.click();else if(matches.length)matches[0].a.focus()};
+for(const a of all('.years a'))a.addEventListener('click',clear);
+window.addEventListener('pageshow',apply);
+</script>
+</body>
+</html>

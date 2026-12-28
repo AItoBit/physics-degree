@@ -6,6 +6,7 @@ on:
       - 'Year_1/Semester_1/Verso.zip'
       - 'Year_1/Semester_2/Verso.zip'
       - '.github/workflows/publish-verso.yml'
+      - 'Pages/**'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,7 @@ jobs:
           sparse-checkout: |
             Year_1/Semester_1/Verso.zip
             Year_1/Semester_2/Verso.zip
+            /Pages/
           sparse-checkout-cone-mode: false
       - name: Extract and check the first semester
         shell: bash
@@ -74,6 +76,8 @@ jobs:
           root = Path("_site")
           link_indexes(root, "SemesterOne", "Year_1/Semester_2/", "Explore the 11 second-semester books →")
           link_indexes(root / "Year_1/Semester_2", "SemesterTwo", "../../", "← Browse the first-semester books")
+      - name: Add years 2 to 4 and verify the public catalogue
+        run: python3 Pages/assemble.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
