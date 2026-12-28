@@ -1,0 +1,8 @@
+order = ["AstrophysicsFoundations"]
+show_imports = false
+docstrings_as_text = true
+hide_commands = ["namespace", "end"]
+
+[metadata]
+title = "Foundations of Astrophysics"
+description = "An undergraduate introduction to inference from astronomical observations."
