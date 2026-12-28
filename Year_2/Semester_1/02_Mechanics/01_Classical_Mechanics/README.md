@@ -25,6 +25,6 @@ Two masses on a line. The centre of mass divides their separation in the inverse
 10. [Speed and pressure in a pipe](ClassicalMechanics.lean#L705)
 11. [Nonlinear iteration and sensitivity](ClassicalMechanics.lean#L774)
 12. [Momentum as a coordinate](ClassicalMechanics.lean#L846)
-13. [A variational path and its numerical shadow](ClassicalMechanics.lean#L930)
+13. [A variational path and its numerical shadow](ClassicalMechanics.lean#L931)
 
 Read the scope note before each set of results. For an independent build run `lake build ClassicalMechanics` in [Year 2](../../../). For the Verso edition run `lake build :literateHtml` and select this title.

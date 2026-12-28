@@ -25,7 +25,7 @@ Series impedance in the inductive case. The horizontal leg is resistance. The si
 10. [Balanced three-phase geometry](AlternatingCurrent.lean#L575)
 11. [Power and its quadrature component](AlternatingCurrent.lean#L634)
 12. [Phase, power and bridge measurements](AlternatingCurrent.lean#L704)
-13. [Rotation and induction](AlternatingCurrent.lean#L764)
-14. [A cable with a finite travel time](AlternatingCurrent.lean#L821)
+13. [Rotation and induction](AlternatingCurrent.lean#L768)
+14. [A cable with a finite travel time](AlternatingCurrent.lean#L825)
 
 Read the scope note before each set of results. For an independent build run `lake build AlternatingCurrent` in [Year 2](../../../). For the Verso edition run `lake build :literateHtml` and select this title.

@@ -115,7 +115,7 @@ def main():
   intro=re.sub(r'^# .*$', '', intro, flags=re.M)
   svg,cap=graph(i)
   write(path/'figure.svg',svg)
-  extras[name]=[svg,cap,route(i)]
+  extras[name]=[svg,cap,route(i),title,audit['results'] if audit else []]
   count=f'{len(heads)} chapters · {len(items)} named results'
   shelf+=f'<article><small>0{i+1} &nbsp; / &nbsp; {count}</small><h2><a href="{href}/index.html">{title}</a></h2><p>{cap}</p></article>'
   root+=f'{i+1}. [{title}]({href}/) · {count}\n'
@@ -189,24 +189,49 @@ After changing a volume, run `lake env python verify.py --record` followed by `p
 """
 navigation="""
 document.addEventListener('DOMContentLoaded', () => {
+ for(const a of document.querySelectorAll('.module-toc a')){
+   const name=a.textContent.trim();
+   if(Object.hasOwn(yearTwoFigures,name)){
+     const [, , ,title,names]=yearTwoFigures[name];
+     a.textContent=title;
+     const n=document.createElement('small');
+     n.textContent=names.length+' results';a.after(n);
+   }
+ }
  const book=location.pathname.split('/').find(p=>Object.hasOwn(yearTwoFigures,p));
- const heads=[...document.querySelectorAll('h2')].filter(h=>/^\\d+\\./.test(h.textContent.trim()));
+ const heads=[...document.querySelectorAll('h2,h3')].filter(h=>/^\\d+\\./.test(h.textContent.trim()));
  if(!book||!heads.length)return;
- const [diagram,caption,routes]=yearTwoFigures[book];
+ const [diagram,caption,routes,title,names]=yearTwoFigures[book];
  const panel=document.createElement('div');
  panel.className='year-guide';
  panel.innerHTML=diagram;
  const text=document.createElement('p');
  text.textContent=caption;panel.append(text);
+ const here=location.href.split('#')[0];
  heads.forEach((h,i)=>{if(!h.id)h.id='lesson-'+(i+1)});
  for(const [label,chapters] of routes){
    const line=document.createElement('p');line.textContent=label+'  ';
    for(const c of chapters){
      if(!heads[c-1])continue;
-     const a=document.createElement('a');a.textContent=c;a.href='#'+heads[c-1].id;
+     const a=document.createElement('a');a.textContent=c;a.href=here+'#'+heads[c-1].id;
      a.title=heads[c-1].textContent;line.append(a);
    }
    panel.append(line)
+ }
+ const contents=document.createElement('details');
+ const summary=document.createElement('summary');summary.textContent='All chapters';contents.append(summary);
+ for(const h of heads){
+   const a=document.createElement('a');a.href=here+'#'+h.id;a.textContent=h.textContent;contents.append(a);
+ }
+ panel.append(contents);
+ if(names.length){
+   const evidence=document.createElement('details');
+   const top=document.createElement('summary');top.textContent='Verification · '+names.length+' named results';evidence.append(top);
+   const how=document.createElement('p');how.textContent='From Year_2, run lake env python verify.py '+book+'. Each line identifies the Lean declaration, source line and foundational principles used. Model assumptions are stated in the text.';evidence.append(how);
+   for(const [n,number,deps] of names){
+     const r=document.createElement('div');r.textContent=number+' · '+n+' · '+(deps.join(', ')||'no axioms');evidence.append(r)
+   }
+   panel.append(evidence)
  }
  heads[0].before(panel);
 });

@@ -3,3 +3,11 @@
 .year-guide p { font: 1rem/1.6 system-ui,sans-serif; }
 .year-guide a { padding: .15rem .4rem; display: inline-block; margin-inline: .12rem; border: solid 1px #87aaa4; border-radius: .28rem; }
 h2 { scroll-margin-top: 6rem; }
+.year-guide details { display:block; padding:.6em 0; font: .94rem/1.6 system-ui,sans-serif; overflow-wrap:anywhere; }
+.year-guide summary { cursor:pointer; font-weight:600; }
+.year-guide details a { display:block; border:0; }
+.year-guide details div { margin:.4em 0; }
+h3 { scroll-margin-top:6rem; }
+.landing-page .module-toc li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid #839f99; }
+.landing-page .module-toc small { font: .88rem system-ui,sans-serif; }
+.landing-page .module-toc { padding:0; }
