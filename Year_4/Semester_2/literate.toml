@@ -1,0 +1,9 @@
+landing_page = "YearFour"
+show_imports = false
+docstrings_as_text = true
+hide_commands = ["namespace", "end", "open", "set_option", "section"]
+extra_css = ["reader.css"]
+
+[metadata]
+title = "Physics | Year Four • Semester 2"
+description = "An English collection of worked physics lessons with executable Lean proofs."

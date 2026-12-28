@@ -1,0 +1,1 @@
+body{font-size:17px;line-height:1.66} p,li{max-width:75ch} h1,h2,h3{line-height:1.22;letter-spacing:-.023em;scroll-margin-top:90px} h1{padding-top:1em;border-top:3px solid #32847e} h2{font-size:1.38rem} pre{overflow:auto;border-radius:5px;font-size:.91em} @media print{h1{break-before:page}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}

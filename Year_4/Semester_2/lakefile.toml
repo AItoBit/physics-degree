@@ -1,0 +1,62 @@
+name = "PhysicsYearFour"
+defaultTargets = ["Primer", "Stellar", "Radiation", "Electronics", "ReactionTheory", "NuclearReactions", "Complexity", "QuantumInformation", "Nanoelectronics", "QuantumFields", "StandardModel", "Thesis", "Typesetting", "YearFour", "Verification"]
+
+[[lean_lib]]
+name = "Primer"
+srcDir = "."
+
+[[lean_lib]]
+name = "Stellar"
+srcDir = "01_Astrophysics"
+
+[[lean_lib]]
+name = "Radiation"
+srcDir = "01_Astrophysics"
+
+[[lean_lib]]
+name = "Electronics"
+srcDir = "02_Physical_Electronics"
+
+[[lean_lib]]
+name = "ReactionTheory"
+srcDir = "03_Nuclear_Structure_Reactions"
+
+[[lean_lib]]
+name = "NuclearReactions"
+srcDir = "03_Nuclear_Structure_Reactions"
+
+[[lean_lib]]
+name = "Complexity"
+srcDir = "04_Complex_Systems"
+
+[[lean_lib]]
+name = "QuantumInformation"
+srcDir = "05_Quantum_Information"
+
+[[lean_lib]]
+name = "Nanoelectronics"
+srcDir = "06_Nanoelectronics"
+
+[[lean_lib]]
+name = "QuantumFields"
+srcDir = "07_Fields_Particles"
+
+[[lean_lib]]
+name = "StandardModel"
+srcDir = "07_Fields_Particles"
+
+[[lean_lib]]
+name = "Thesis"
+srcDir = "08_Final_Project"
+
+[[lean_lib]]
+name = "Typesetting"
+srcDir = "08_Final_Project"
+
+[[lean_lib]]
+name = "YearFour"
+srcDir = "."
+
+[[lean_lib]]
+name = "Verification"
+srcDir = "."
