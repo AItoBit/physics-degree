@@ -29,7 +29,9 @@ for k in sorted(BOOKS,key=lambda k:BOOKS[k][0]):
     assert len(ch)==len(set(c['title'] for c in ch)) and max(x for _,r,_ in routes for x in r)<=len(ch)
 def put(p,t):
     p.parent.mkdir(exist_ok=True)
-    p.write_text(t.rstrip()+'\n',encoding='utf8')
+    t=t.rstrip()+'\n'
+    if not p.exists() or p.read_text(encoding='utf8')!=t:
+        p.write_bytes(t.encode('utf8'))
 def page(p,t,lines):
     put(p,'import Std\n\n/-!\n# '+t+'\n\n'+'\n'.join(lines)+'\n-/')
 root=['Choose a subject or start with a reading route. Each chapter has an explanatory argument, a Lean proof, a solved problem and a note on its assumptions.','']
@@ -40,6 +42,7 @@ for group,keys in groups.items():
 config+='\n[modules."SemesterOne"]\ntitle = "First semester"\n\n[modules."SemesterOne.Verso"]\ntitle = "Reading routes"\n\n[modules."SemesterOne.Verification"]\ntitle = "Verification"\n'
 total,tasks,chapters=[sum(r[name] for r in metadata.values()) for name in ('results','exercises','chapters')]
 index=['# Physics degree · First semester','',f'Eleven English books across five subjects. The {chapters} chapters include {tasks} solved problems and {total} named results in Lean 4.','', 'Each PDF has linked contents, a figure, three reading routes and a verification index. The Lean source doubles as the Verso edition.','']
+index+=['[Start here · From a measurement to a proof](Reading.md) introduces the notation and works through a complete argument.','','[Download the Verso edition](Verso.zip) for the searchable web version of all eleven books. Extract the archive and follow START.txt.','']
 matrix=['# Verification','', f'The index links to {total} named proofs, including the {tasks} solved problems. Coverage refers to this edition. Physical observations, empirical laws and the semantics of external programming languages are outside the Lean kernel.','', 'Use the [semester guide](README.md#rebuild-and-check) to check the pinned sources.','']
 for group,keys in groups.items():
     path=parse(keys[0])[0].parents[1]
@@ -85,7 +88,7 @@ page(ROOT/'SemesterOne/Verso.lean','Reading routes',guide)
 page(ROOT/'SemesterOne/Verification.lean','Verification',ver)
 put(ROOT/'literate.toml',config)
 put(ROOT/'Verification.md','\n'.join(matrix))
-index+=['## Rebuild and check','','Use the Lean version specified in lean-toolchain. From this directory with Lake and Python 3, run','','    lake exe cache get','    lake build','    lake env python verify.py','    lake query :literateHtml','    python -m http.server 8000 --directory .lake/build/literate-html','','Open [the local edition](http://localhost:8000/). For a single book, try **lake build Programming.C** and **lake env python verify.py C**. Each book can be read on its own. The common project pins Mathlib and Verso for all five courses.','','[Verification index](Verification.md) · [Programming examples](03_Programming/README.md)','','The proof check covers the precise propositions in these volumes. A physical law introduced as an assumption remains an assumption. For C, C++ and Python the models describe selected values, transitions and invariants. The executable examples have separate tests.','','## Regenerate the editions','','Run python tools/navigation.py to rebuild the guides. To typeset the PDFs, install ReportLab and point BOOK_FONTS to a directory with Source Serif 4 and Source Sans 3 in Regular and Semibold, and JuliaMono Regular, as static TrueType files. Run python tools/print_books.py. Run python tools/study.py with PyMuPDF installed to refresh the figures in Verso.']
+index+=['## Rebuild and check','','Use the Lean version specified in lean-toolchain. From this directory with Lake and Python 3, run','','    lake exe cache get','    lake build','    lake env python verify.py --built','    lake query :literateHtml','    python -m http.server 8000 --directory .lake/build/literate-html','','The compiled audit imports all eleven volumes and checks the axiom dependencies of each named result. Run **lake env python verify.py** without the flag to recheck each source independently.','','Open [the local edition](http://localhost:8000/). For a single book, try **lake build Programming.C** and **lake env python verify.py C**. Each book can be read on its own. The common project pins Mathlib and Verso for all five courses.','','[Verification index](Verification.md) · [Programming examples](03_Programming/README.md)','','The proof check covers the precise propositions in these volumes. A physical law introduced as an assumption remains an assumption. For C, C++ and Python the models describe selected values, transitions and invariants. The executable examples have separate tests.','','## Regenerate the editions','','Run python tools/navigation.py to rebuild the guides. To typeset the PDFs, install ReportLab and point BOOK_FONTS to a directory with Source Serif 4 and Source Sans 3 in Regular and Semibold, and JuliaMono Regular, as static TrueType files. Run python tools/print_books.py. Run python tools/study.py with PyMuPDF installed to refresh the figures in Verso. Rebuild the site with lake query :literateHtml and run python tools/package_site.py to check the book links, chapters and declaration names and create Verso.zip.']
 put(ROOT/'README.md','\n'.join(index))
 put(ROOT/'web/books.json',json.dumps(metadata,ensure_ascii=False,indent=2))
 print('chapters, results, problems',chapters,total,tasks)

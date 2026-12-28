@@ -4,6 +4,10 @@ Eleven English books across five subjects. The 164 chapters include 164 solved p
 
 Each PDF has linked contents, a figure, three reading routes and a verification index. The Lean source doubles as the Verso edition.
 
+[Start here · From a measurement to a proof](Reading.md) introduces the notation and works through a complete argument.
+
+[Download the Verso edition](Verso.zip) for the searchable web version of all eleven books. Extract the archive and follow START.txt.
+
 ## [Analysis I](01_Analysis_I/)
 
 | Book | PDF | Lean and Verso | Chapters | Results | Solved problems |
@@ -46,9 +50,11 @@ Use the Lean version specified in lean-toolchain. From this directory with Lake 
 
     lake exe cache get
     lake build
-    lake env python verify.py
+    lake env python verify.py --built
     lake query :literateHtml
     python -m http.server 8000 --directory .lake/build/literate-html
+
+The compiled audit imports all eleven volumes and checks the axiom dependencies of each named result. Run **lake env python verify.py** without the flag to recheck each source independently.
 
 Open [the local edition](http://localhost:8000/). For a single book, try **lake build Programming.C** and **lake env python verify.py C**. Each book can be read on its own. The common project pins Mathlib and Verso for all five courses.
 
@@ -58,4 +64,4 @@ The proof check covers the precise propositions in these volumes. A physical law
 
 ## Regenerate the editions
 
-Run python tools/navigation.py to rebuild the guides. To typeset the PDFs, install ReportLab and point BOOK_FONTS to a directory with Source Serif 4 and Source Sans 3 in Regular and Semibold, and JuliaMono Regular, as static TrueType files. Run python tools/print_books.py. Run python tools/study.py with PyMuPDF installed to refresh the figures in Verso.
+Run python tools/navigation.py to rebuild the guides. To typeset the PDFs, install ReportLab and point BOOK_FONTS to a directory with Source Serif 4 and Source Sans 3 in Regular and Semibold, and JuliaMono Regular, as static TrueType files. Run python tools/print_books.py. Run python tools/study.py with PyMuPDF installed to refresh the figures in Verso. Rebuild the site with lake query :literateHtml and run python tools/package_site.py to check the book links, chapters and declaration names and create Verso.zip.

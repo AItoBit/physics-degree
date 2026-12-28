@@ -283,7 +283,19 @@ def bodyPage(ch,j,i,seq,k):
     foot(ch['scope'])
 def index():
     items=[i for ch in chapters for i in ch['items']]
-    for start in range(0,count,29):
+    # Keep each chapter together and balance the last two or three index pages.
+    # Reserve space for the verification instructions on the first page.
+    from itertools import combinations
+    cuts=[sum(len(ch['items']) for ch in chapters[:i]) for i in range(1,len(chapters))]
+    def segments(c):
+        edges=(0,)+c+(count,)
+        return list(zip(edges,edges[1:]))
+    def cost(c):
+        sizes=[b-a for a,b in segments(c)]
+        return max(sizes)>29, sum((n-count/len(sizes))**2 for n in sizes), sizes[0]
+    split=min(combinations(cuts,(count-1)//29),key=cost)
+    assert not cost(split)[0]
+    for start,stop in segments(split):
         head('Result index', 'verify' if not start else 'verify'+str(start))
         if not start:c.addOutlineEntry('Verification and result index','verify',0)
         text(M,754,'Verification' if not start else 'Result index',26,'Strong')
@@ -297,8 +309,8 @@ def index():
         else:y=711
         for x,t in [(M,'ID'),(M+54,'KIND'),(M+146,'DECLARATION'),(W-M-22,'PAGE')]:text(x,y,t,8.8,'Bold',accent)
         y-=7
-        step=min(21.5,(y-53)/min(29,count-start))
-        for obj in items[start:start+29]:
+        step=min(21.5,(y-53)/(stop-start))
+        for obj in items[start:stop]:
             line(M,y,W-M,y,'#D5DDE3',.42)
             y-=step;yy=y+step*.29
             text(M,yy,obj['id'],9.7,'Label',grey)
