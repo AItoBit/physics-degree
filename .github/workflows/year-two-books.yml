@@ -19,7 +19,7 @@ jobs:
     env:
       LEAN_NUM_THREADS: "2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: leanprover/lean-action@v1
@@ -38,19 +38,25 @@ jobs:
         run: |
           failed=0
           for path in Semester_*/*/*/*.lean; do
+            rm -f "$(dirname "$path")/verification.json"
             lake env python3 verify.py --record "$(basename "$path" .lean)" || failed=1
+          done
+          for report in Semester_*/*/*/verification.json; do
+            if [ -f "$report" ]; then
+              echo "Evidence $report $(base64 -w0 "$report")"
+            fi
           done
           exit "$failed"
       - name: Keep verification records
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: verification
           path: Year_2/Semester_*/*/*/verification.json
       - name: Build the interactive edition
         working-directory: Year_2
         run: lake build :literateHtml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: year-two-verso
           path: Year_2/.lake/build/literate-html/

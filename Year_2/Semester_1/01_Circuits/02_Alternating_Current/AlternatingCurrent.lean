@@ -758,7 +758,11 @@ Nonzero arm sums ensure the argument works in both directions.
 theorem ac_bridge (a b c d : ℂ) (h : a+b ≠ 0) (g : c+d ≠ 0) :
     b/(a+b) = d/(c+d) ↔ b*c = a*d := by
   rw [div_eq_div_iff h g, mul_add, mul_add, mul_comm d b, mul_comm d a]
-  exact add_left_inj
+  constructor
+  · intro heq
+    exact add_right_cancel heq
+  · intro heq
+    rw [heq]
 
 /-!
 ## 13. Rotation and induction
@@ -815,7 +819,7 @@ still includes any power subsequently consumed by mechanical losses.
 theorem converted (A N n : ℝ) (h : 0 < N) :
     A - A*((N-n)/N) = A*(n/N) := by
   field_simp
-  <;> ring
+  ring
 
 /-!
 ## 14. A cable with a finite travel time
@@ -884,6 +888,6 @@ theorem delivered_fraction (R Z : ℝ) (hr : 0 ≤ R) (hz : 0 < Z) :
     1 - ((R-Z)/(R+Z))^2 = 4*R*Z/(R+Z)^2 := by
   have h : R+Z ≠ 0 := by positivity
   field_simp
-  <;> ring
+  ring
 
 end AlternatingCurrent

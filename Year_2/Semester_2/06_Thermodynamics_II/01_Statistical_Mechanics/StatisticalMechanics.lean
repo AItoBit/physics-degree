@@ -302,7 +302,8 @@ is the partition function itself. Its positivity permits cancellation.
 theorem canonical_probability {ι : Type} (s : Finset ι) (hs : s.Nonempty)
     (β : ℝ) (E : ι → ℝ) :
     (∑ i ∈ s, weight β (E i) / partition s β E) = 1 := by
-  rw [← Finset.sum_div]
+  simp_rw [div_eq_mul_inv]
+  rw [← Finset.sum_mul, ← div_eq_mul_inv]
   exact div_self (partition_pos s hs β E).ne'
 
 /-!
@@ -365,7 +366,8 @@ this multiplies the same exponential.
 lemma weight_rate (ε β : ℝ) :
     HasDerivAt (fun b => weight b ε) (-ε*weight β ε) β := by
   convert (((hasDerivAt_id' β).neg.mul_const ε).exp) using 1
-  <;> simp [weight] <;> ring
+  <;> simp [weight]
+  ring
 
 /-!
 **Theorem.** The derivative of the mean energy with respect to β is
@@ -518,7 +520,6 @@ theorem gas_pressure (N V C P T : ℝ) (hv : 0 < V)
     (pressure : P = T * deriv (fun x => N*log x+C) V) : P*V = N*T := by
   rw [pressure, (volume_rate N V C hv).deriv]
   field_simp
-  ring
 
 /-!
 **Example.** At density 1/5, temperature 10 and B = −1/2, compare
@@ -889,7 +890,6 @@ the sampling times.
 theorem diffusion_law (h τ : ℝ) (n : ℕ) (ht : 0 < τ) :
     (n : ℝ)*h^2 = 2*(h^2/(2*τ))*(n*τ) := by
   field_simp
-  ring
 
 /-!
 ## 13. From microscopic drift to conductivity

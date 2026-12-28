@@ -889,6 +889,7 @@ theorem canonical_partials (m k q p : ℝ) (hm : 0 < m) :
   · convert ((((hasDerivAt_id' p).pow 2).div_const (2*m)).add_const (k*q^2/2)) using 1
     simp [hamiltonian]
     field_simp
+    ring
   · convert (((((hasDerivAt_id' q).pow 2).const_mul k).div_const 2).const_add (p^2/(2*m))) using 1
     simp [hamiltonian]
     ring
