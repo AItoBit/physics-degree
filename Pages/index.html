@@ -82,6 +82,9 @@ li:last-child{border-bottom:1px solid var(--line)}
 .shared p,.description{font-size:.95rem;line-height:1.55;color:#3d565c}
 .description{margin:18px 0 0 36px}
 #results{font-variant-numeric:tabular-nums}
+.availability{margin:14px 0 0;color:var(--soft);font-size:.92rem;line-height:1.7}
+.availability a{color:var(--sea);font-weight:600}
+.availability a:hover{text-decoration-thickness:2px}
 #view{max-width:100%;height:48px;cursor:pointer;color:var(--ink);border-radius:4px;border:1px solid #96aaa5;background:white;padding:0 10px;font:inherit;font-size:.91rem}
 #view:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
 .edition{font:.88rem/1.4 system-ui,sans-serif;color:#775025;margin:7px 0 0 36px}
@@ -136,10 +139,13 @@ h1{font-size:13vw}.years span{display:none}
 <button hidden type="button" id="clear">Clear search</button>
 <select id="view" aria-label="Filter by reading availability">
 <option value="all">All courses</option>
+<option value="books">With standalone books</option>
 <option value="pending">Missing standalone books</option>
+<option value="fieldbook">Fieldbook chapters only</option>
 <option value="empty">No reading yet</option>
 </select>
 <span role="status" id="results" aria-live="polite">53 books</span></form>
+<p class="availability" hidden><a href="?view=pending#library" id="backlog"></a><span id="breakdown"></span></p>
 <div class="empty" hidden><h2>No matching courses</h2><p>Try a shorter search or clear the filter.</p></div>
 <section id="year-1" aria-labelledby="h1">
 <div class="sectionhead"><h2 id="h1">Year 1</h2><span class="count">22 books</span></div>
@@ -477,7 +483,7 @@ const find=(s,root=document)=>root.querySelector(s);
 const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const search=find('form'), box=find('#q'), reset=find('#clear'), view=find('#view');
 const selected=new URLSearchParams(location.search).get('view');
-if(['pending','empty'].includes(selected))view.value=selected;
+if([...view.options].some(option=>option.value===selected))view.value=selected;
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ');
 const count=(n,word)=>n+' '+word+(n===1?'':'s');
 const courses=all('.course').map(el=>{
@@ -490,14 +496,23 @@ const courses=all('.course').map(el=>{
     row:link.closest('li')||link,
     text:plain([path,heading.textContent,shared,link.textContent,link.dataset.topics||''].join(' '))
   }));
-  return {el,items,empty:!!find('.pending',el),owed:Number(el.dataset.pending||0)};
+  const kind=chapter?'fieldbook':find('.pending',el)?'empty':'books';
+  return {el,items,kind,owed:Number(el.dataset.pending||0)};
 });
+const outstanding=courses.filter(c=>c.owed);
+const totalOwed=outstanding.reduce((sum,c)=>sum+c.owed,0);
+find('#backlog').textContent=count(totalOwed,'book')+' pending across '+count(outstanding.length,'course');
+const chapters=outstanding.filter(c=>c.kind==='fieldbook').length;
+const emptyCourses=outstanding.filter(c=>c.kind==='empty').length;
+find('#breakdown').textContent='. Of these, '+chapters+' have only a fieldbook chapter and '+emptyCourses+' have no reading yet.';
 function apply(){
   const terms=plain(box.value).trim().split(/\s+/);
   const filtered=view.value!=='all';
+  const showPending=filtered&&view.value!=='books';
   const active=terms[0]!=='' || filtered;
-  for(const {el,items,empty,owed} of courses){
-    const exclude=(view.value==='empty'&&!empty)||(view.value==='pending'&&!owed);
+  find('.availability').hidden=active||!totalOwed;
+  for(const {el,items,kind,owed} of courses){
+    const exclude=filtered&&(view.value==='pending'?!owed:kind!==view.value);
     const note=find('.edition',el);
     if(note)note.hidden=!filtered;
     for(const {row,text} of items){
@@ -519,14 +534,14 @@ function apply(){
     const pending=shown.reduce((n,c)=>n+Number(c.dataset.pending||0),0);
     section.hidden=!books&&!pending;
     const label=shared&&books?'1 shared book':count(books,'book');
-    find('.count',section).textContent=filtered ? count(pending,'book')+' pending' : label;
+    find('.count',section).textContent=showPending ? count(pending,'book')+' pending' : label;
     volumes+=books;
     shownCourses+=shown.length;
     remaining+=pending;
   }
   find('.empty').hidden=!!(volumes+shownCourses);
   reset.hidden=!active;
-  const summary=filtered ? count(remaining,'book')+' pending' : count(volumes,'book');
+  const summary=showPending ? count(remaining,'book')+' pending' : count(volumes,'book');
   find('#results').textContent=summary+' · '+count(shownCourses,'course');
 }
 function changeView(){
