@@ -1,3 +1,4 @@
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -38,6 +39,8 @@ distance deduced from the isotropic, unobscured model can be biased.
 -/
 
 namespace AstrophysicsFoundations
+
+noncomputable section
 
 /-- Flux for a source whose luminosity divided by 4π is `c`. -/
 def flux (c r : ℝ) : ℝ := c / r ^ 2
@@ -203,4 +206,115 @@ theorem half_slope_twice_distance (baseline slope : ℝ) (hs : 0 < slope) :
   unfold distanceFromSlope
   field_simp [ne_of_gt hs] <;> ring
 
+/-!
+## 3. Magnitudes, thermal radiation, and stellar radii
+
+### A logarithmic brightness scale
+
+Astronomers report apparent brightness in magnitudes. For two positive
+fluxes $F_1$ and $F_2$ measured through the same filter, the magnitude
+difference is $m_2-m_1=-2.5\log_{10}(F_2/F_1)$. A larger flux therefore
+corresponds to a smaller magnitude. A difference of five magnitudes
+means a factor of one hundred in flux: if $F_2/F_1=1/100$, the base-ten
+logarithm is $-2$ and $m_2-m_1=5$.
+
+This comparison depends on the filter and applies to flux in that band.
+The total flux across all wavelengths is called the bolometric flux.
+A bolometric correction estimates the difference between a magnitude in a
+particular band and one based on total flux. The correction depends on
+the spectrum. It is not a universal constant.
+
+### Inferring a radius from total flux
+
+An ideal blackbody surface at absolute temperature $T$ radiates a total
+power per unit area of $\sigma T^4$, where $\sigma$ is the
+Stefan–Boltzmann constant. For a star, its effective temperature
+$T_{\mathrm{eff}}$ is defined so that its total luminosity equals that
+of a blackbody of the same surface area. This definition of temperature
+does not require the spectrum to be a perfect blackbody.
+
+For a spherical star of radius $R$, the surface has area $4\pi R^2$.
+Its total luminosity is therefore $4\pi R^2\sigma T_{\mathrm{eff}}^4$.
+In the unobscured isotropic model of Chapter 1 at distance $d$, the
+flux at the detector is
+$F=\sigma T_{\mathrm{eff}}^4(R/d)^2$.
+In Lean, `surfaceExitance` is the total power per unit stellar surface
+area, so it can represent $\sigma T_{\mathrm{eff}}^4$ directly.
+The formula above follows by factoring out the dimensionless squared
+radius-to-distance ratio. At fixed surface exitance and fixed distance
+the detector flux is proportional to $R^2$.
+-/
+
+def thermalFlux (surfaceExitance radius distance : ℝ) : ℝ :=
+  flux (surfaceExitance * radius ^ 2) distance
+
+theorem thermalFlux_geometry (surfaceExitance radius distance : ℝ)
+    (hd : 0 < distance) :
+    thermalFlux surfaceExitance radius distance =
+      surfaceExitance * (radius / distance) ^ 2 := by
+  unfold thermalFlux flux
+  field_simp [ne_of_gt hd] <;> ring
+
+/-!
+**Worked example.** A surface emits 36 power units per unit area. The
+detector measures 1 unit per unit area and the distance is 12 length
+units. The squared radius-to-distance ratio is $1/36$. The radius is
+positive, so that ratio is $1/6$ and the inferred radius is 2 length
+units. Here is the forward check with exact numbers.
+-/
+example : thermalFlux 36 2 12 = 1 := by
+  norm_num [thermalFlux, flux]
+
+/-!
+**Exercise 1.** At the same distance, star A and star B have the same
+surface exitance, but B has three times the radius. Find the ratio of
+their bolometric fluxes.
+
+**Solution.** Squaring the factor of three gives nine. Everything other
+than radius is held fixed, so B's flux is nine times A's. The proof below
+first divides by the common distance inside each radius ratio and then
+uses the squared product rule.
+-/
+
+theorem thermalFlux_triple_radius (surfaceExitance radius distance : ℝ)
+    (hd : 0 < distance) :
+    thermalFlux surfaceExitance (3 * radius) distance =
+      9 * thermalFlux surfaceExitance radius distance := by
+  rw [thermalFlux_geometry _ _ _ hd, thermalFlux_geometry _ _ _ hd]
+  rw [mul_div_assoc]
+  ring
+
+/-!
+**Exercise 2.** Keep bolometric flux and distance fixed. Compare two
+inferences for the same star when the second effective temperature
+is twice the first. What happens to the inferred radius?
+
+**Solution.** Doubling the temperature multiplies surface exitance by
+$2^4=16$. The geometric factor must fall by the same factor to keep
+flux fixed. With positive radii, the radius inferred from the higher
+temperature is one quarter as large. The algebraic identity below
+checks this invariance without taking a square root.
+-/
+
+theorem thermalFlux_temperature_radius_tradeoff
+    (surfaceExitance radius distance : ℝ) (hd : 0 < distance) :
+    thermalFlux (16 * surfaceExitance) (radius / 4) distance =
+      thermalFlux surfaceExitance radius distance := by
+  rw [thermalFlux_geometry _ _ _ hd, thermalFlux_geometry _ _ _ hd]
+  ring
+
+/-!
+### What can invalidate the inference?
+
+A filter measurement alone is not a bolometric measurement. Dust can
+remove more blue light than red light, changing both the brightness and
+an estimate of effective temperature based on colour. An unresolved
+companion can contribute light without increasing the radius of either
+star. Start by recording which flux was measured, whether and how
+extinction was corrected, how the distance was obtained, and what
+temperature model was used. Give a conditional radius estimate when
+these assumptions cannot be checked independently.
+-/
+
+end
 end AstrophysicsFoundations
