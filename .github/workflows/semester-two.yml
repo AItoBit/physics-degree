@@ -35,6 +35,8 @@ jobs:
         run: python3 verify.py
       - name: Render the Verso edition
         run: lake build :literateHtml
+      - name: Check every declaration is visible in its book
+        run: python3 verify.py --html
       - uses: actions/upload-artifact@v4
         with:
           name: semester-two-reader

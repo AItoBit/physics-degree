@@ -1,7 +1,7 @@
 landing_page = "SemesterTwo"
 show_imports = false
 docstrings_as_text = true
-hide_commands = ["namespace", "end", "open", "set_option", "section", "noncomputable section", "module", "public section"]
+hide_commands = ["namespace", "end", "set_option", "section", "noncomputable section", "module", "public section"]
 extra_css = ["reader.css"]
 extra_js = ["reader.js"]
 

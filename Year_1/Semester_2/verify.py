@@ -34,6 +34,20 @@ def main():
     if len(files) != 11:
         raise ValueError("Expected eleven independently importable books")
     targets = [n for f in files.values() for n in declarations(f)]
+    if sys.argv[1:] == ["--html"]:
+        html_dir = ROOT / ".lake" / "build" / "literate-html"
+        missing = []
+        for book, path in files.items():
+            page = (html_dir / book / "index.html").read_text(encoding="utf8")
+            # An expected name in the search index alone is insufficient.
+            anchors = set(re.findall(r'\bid="([^"]+)"', page))
+            for target in declarations(path):
+                if target.replace(".", "___") not in anchors:
+                    missing.append(target)
+        if missing:
+            sys.exit("Missing Verso targets " + ", ".join(missing))
+        print(f"Found all {len(targets)} Lean declarations in the rendered volumes.")
+        return
     source = "".join(f"import {name}\n" for name in files)
     source += "".join(f"#check @{n}\n#print axioms {n}\n" for n in targets)
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], input=source,
