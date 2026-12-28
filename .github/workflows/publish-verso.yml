@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'Year_1/Semester_1/Verso.zip'
+      - 'Year_1/Semester_2/Verso.zip'
       - '.github/workflows/publish-verso.yml'
   workflow_dispatch:
 
@@ -22,9 +23,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: Year_1/Semester_1/Verso.zip
+          sparse-checkout: |
+            Year_1/Semester_1/Verso.zip
+            Year_1/Semester_2/Verso.zip
           sparse-checkout-cone-mode: false
-      - name: Extract and check the eleven books and study guides
+      - name: Extract and check the first semester
         shell: bash
         run: |
           python3 -m zipfile -e Year_1/Semester_1/Verso.zip _site
@@ -39,6 +42,38 @@ jobs:
           do
             test -s "$page/index.html"
           done
+      - name: Extract and check the second semester
+        shell: bash
+        run: |
+          python3 -m zipfile -e Year_1/Semester_2/Verso.zip _site/Year_1/Semester_2
+          cd _site/Year_1/Semester_2
+          test -s index.html
+          test -s reader.js
+          test -s reader.css
+          test -s ./-verso-search/searchIndex.js
+          for page in Multivariable VectorCalculus BasicAnalysis ThermalFields ModernPhysics \
+                      EngineeringNumerics NumericalAnalysis Laboratory DataFitting \
+                      LinearAlgebraII TensorCalculus Verification search
+          do
+            test -s "$page/index.html"
+          done
+      - name: Connect the two semester indexes
+        shell: python
+        run: |
+          from pathlib import Path
+
+          # Each edition sets its own <base>, including on its module index.
+          def link_indexes(directory, module, href, label):
+              for page in (directory / "index.html", directory / module / "index.html"):
+                  html = page.read_text(encoding="utf-8")
+                  if "</h2>" not in html:
+                      raise ValueError(f"Missing semester heading in {page}")
+                  nav = f'<nav aria-label="Year 1"><p><a href="{href}">{label}</a></p></nav>'
+                  page.write_text(html.replace("</h2>", "</h2>" + nav, 1), encoding="utf-8")
+
+          root = Path("_site")
+          link_indexes(root, "SemesterOne", "Year_1/Semester_2/", "Explore the 11 second-semester books →")
+          link_indexes(root / "Year_1/Semester_2", "SemesterTwo", "../../", "← Browse the first-semester books")
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site

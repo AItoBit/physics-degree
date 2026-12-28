@@ -1,5 +1,7 @@
 # Physics Degree · Year 1, Semester 2
 
+[Read the eleven books online](https://aitobit.github.io/physics-degree/Year_1/Semester_2/) · [Download the Verso website](Verso.zip)
+
 Eleven standalone English volumes share one project. Choose a volume for its
 reading routes, chapter index, solved exercises and Lean declarations.
 
