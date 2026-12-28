@@ -60,4 +60,3 @@ document.addEventListener("DOMContentLoaded", () => {
 .mod-doc h2 {scroll-margin-top:6rem;}
 .mod-doc p {line-height:1.65}
 """,encoding='utf8')
-

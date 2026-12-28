@@ -97,4 +97,3 @@ if __name__ == '__main__':
     for key in BOOKS:
         f,ch=parse(key)
         print(key,len(ch),sum(len(c['items']) for c in ch),max(len(c['scope']) for c in ch))
-

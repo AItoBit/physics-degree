@@ -92,4 +92,3 @@ index+=['## Rebuild and check','','Use the Lean version specified in lean-toolch
 put(ROOT/'README.md','\n'.join(index))
 put(ROOT/'web/books.json',json.dumps(metadata,ensure_ascii=False,indent=2))
 print('chapters, results, problems',chapters,total,tasks)
-

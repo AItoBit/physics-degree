@@ -717,4 +717,3 @@ theorem collisionMass (m E p : ℝ) (hm : 0 ≤ m)
   constructor <;> linarith
 
 end GeneralPhysicsI.Laws
-

@@ -27,6 +27,11 @@ def inspect_source(file):
 def verify(files, built=False):
     if not built and len(files) != 1:
         raise ValueError("Check a single source at a time unless importing compiled modules.")
+    if built:
+        # Lake hashes normalized Lean text. Line-ending changes can make unchanged
+        # sources newer than the corresponding compiled files.
+        targets = [f"+{file.parent.name}.{file.stem}" for file in files]
+        subprocess.run(["lake", "build", *targets], cwd=ROOT, check=True)
     declarations = {}
     text = ""
     for file in files:
@@ -34,7 +39,7 @@ def verify(files, built=False):
         declarations[ns] = ids
         if built:
             obj = ROOT / ".lake/build/lib/lean" / file.parent.name / (file.stem + ".olean")
-            if not obj.is_file() or obj.stat().st_mtime_ns < file.stat().st_mtime_ns:
+            if not obj.is_file():
                 raise ValueError(f"{ns}: run lake build before using --built")
             text += f"import {ns}\n"
         else:
@@ -77,4 +82,3 @@ if __name__ == "__main__":
         sys.exit("No books found")
     total = verify(files, True) if args.built else sum(verify([f]) for f in files)
     print(f"Checked {total} named results in {len(files)} books.")
-

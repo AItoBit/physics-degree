@@ -79,4 +79,3 @@ if __name__ == "__main__":
         if archive.testzip() is not None:
             raise ValueError("Damaged archive")
         print(f"{len(archive.namelist())} files, {destination.stat().st_size} bytes")
-
