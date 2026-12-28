@@ -1,16 +1,6 @@
-/tmp/astro-math.js:31
-})();
- ^
-
-SyntaxError: Unexpected token ')'
-    at wrapSafe (node:internal/modules/cjs/loader:1873:18)
-    at checkSyntax (node:internal/main/check_syntax:88:3)
-
-Node.js v24.24.0
 // Literate module comments are Markdown. Convert the inline dollar pairs
 // in prose only. Leave the Lean listings, links and literal code intact.
 (() => {
-  for (const a of document.querySelectorAll('a[href]')) {
   if (!window.katex) return;
   for (const block of document.querySelectorAll('.md-text.mod-doc')) {
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
