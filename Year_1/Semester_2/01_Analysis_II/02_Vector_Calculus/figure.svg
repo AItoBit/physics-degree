@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">Circulation around a rectangle</title>
+  <desc id="desc">Chapter 10. Follow the arrows counterclockwise in the field (−y, x). Add opposite edges first. Each pair contributes six units of circulation around this three-by-two rectangle.</desc>
+  <rect width="760" height="330" fill="#f5f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#143241">
+    <text x="28" y="36" font-size="24" font-weight="600" fill="#143241" text-anchor="start">Circulation around a rectangle</text>
+    <path d="M28 51 H732" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M85 251 L313 251 V99 H85 Z" stroke="#00766a" stroke-width="1" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M161 99 v152" stroke="#a6bab9" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <path d="M237 99 v152" stroke="#a6bab9" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <path d="M85 175 H313" stroke="#a6bab9" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <path d="M85 99 H313 M85 251 H313" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M85 99 V251 M313 99 V251" stroke="#c05632" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M173 251 L197 251" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M212 251 L197.0 243.5 L197.0 258.5 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M225 99 L201 99" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M186 99 L201.0 106.5 L201.0 91.5 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M85 151 L85 171" stroke="#c05632" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M85 186 L92.5 171.0 L77.5 171.0 Z" stroke="#c05632" stroke-width="1" fill="#c05632" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M313 200 L313 179" stroke="#c05632" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M313 164 L305.5 179.0 L320.5 179.0 Z" stroke="#c05632" stroke-width="1" fill="#c05632" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="199" y="84" font-size="18" font-weight="600" fill="#00766a" text-anchor="middle">Top   +6</text>
+    <text x="199" y="280" font-size="18" font-weight="600" fill="#00766a" text-anchor="middle">Bottom   0</text>
+    <text x="67" y="180" font-size="19" font-weight="600" fill="#c05632" text-anchor="end">0</text>
+    <text x="330" y="180" font-size="19" font-weight="600" fill="#c05632" text-anchor="start">+6</text>
+    <text x="76" y="275" font-size="16" font-weight="400" fill="#143241" text-anchor="end">(0, 0)</text>
+    <text x="322" y="93" font-size="16" font-weight="400" fill="#143241" text-anchor="start">(3, 2)</text>
+    <path d="M143 156 H255 V194 H143 Z" stroke="#d6e9e2" stroke-width="1" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="199" y="182" font-size="20" font-weight="600" fill="#143241" text-anchor="middle">Area = 6</text>
+    <path d="M387 69 V301" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="410" y="88" font-size="21" font-weight="600" fill="#143241" text-anchor="start">Field F(x, y) = (−y, x)</text>
+    <path d="M410 130 h27" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="449" y="136" font-size="18" font-weight="600" fill="#00766a" text-anchor="start">Horizontal edges</text>
+    <text x="410" y="166" font-size="18" font-weight="400" fill="#143241" text-anchor="start">0 + (−2)(−3) = 6</text>
+    <path d="M410 203 h27" stroke="#c05632" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="449" y="209" font-size="18" font-weight="600" fill="#c05632" text-anchor="start">Vertical edges</text>
+    <text x="410" y="239" font-size="18" font-weight="400" fill="#143241" text-anchor="start">3(2) + 0 = 6</text>
+    <path d="M410 261 H729" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="410" y="295" font-size="21" font-weight="600" fill="#143241" text-anchor="start">Total circulation = 12</text>
+  </g>
+</svg>

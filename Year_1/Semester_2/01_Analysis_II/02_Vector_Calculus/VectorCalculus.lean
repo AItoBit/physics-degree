@@ -99,7 +99,7 @@ old curve is moving there, the derivative of the composite is zero.
 -/
 
 theorem stall {r : ℝ → ℝ × ℝ} {v : ℝ × ℝ} (hr : HasDerivAt r v 0) :
-    HasDerivAt (fun t : ℝ => r (t^2)) (0,0) 0 := by
+    HasDerivAt (fun t : ℝ => r (t^2)) (0 : ℝ × ℝ) 0 := by
   have h : HasDerivAt (fun t : ℝ => t^2) 0 0 := by
     simpa using hasDerivAt_pow 2 (0:ℝ)
   have h' : HasDerivAt r v ((0:ℝ)^2) := by simpa using hr
@@ -153,7 +153,7 @@ one, so the length is the interval width $\pi/2$.
 
 theorem quarterLength :
     (∫ t in (0:ℝ)..Real.pi/2, Real.sqrt ((-Real.sin t)^2+Real.cos t^2)) = Real.pi/2 := by
-  simp [unitTangent, integral_const, smul_eq_mul]
+  simp [integral_const, smul_eq_mul]
 
 /-!
 ## 4. Central forces and a conserved quantity
@@ -413,10 +413,10 @@ lemma slopes (a b x y : ℝ) :
     deriv (fun v => first a b x v) y = -b := by
   unfold first second
   refine ⟨?_,?_,?_,?_⟩
-  · simpa using (((hasDerivAt_id' x).const_mul a).sub_const (b*y)).deriv
-  · simpa using (((hasDerivAt_id' y).const_mul a).const_add (b*x)).deriv
-  · simpa using (((hasDerivAt_id' x).const_mul b).add_const (a*y)).deriv
-  · simpa using (((hasDerivAt_id' y).const_mul b).const_sub (a*x)).deriv
+  · simp
+  · simp
+  · simp
+  · simp
 
 /-!
 **Theorem.** The divergence is $2a$ and the curl is $2b$. Add the

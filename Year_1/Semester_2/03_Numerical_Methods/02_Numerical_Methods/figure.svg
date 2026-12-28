@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">An interpolation error you can see</title>
+  <desc id="desc">Chapter 7. At x = 3 the straight chord between the two measured endpoints gives 10, while the parabola gives 9. The vertical gap is the interpolation error.</desc>
+  <rect width="760" height="330" fill="#f5f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#143241">
+    <text x="28" y="36" font-size="24" font-weight="600" fill="#143241" text-anchor="start">An interpolation error you can see</text>
+    <path d="M28 51 H732" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 269 H387" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="55" y="275" font-size="17" font-weight="400" fill="#143241" text-anchor="end">4</text>
+    <path d="M66 194 H387" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="55" y="200" font-size="17" font-weight="400" fill="#143241" text-anchor="end">9</text>
+    <path d="M66 89 H387" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="55" y="95" font-size="17" font-weight="400" fill="#143241" text-anchor="end">16</text>
+    <path d="M89 89 V279" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="89" y="302" font-size="17" font-weight="400" fill="#143241" text-anchor="middle">2</text>
+    <path d="M229 89 V279" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="229" y="302" font-size="17" font-weight="400" fill="#143241" text-anchor="middle">3</text>
+    <path d="M369 89 V279" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <text x="369" y="302" font-size="17" font-weight="400" fill="#143241" text-anchor="middle">4</text>
+    <path d="M66 279 L392 279" stroke="#143241" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M402 279 L392.0 274.0 L392.0 284.0 Z" stroke="#143241" stroke-width="1" fill="#143241" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 279 L66 78" stroke="#143241" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 68 L61.0 78.0 L71.0 78.0 Z" stroke="#143241" stroke-width="1" fill="#143241" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="415" y="285" font-size="19" font-weight="600" fill="#143241" text-anchor="start">x</text>
+    <text x="41" y="73" font-size="19" font-weight="600" fill="#143241" text-anchor="middle">y</text>
+    <path d="M89 269 L369 89 Q229 209 89 269 Z" stroke="#d6e9e2" stroke-width="1" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M89 269 Q229 209 369 89" stroke="#00766a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M89 269 L369 89" stroke="#c05632" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M229 179 V194" stroke="#143241" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="89" cy="269" r="5" fill="#143241" stroke="#f5f7f4" stroke-width="2"/>
+    <circle cx="369" cy="89" r="5" fill="#143241" stroke="#f5f7f4" stroke-width="2"/>
+    <circle cx="229" cy="179" r="5.5" fill="#c05632" stroke="#f5f7f4" stroke-width="2"/>
+    <circle cx="229" cy="194" r="5.5" fill="#00766a" stroke="#f5f7f4" stroke-width="2"/>
+    <path d="M183 146 L223 174" stroke="#c05632" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="177" y="140" font-size="18" font-weight="600" fill="#c05632" text-anchor="middle">(3, 10)</text>
+    <path d="M235 200 L264 226" stroke="#00766a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="287" y="244" font-size="18" font-weight="600" fill="#00766a" text-anchor="middle">(3, 9)</text>
+    <path d="M445 69 V301" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M470 91 h27" stroke="#c05632" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="509" y="97" font-size="18" font-weight="600" fill="#c05632" text-anchor="start">Straight chord</text>
+    <text x="470" y="130" font-size="21" font-weight="600" fill="#143241" text-anchor="start">y = 6x − 8</text>
+    <path d="M470 170 h27" stroke="#00766a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="509" y="176" font-size="18" font-weight="600" fill="#00766a" text-anchor="start">True curve</text>
+    <text x="470" y="209" font-size="21" font-weight="600" fill="#143241" text-anchor="start">y = x²</text>
+    <path d="M470 233 H728" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="470" y="264" font-size="18" font-weight="400" fill="#143241" text-anchor="start">At the midpoint x = 3</text>
+    <text x="470" y="295" font-size="21" font-weight="600" fill="#143241" text-anchor="start">Error = 10 − 9 = 1</text>
+  </g>
+</svg>

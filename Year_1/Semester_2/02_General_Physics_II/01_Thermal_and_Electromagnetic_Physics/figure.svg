@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Work in a clockwise piston cycle</title>
+  <desc id="desc">Chapter 3. Follow the arrows clockwise. Expansion at 5 Pa delivers 15 J, compression at 2 Pa costs 6 J, and the enclosed pressure–volume area gives the 9 J net work.</desc>
+  <rect width="760" height="330" rx="8" fill="#f5f7f4"/>
+  <g fill="#143241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17">
+    <text x="27" y="35" font-size="22" font-weight="700">Work in a clockwise piston cycle</text>
+    <path d="M27 51H733" stroke="#143241" stroke-opacity=".2"/>
+    <text x="32" y="80" font-weight="600">Pressure (Pa)</text>
+    <path d="M71 91V264H399" stroke="#143241" stroke-width="2" fill="none"/>
+    <path d="M71 104H359V264 M71 200H359 M143 104V264" fill="none" stroke="#143241" stroke-opacity=".37" stroke-dasharray="4 5"/>
+    <g text-anchor="middle">
+      <text x="50" y="110">5</text>
+      <text x="50" y="206">2</text>
+      <text x="50" y="270">0</text>
+      <text x="143" y="288">1</text>
+      <text x="359" y="288">4</text>
+      <text x="251" y="315" font-weight="600">Volume (m³)</text>
+    </g>
+    <rect x="143" y="104" width="216" height="96" fill="#00766a" fill-opacity=".10"/>
+    <path d="M143 104V200 M359 104V200" stroke="#143241" stroke-width="2.6"/>
+    <path d="M143 104H359" stroke="#00766a" stroke-width="4"/>
+    <path d="M143 200H359" stroke="#c05632" stroke-width="4"/>
+    <path d="M260 104l-16 -8v16Z" fill="#00766a"/>
+    <path d="M242 200l16 -8v16Z" fill="#c05632"/>
+    <path d="M143 142l-7 14h14Z M359 162l-7 -14h14Z"/>
+    <text x="251" y="161" font-size="26" font-weight="700" text-anchor="middle">9 J</text>
+    <path d="M423 81V295" stroke="#143241" stroke-opacity=".22"/>
+    <text x="456" y="100" font-weight="700" fill="#00766a">Expansion</text>
+    <text x="456" y="128">5 Pa × 3 m³ = +15 J</text>
+    <text x="456" y="172" font-weight="700" fill="#c05632">Compression</text>
+    <text x="456" y="200">2 Pa × (−3 m³) = −6 J</text>
+    <path d="M456 224H719" stroke="#143241" stroke-opacity=".22"/>
+    <text x="456" y="253" font-weight="700">Work done by the gas</text>
+    <text x="456" y="284" font-size="20">15 J − 6 J = 9 J</text>
+  </g>
+</svg>

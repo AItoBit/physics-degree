@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">Two orders of integration, one area</title>
+  <desc id="desc">Chapter 7. Compare the two ways of slicing a four-by-three rectangle. The highlighted strips show which variable is integrated first. Both orders recover the same area.</desc>
+  <rect width="760" height="330" fill="#f5f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#143241">
+    <text x="28" y="36" font-size="24" font-weight="600" fill="#143241" text-anchor="start">Two orders of integration, one area</text>
+    <path d="M28 51 H732" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="188" y="85" font-size="19" font-weight="600" fill="#00766a" text-anchor="middle">Vertical slices</text>
+    <path d="M66 108 h244 v141 h-244 Z" stroke="#143241" stroke-width="1.5" fill="#f5f7f4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M127 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M188 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M249 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 155 h244" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 202 h244" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M207 108 H226 V249 H207 Z" stroke="#00766a" stroke-width="1.5" fill="#d6e9e2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M216.5 242 L216.5 126" stroke="#00766a" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M216.5 115 L211.0 126.0 L222.0 126.0 Z" stroke="#00766a" stroke-width="1" fill="#00766a" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="50" y="184" font-size="18" font-weight="600" fill="#143241" text-anchor="end">3</text>
+    <text x="188" y="270" font-size="18" font-weight="600" fill="#143241" text-anchor="middle">4</text>
+    <text x="188" y="307" font-size="17" font-weight="600" fill="#143241" text-anchor="middle">Inner length 3   ×   width 4   =   12</text>
+    <text x="566" y="85" font-size="19" font-weight="600" fill="#c05632" text-anchor="middle">Horizontal slices</text>
+    <path d="M444 108 h244 v141 h-244 Z" stroke="#143241" stroke-width="1.5" fill="#f5f7f4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M505 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M566 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M627 108 v141" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M444 155 h244" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M444 202 h244" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M444 169 H688 V188 H444 Z" stroke="#c05632" stroke-width="1.5" fill="#f5e0d1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M451 178.5 L668 178.5" stroke="#c05632" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M679 178.5 L668.0 173.0 L668.0 184.0 Z" stroke="#c05632" stroke-width="1" fill="#c05632" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="428" y="184" font-size="18" font-weight="600" fill="#143241" text-anchor="end">3</text>
+    <text x="566" y="270" font-size="18" font-weight="600" fill="#143241" text-anchor="middle">4</text>
+    <text x="566" y="307" font-size="17" font-weight="600" fill="#143241" text-anchor="middle">Inner length 4   ×   height 3   =   12</text>
+    <path d="M378 69 V301" stroke="#c8d9d5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>
