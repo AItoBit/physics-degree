@@ -26,9 +26,9 @@
     },
     {
       "module": "Stellar",
-      "sha256": "7d9c74b56c5dbba6954e29b90cacbbb2b55460385173fb99250e2d6b2caabe6f",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "df079bd99499a7d94ceac92c18f156d872828607f814114fa36e1155c619d198",
+      "chapters": 9,
+      "exercises": 13,
       "theorems": [
         "YearFour.Stellar.scaling",
         "YearFour.Stellar.same_luminosity",
@@ -52,14 +52,19 @@
         "YearFour.Stellar.Course.growth",
         "YearFour.Stellar.Course.epochs",
         "YearFour.Stellar.Course.slope",
-        "YearFour.Stellar.Course.exposure"
+        "YearFour.Stellar.Course.exposure",
+        "YearFour.Stellar.Workshop.track",
+        "YearFour.Stellar.Workshop.wind",
+        "YearFour.Stellar.Workshop.windZeros",
+        "YearFour.Stellar.Workshop.adiabatic",
+        "YearFour.Stellar.Workshop.limits"
       ]
     },
     {
       "module": "Radiation",
-      "sha256": "adde198861801605f4611337f31121b37a3ded78b0b8ae69ec1bde38f5f0cdc0",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "54191dfff0be46287ba8a9e6ef2d21316fa4996a6324e2b979c6cf56ef0cbaf7",
+      "chapters": 9,
+      "exercises": 13,
       "theorems": [
         "YearFour.Radiation.contrast",
         "YearFour.Radiation.combine",
@@ -81,14 +86,18 @@
         "YearFour.Radiation.Course.recoil",
         "YearFour.Radiation.Course.reversals",
         "YearFour.Radiation.Course.memory",
-        "YearFour.Radiation.Course.threshold"
+        "YearFour.Radiation.Course.threshold",
+        "YearFour.Radiation.Workshop.beam",
+        "YearFour.Radiation.Workshop.limits",
+        "YearFour.Radiation.Workshop.moments",
+        "YearFour.Radiation.Workshop.variability"
       ]
     },
     {
       "module": "Electronics",
-      "sha256": "a29c66932f27a1fe9d3aeeb7928484530bb2994ed94c2a523bb62251a24ee03e",
-      "chapters": 10,
-      "exercises": 11,
+      "sha256": "8043679d3315117e3e2cd47df670f8d548fec2eda3e9db2120bc0d215872d911",
+      "chapters": 11,
+      "exercises": 16,
       "theorems": [
         "YearFour.Electronics.load_change",
         "YearFour.Electronics.headroom",
@@ -115,14 +124,20 @@
         "YearFour.Electronics.Course.referenceShift",
         "YearFour.Electronics.Course.levelExample",
         "YearFour.Electronics.Course.responseParts",
-        "YearFour.Electronics.Course.cornerBracket"
+        "YearFour.Electronics.Course.cornerBracket",
+        "YearFour.Electronics.Workshop.switchHeat",
+        "YearFour.Electronics.Workshop.clipRange",
+        "YearFour.Electronics.Workshop.chooseBase",
+        "YearFour.Electronics.Workshop.bridgeLoad",
+        "YearFour.Electronics.Workshop.finiteSwitch",
+        "YearFour.Electronics.Workshop.fullBridge"
       ]
     },
     {
       "module": "ReactionTheory",
-      "sha256": "77ef12e24f9e2d01eaec165e56af25ce075cb799594fc11acf02089c42a8ea47",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "a412c7eecfa328538aa19b3b74212ac2e4be960771f7569395b0d54ec5a489e4",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.ReactionTheory.fluxIdentity",
         "YearFour.ReactionTheory.elasticIff",
@@ -144,14 +159,17 @@
         "YearFour.ReactionTheory.Course.orderingEffect",
         "YearFour.ReactionTheory.Course.cascadeNorm",
         "YearFour.ReactionTheory.Course.responseReconstruction",
-        "YearFour.ReactionTheory.Course.blindResponse"
+        "YearFour.ReactionTheory.Course.blindResponse",
+        "YearFour.ReactionTheory.Workshop.perpendicularTransfer",
+        "YearFour.ReactionTheory.Workshop.normalizationFree",
+        "YearFour.ReactionTheory.Workshop.independentPacket"
       ]
     },
     {
       "module": "NuclearReactions",
-      "sha256": "5d0af6cd687d5f1eeaf3cece03eb2ed65150129401fd9e4ac94a359cae1bde70",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "65b99cb287f3ad33dc076692e6d76c575c3978193b2b2642b5a86231cf272f08",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.NuclearReactions.selectWaves",
         "YearFour.NuclearReactions.reflectWeights",
@@ -173,14 +191,17 @@
         "YearFour.NuclearReactions.Course.strengthSum",
         "YearFour.NuclearReactions.Course.darkLine",
         "YearFour.NuclearReactions.Course.equilibriumWeight",
-        "YearFour.NuclearReactions.Course.filledDestination"
+        "YearFour.NuclearReactions.Course.filledDestination",
+        "YearFour.NuclearReactions.Workshop.polarizationInverse",
+        "YearFour.NuclearReactions.Workshop.collectiveDisplacement",
+        "YearFour.NuclearReactions.Workshop.symmetricCurvature"
       ]
     },
     {
       "module": "Complexity",
-      "sha256": "4bc76dfad1a60659bea6f2a721085a057ca6adc4a34fd073051ce125d934afdb",
-      "chapters": 9,
-      "exercises": 10,
+      "sha256": "05d6ff18f3459ed8ca62568eb813fb00bd9c6cf317d4e02d166a85bd126cf8c0",
+      "chapters": 10,
+      "exercises": 15,
       "theorems": [
         "YearFour.Complexity.available",
         "YearFour.Complexity.balance",
@@ -207,14 +228,20 @@
         "YearFour.Complexity.Course.survivalThreshold",
         "YearFour.Complexity.Course.repeatedChoice",
         "YearFour.Complexity.Course.newPartners",
-        "YearFour.Complexity.Course.fourRounds"
+        "YearFour.Complexity.Course.fourRounds",
+        "YearFour.Complexity.Workshop.threePairCount",
+        "YearFour.Complexity.Workshop.threeVertexLaws",
+        "YearFour.Complexity.Workshop.shiftCost",
+        "YearFour.Complexity.Workshop.boundaryAgreement",
+        "YearFour.Complexity.Workshop.travellingWord",
+        "YearFour.Complexity.Workshop.birthDifference"
       ]
     },
     {
       "module": "QuantumInformation",
-      "sha256": "c11154dc8f64d36331f5eb6954471e12141757be33272504fb5cc71ed03b46be",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "72210c94f13413f2f610bb06cf473044f2f364703112da1fcffe9352b9d51ab4",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.QuantumInformation.productDet",
         "YearFour.QuantumInformation.localDet",
@@ -239,14 +266,17 @@
         "YearFour.QuantumInformation.Course.decodeBell",
         "YearFour.QuantumInformation.Course.decayTrace",
         "YearFour.QuantumInformation.Course.decayDet",
-        "YearFour.QuantumInformation.Course.successiveDecay"
+        "YearFour.QuantumInformation.Course.successiveDecay",
+        "YearFour.QuantumInformation.Workshop.reverseControl",
+        "YearFour.QuantumInformation.Workshop.swapWires",
+        "YearFour.QuantumInformation.Workshop.pureDistance"
       ]
     },
     {
       "module": "Nanoelectronics",
-      "sha256": "07e204aa705ca04aad819e0c5f55715bbd8c04fe4d5c5d74f6da8841e79e16a5",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "b1ae28a6b2a9ebf9222322a36882384e87e951c3e8f9b923067b6b68cedc7d61",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.Nanoelectronics.exclusionBalance",
         "YearFour.Nanoelectronics.steadyEquation",
@@ -269,14 +299,17 @@
         "YearFour.Nanoelectronics.Course.bandSpeed",
         "YearFour.Nanoelectronics.Course.mirroredAcceleration",
         "YearFour.Nanoelectronics.Course.sharpDefect",
-        "YearFour.Nanoelectronics.Course.strongerDefect"
+        "YearFour.Nanoelectronics.Course.strongerDefect",
+        "YearFour.Nanoelectronics.Workshop.alternatingChain",
+        "YearFour.Nanoelectronics.Workshop.tubeTest",
+        "YearFour.Nanoelectronics.Workshop.majorityCell"
       ]
     },
     {
       "module": "QuantumFields",
-      "sha256": "9c4d7267b1b61a0c72b365973eeffeb2fa630ce396949cbb6e966fbdb1c0977c",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "f540b48e585c6f1d187b6c8f388fb1c9e1b9b557cd4a228adbb122622fe5ff47",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.QuantumFields.numberAt",
         "YearFour.QuantumFields.reverseAt",
@@ -297,14 +330,17 @@
         "YearFour.QuantumFields.Course.inverseModes",
         "YearFour.QuantumFields.Course.canonicalCascade",
         "YearFour.QuantumFields.Course.pairedEnergy",
-        "YearFour.QuantumFields.Course.conjugateHelicities"
+        "YearFour.QuantumFields.Course.conjugateHelicities",
+        "YearFour.QuantumFields.Workshop.modeCutoff",
+        "YearFour.QuantumFields.Workshop.sectorBalance",
+        "YearFour.QuantumFields.Workshop.delayedResponse"
       ]
     },
     {
       "module": "StandardModel",
-      "sha256": "8290edd976621961babb1ee79b5bbb6730239193d0253568a5bb7d19885226b7",
-      "chapters": 8,
-      "exercises": 9,
+      "sha256": "c93748a7edd6e64aafc7c32f121b63130be6d79d317353f9fb11154c75d88ed5",
+      "chapters": 9,
+      "exercises": 12,
       "theorems": [
         "YearFour.StandardModel.doublet",
         "YearFour.StandardModel.uniqueAssignment",
@@ -325,14 +361,17 @@
         "YearFour.StandardModel.Course.affinePoincare",
         "YearFour.StandardModel.Course.boostDirections",
         "YearFour.StandardModel.Course.confinementSquare",
-        "YearFour.StandardModel.Course.equalEnergyRadii"
+        "YearFour.StandardModel.Course.equalEnergyRadii",
+        "YearFour.StandardModel.Workshop.singletHypercharges",
+        "YearFour.StandardModel.Workshop.completeGeneration",
+        "YearFour.StandardModel.Workshop.shiftedGeneration"
       ]
     },
     {
       "module": "Thesis",
-      "sha256": "bcd0c029a0d053b9c6814fbe925fd5dde2c588a21f6d3ceb493158bb6b6d4f67",
-      "chapters": 7,
-      "exercises": 8,
+      "sha256": "29d362227b41d125bcc357cf47d2356d8ba8a8997941a9ea1ddcd736d2d99667",
+      "chapters": 8,
+      "exercises": 13,
       "theorems": [
         "YearFour.Thesis.roundingCell",
         "YearFour.Thesis.hiddenSpread",
@@ -354,14 +393,20 @@
         "YearFour.Thesis.Course.reorderChecks",
         "YearFour.Thesis.Course.reversedTable",
         "YearFour.Thesis.Course.sectionCoverage",
-        "YearFour.Thesis.Course.missingSource"
+        "YearFour.Thesis.Course.missingSource",
+        "YearFour.Thesis.Workshop.yieldCheck",
+        "YearFour.Thesis.Workshop.logInput",
+        "YearFour.Thesis.Workshop.calibrationLine",
+        "YearFour.Thesis.Workshop.commonOffset",
+        "YearFour.Thesis.Workshop.mixtureReversal",
+        "YearFour.Thesis.Workshop.isolateFilter"
       ]
     },
     {
       "module": "Typesetting",
-      "sha256": "2817c0805fe72719f310463e6eaa750733d9bb5a17ae1aef68cd597b1e2214c9",
-      "chapters": 7,
-      "exercises": 8,
+      "sha256": "ab939dd06a48b04beaa3f26a8a10fdb64f04bef5cf18431a28f3ecbe4aaab9a2",
+      "chapters": 8,
+      "exercises": 13,
       "theorems": [
         "YearFour.Typesetting.fit",
         "YearFour.Typesetting.optimal",
@@ -383,16 +428,22 @@
         "YearFour.Typesetting.Course.drawingScale",
         "YearFour.Typesetting.Course.combineGates",
         "YearFour.Typesetting.Course.nanoScale",
-        "YearFour.Typesetting.Course.gateExample"
+        "YearFour.Typesetting.Course.gateExample",
+        "YearFour.Typesetting.Workshop.pictureSize",
+        "YearFour.Typesetting.Workshop.pageIdentity",
+        "YearFour.Typesetting.Workshop.bookmarkGrouping",
+        "YearFour.Typesetting.Workshop.flexibleSpaces",
+        "YearFour.Typesetting.Workshop.centeredInk",
+        "YearFour.Typesetting.Workshop.archPeak"
       ]
     }
   ],
-  "proofs": 281,
+  "proofs": 332,
   "foundations": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "chapters": 102,
-  "exercises": 114
+  "chapters": 114,
+  "exercises": 160
 }

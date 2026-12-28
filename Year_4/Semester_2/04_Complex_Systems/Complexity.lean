@@ -714,3 +714,204 @@ comparison does not prove optimality among all strategies.
 -/
 
 end YearFour.Complexity.Course
+
+namespace YearFour.Complexity.Workshop
+
+/-!
+# 10 · Workshop on small systems that expose large effects
+
+A tiny example lets us separate a structural effect from sampling
+noise. Before simulating a large ensemble, count the outcomes of
+a small one and record what the boundary does.
+
+**Worked example.** In a simple graph on three labelled vertices,
+three unordered pairs can carry an edge. If each edge is independently
+present or absent with equal probability, the eight outcomes have
+equal weight. Exactly one has no edges and one is complete.
+-/
+
+theorem threePairCount : 2^3 = 1 + 3 + 3 + (1 : Nat) := by
+  decide
+
+/-!
+## Exercise 11 · Hold the expected edge count fixed
+
+On these vertices compare a uniformly chosen two-edge graph with
+a graph whose edges appear independently with probability `2/3`.
+Calculate the mean edge count and probability of connectivity in
+each model.
+
+**Hint.** A pair of distinct edges on three vertices always shares
+a vertex. Give each present edge weight two and each absent edge
+weight one in the independent model.
+
+**Solution.** A two-edge graph is always a spanning path, so its
+count is two and connectivity probability one. In the other model
+the weights for zero through three edges are `1, 3×2, 3×4, 8`.
+They total 27. Their count-weighted sum is 54, again giving mean
+two. Connectivity requires at least two edges. Its probability is
+`(12+8)/27 = 20/27`. Matching means leaves different fluctuations.
+-/
+
+def edgeCounts : List Nat :=
+  [0,1].flatMap fun a =>
+    [0,1].flatMap fun b =>
+      [0,1].map fun c => a+b+c
+
+def totals (weight : Nat → Nat) :=
+  ((edgeCounts.map weight).sum,
+   (edgeCounts.map fun k => k*weight k).sum,
+   ((edgeCounts.filter fun k => 2 ≤ k).map weight).sum)
+
+theorem threeVertexLaws :
+    totals (fun k => if k = 2 then 1 else 0) = (3,6,3) ∧
+    totals (fun k => 2^k) = (27,54,20) ∧
+    (6/3 : Rat) = 2 ∧ (54/27 : Rat) = 2 ∧
+    (3/3 : Rat) = 1 ∧ (20/27 : Rat) < 1 := by
+  decide +kernel
+
+/-!
+## Exercise 12 · Measure the cost of a queue
+
+Run breadth-first search from the hub of a star with `n` leaves.
+After the hub is removed, enqueue the leaves. Count the element
+moves needed to remove all leaves from the front of a packed array
+that shifts its remaining entries after every removal.
+
+**Hint.** Removing the first of `n+1` entries shifts exactly `n`.
+
+**Solution.** Write `M(n)` for the number of moves. An empty queue
+costs zero. The first removal leaves an ordinary queue of length
+`n`, so `M(n+1)=M(n)+n`. Inductively, if `2M(n)=n(n−1)` then
+`2M(n+1)=n(n−1)+2n=n(n+1)`. This quadratic cost occurs even on
+a tree. A queue with a moving head index avoids these shifts.
+-/
+
+def moves : Nat → Nat
+  | 0 => 0
+  | n+1 => moves n + n
+
+theorem shiftCost (n : Nat) : 2*moves n + n = n*n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [moves]
+    grind
+
+/-!
+## Exercise 13 · Locate a boundary artifact
+
+A binary row `(a,b,c)` is scanned by assigning the index
+`4L+2C+R` to a neighborhood with left, center and right entries
+`L,C,R`. Compute the three indices with zero padding and on a
+ring. For which inputs do both scans agree everywhere?
+
+**Hint.** Only the first and last windows can cross the boundary.
+
+**Solution.** Padding gives `(2a+b,4a+2b+c,4b+2c)`. Wrapping
+adds `4c` at the left and `a` at the right. Equality forces
+`c=0` and `a=0`, and those values suffice for any middle entry.
+For `(1,0,1)` the scans are `(2,5,2)` and `(6,5,3)`.
+-/
+
+def padded (a b c : Nat) := (2*a+b, 4*a+2*b+c, 4*b+2*c)
+def wrapped (a b c : Nat) := (4*c+2*a+b, 4*a+2*b+c, 4*b+2*c+a)
+
+theorem boundaryAgreement (a b c : Nat) :
+    padded a b c = wrapped a b c ↔ a = 0 ∧ c = 0 := by
+  constructor
+  · intro h
+    have left := congrArg Prod.fst h
+    have right := congrArg (fun z => z.2.2) h
+    simp [padded, wrapped] at left right
+    omega
+  · rintro ⟨rfl, rfl⟩
+    simp [padded, wrapped]
+
+/-!
+## Exercise 14 · Track a travelling background
+
+Rule 110 returns bit `4L+2C+R` of 110, counting from bit zero.
+On a periodic row of fourteen cells start at `00010011011111`.
+Find the least positive return time under synchronous updates.
+
+**Hint.** Compare the next row with a rotation of the input.
+
+**Solution.** Reading the bits of 110 from lowest to highest gives
+`01110110`. The first update yields `00110111110001`, the initial
+word rotated left by four. Every site uses the same neighborhood
+rule, so a rotated input gives the correspondingly rotated output.
+Successive shifts modulo 14 are 4, 8, 12, 2, 6, 10 and 0. The
+unique run of six ones rules out any smaller rotational symmetry.
+Thus the first return takes seven ticks.
+-/
+
+def background : List Nat := [0,0,0,1,0,0,1,1,0,1,1,1,1,1]
+
+def ringStep (w : List Nat) : List Nat :=
+  let atCell := fun i => w[(i : Nat) % 14]?.getD 0
+  (List.range 14).map fun i =>
+    let k := 4*atCell (i+13) + 2*atCell i + atCell (i+1)
+    (110 / 2^k) % 2
+
+def frames := [0,4,8,12,2,6,10].map fun n =>
+  background.drop n ++ background.take n
+
+theorem travellingWord :
+    frames.head? = some background ∧
+    frames.map ringStep = frames.tail ++ [background] ∧
+    background ∉ frames.tail := by
+  decide +kernel
+
+/-!
+## Exercise 15 · Change a single birth rule
+
+A live cell survives with two or three live neighbors. An empty
+cell becomes live with exactly three. Change only the birth rule
+to allow six neighbors as well. Characterize every local input
+whose output changes, then count such inputs among all binary
+three-by-three blocks.
+
+**Hint.** A central survivor never uses the birth rule. Count
+the two empty positions among the eight neighbors.
+
+**Solution.** For a live center both rules coincide. For an empty
+center the additional case is exactly six live neighbors. Choose
+two distinct empty positions in order in `8 × 7` ways and divide
+by two for their exchange. This gives 28 of the `2^9 = 512`
+blocks. Under a uniform block distribution the probability of
+change is `7/128`. As an independent count, `patterns n k` counts
+strings of length `n` with `k` live bits. A final zero preserves
+the required count in the prefix. A final one reduces it by one.
+-/
+
+def nextCell (extra live : Bool) (n : Nat) : Prop :=
+  n = 3 ∨ (live = true ∧ n = 2) ∨
+    (live = false ∧ extra = true ∧ n = 6)
+
+def patterns : Nat → Nat → Nat
+  | 0, k => if k = 0 then 1 else 0
+  | n+1, 0 => patterns n 0
+  | n+1, k+1 => patterns n (k+1) + patterns n k
+
+theorem birthDifference (live : Bool) (n : Nat) :
+    (¬ (nextCell true live n ↔ nextCell false live n) ↔
+      live = false ∧ n = 6) ∧
+    patterns 8 6 = 28 ∧
+    ((8*7/2)/2^9 : Rat) = 7/128 := by
+  constructor
+  · unfold nextCell
+    cases live <;> simp <;> omega
+  · decide +kernel
+
+/-!
+## Scope
+
+The counts concern the specified finite ensembles. The ring proof
+checks each of the seven updates and the first return. The rotation
+argument uses identical local rules at every site. The last
+probability assumes independent fair bits at the sampled time,
+which need not hold after even one deterministic update.
+-/
+
+end YearFour.Complexity.Workshop

@@ -646,3 +646,112 @@ qubit and would require a different calculation.
 -/
 
 end YearFour.QuantumInformation.Course
+
+namespace YearFour.QuantumInformation.Workshop
+
+/-!
+# 09 · Workshop · Certifying gates and comparing pure states
+
+Order amplitudes as `00,01,10,11` with the first bit on the left.
+A controlled bit flip exchanges two of these amplitudes and fixes
+the other two. A permutation on basis labels also determines the
+linear gate on a superposition.
+
+## Worked example
+
+Let the first bit control a flip of the second. The input label 10
+becomes 11, while 01 stays 01. A general vector `(a,b,c,d)` therefore
+becomes `(a,b,d,c)`. With roles reversed it becomes `(a,d,c,b)`.
+
+## Exercise 10 · Reverse the control by changing bases
+
+Apply a Hadamard gate on each wire, a flip controlled by the first
+wire, then a Hadamard on each wire again. Prove that the result is a
+flip controlled by the second wire. Use the single-wire Hadamard with
+rows `(1,1)` and `(1,−1)` divided by `√2`.
+
+**Hint.** On the pair of wires the two square roots combine to give
+a factor of one half.
+
+**Solution.** The four unscaled outputs after the first pair of
+Hadamards are `a+b+c+d`, `a−b+c−d`, `a+b−c−d` and `a−b−c+d`.
+Swap the last two. Forming the same four signed sums again gives
+`(4a,4d,4c,4b)`. The scale factor is `1/4`, leaving precisely
+the required permutation.
+-/
+
+abbrev Ket := Rat × Rat × Rat × Rat
+
+def bothH : Ket → Ket
+  | (a,b,c,d) =>
+    ((a+b+c+d)/2,(a-b+c-d)/2,(a+b-c-d)/2,(a-b-c+d)/2)
+
+def firstControls : Ket → Ket
+  | (a,b,c,d) => (a,b,d,c)
+
+def secondControls : Ket → Ket
+  | (a,b,c,d) => (a,d,c,b)
+
+theorem reverseControl (a b c d : Rat) :
+    bothH (firstControls (bothH (a,b,c,d))) =
+      secondControls (a,b,c,d) := by
+  simp only [bothH, firstControls, secondControls, Prod.mk.injEq]
+  grind
+
+/-!
+## Exercise 11 · Exchange both wires
+
+Build an exact swap by alternating three controlled flips, starting
+with a flip controlled by the first wire. Track the amplitudes of
+both unequal labels and verify that equal labels return unchanged.
+
+**Hint.** The middle gate has its control on the second wire.
+
+**Solution.** Starting at `(a,b,c,d)`, the first gate gives
+`(a,b,d,c)`. The second exchanges positions 01 and 11 to give
+`(a,c,d,b)`. The last exchanges 10 and 11, giving `(a,c,b,d)`.
+Thus the two unequal labels trade places and the equal labels keep
+their amplitudes. This remains true on entangled inputs.
+-/
+
+theorem swapWires (a b c d : Rat) :
+    firstControls (secondControls (firstControls (a,b,c,d))) =
+    (a,c,b,d) := by
+  rfl
+
+/-!
+## Exercise 12 · Relate overlap to distance
+
+Two real pure qubits have unit coefficient vectors `(a,b)` and
+`(c,d)`. Their fidelity F is the absolute inner product. Show that
+the squared trace distance D² equals `1−F²`. For a traceless symmetric
+matrix with rows `(p,q)` and `(q,−p)`, use the squared half trace
+norm `p²+q²`.
+
+**Hint.** Subtract the two rank-one projectors and read off p and q.
+
+**Solution.** The first row of the difference is
+`(a²−c²,ab−cd)`. Unit lengths give trace zero. Add the square of
+the inner product to `p²+q²` and expand. Mixed terms cancel and
+the result is `a²(a²+b²)+c²(c²+d²)+a²c²+b²d²−2a²c²`.
+Substitute the unit lengths and `b²d²=(1−a²)(1−c²)` to obtain one.
+-/
+
+theorem pureDistance (a b c d : Rat) (x : a^2+b^2=1)
+    (y : c^2+d^2=1) :
+    (a^2-c^2)^2+(a*b-c*d)^2+(a*c+b*d)^2=1 := by
+  have h := congrArg (fun t => a^2*t) x
+  have k := congrArg (fun t => c^2*t) y
+  have u := congrArg (fun t => t*d^2) x
+  have v := congrArg (fun t => t*(1-a^2)) y
+  grind
+
+/-!
+## Scope
+
+The circuit proofs use rational amplitudes and ideal gates. The
+distance formula uses the two-dimensional trace norm as an input.
+No device noise or state-preparation uncertainty is modeled.
+-/
+
+end YearFour.QuantumInformation.Workshop

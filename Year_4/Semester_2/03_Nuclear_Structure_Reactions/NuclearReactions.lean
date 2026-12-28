@@ -625,3 +625,102 @@ space, the interaction kernel and conservation constraints.
 -/
 
 end YearFour.NuclearReactions.Course
+
+namespace YearFour.NuclearReactions.Workshop
+
+/-!
+# 09 · Workshop on polarization and collective response
+
+A normalized asymmetry can reveal structure that disappears from
+a total count. A collective mode can likewise preserve a total
+while moving its components in opposite directions.
+
+## Worked example
+
+Suppose two spin projections carry weights eighteen and twelve.
+Their total is thirty and their difference is six. The polarization,
+defined as difference divided by total, is one fifth. Multiplying
+both weights by ten gives the same ratio.
+
+## Exercise 10 · Recover a spin population from a contrast
+
+A pair of nonnegative populations `u,d` has positive total `N`
+and polarization `P`, with `NP=u−d`. Determine both fractions.
+For `P=−1/3` find the ratio of the two populations.
+
+**Hint.** Add and subtract the equations for total and difference.
+
+**Solution.** Adding yields `2u=N(1+P)` and subtracting gives
+`2d=N(1−P)`. Division by `2N` gives the fractions
+`(1+P)/2` and `(1−P)/2`. At the stated polarization these
+are one third and two thirds, so the upper population is half
+the lower. Writing the equations before division makes the role
+of nonzero total explicit.
+-/
+
+theorem polarizationInverse (u d N P : Rat)
+    (ht : u+d=N) (hp : u-d=N*P) :
+    2*u = N*(1+P) ∧ 2*d = N*(1-P) ∧ (P = -1/3 → 2*u=d) := by
+  grind
+
+/-!
+## Exercise 11 · Separate a collective oscillation from translation
+
+Two overlapping components of a system have positive weights
+`p,n` and small displacements `x,y` on a line. In the center frame
+`px+ny=0`. If the measured relative displacement is `r=x−y`,
+recover the two displacements and compare their signs.
+
+**Hint.** Multiply the relative displacement by each weight in turn.
+
+**Solution.** The equations give `nr=nx−ny=(p+n)x` and
+`pr=px−py=−(p+n)y`. Hence `x=nr/(p+n)` and `y=−pr/(p+n)`.
+A nonzero relative displacement makes the components move in
+opposite directions. For equal weights their excursions have equal
+magnitude. A common translation would instead have `r=0`.
+-/
+
+theorem collectiveDisplacement (p n x y r : Rat)
+    (hc : p*x+n*y=0) (hr : r=x-y) :
+    (p+n)*x=n*r ∧ (p+n)*y = -(p*r) ∧
+    (p=n → (p+n)*(x+y)=0) := by
+  rw [hr]
+  grind
+
+/-!
+## Exercise 12 · Test the curvature of an energy curve
+
+Let `u` denote density offset from a reference value. A local
+energy per constituent is modeled by
+`E(u)=a+bu+cu²+du³`. Show how three equally spaced samples
+separate the quadratic stiffness from the constant, slope and
+cubic asymmetry.
+
+**Hint.** Compare the average of the two outer samples with the
+middle one.
+
+**Solution.** Adding `E(h)` and `E(−h)` cancels both odd powers.
+The sum is `2a+2ch²`. Subtracting `2E(0)` leaves `2ch²`.
+For nonzero `h` the second difference divided by `h²` thus gives
+the curvature `2c` at the origin. A quartic correction `wu⁴`
+would bias that estimate by `2wh²`.
+-/
+
+def energy (a b c d w u : Rat) := a+b*u+c*u^2+d*u^3+w*u^4
+
+theorem symmetricCurvature (a b c d w h : Rat) :
+    energy a b c d w h + energy a b c d w (-h) -
+      2*energy a b c d w 0 = h^2*(2*c+2*w*h^2) := by
+  unfold energy
+  grind
+
+/-!
+## Scope
+
+These are reduced descriptions of population imbalance, a single
+collective coordinate and a local equation of state. The curvature
+identity quantifies a polynomial approximation without assigning
+material parameters or extrapolating beyond the sampled region.
+-/
+
+end YearFour.NuclearReactions.Workshop

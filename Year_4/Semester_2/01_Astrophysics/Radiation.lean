@@ -420,3 +420,74 @@ The cascade recurrence is a spectral model. Lean proves its exact invariant and 
 -/
 
 end YearFour.Radiation.Course
+
+namespace YearFour.Radiation.Workshop
+
+/-!
+# 09 · Workshop · Radiation in different frames
+
+A radial beam overtakes moving matter. Which observer measures the flux that sets the force? Use a local inertial frame and a narrow, completely radial beam. A scatterer has cross section σ, meaning the effective intercepted area for incident momentum. The scatterer and proton move together. Treat gravity as an external inward force `GMm/r²` on each proton of mass m. Ignore electron mass, additional pairs and multiple scattering.
+
+## Worked example
+
+An isotropic source with luminosity L supplies flux `F = L/(4πr²)`. A stationary electron intercepts power `σF`. Each incident unit of energy carries radial momentum `1/c`, and scattering with zero mean final radial momentum therefore supplies force `σF/c`. Equating this to the gravitational force gives the reference luminosity `L₀ = 4πGMmc/σ`. Doubling radius reduces both forces by four, which explains why this reference contains no radius.
+
+## Exercise 10 · Two factors of the Doppler shift
+
+An electron moves radially at signed speed `βc`, positive outward. Derive the beam flux multiplication factor in its instantaneous rest frame.
+
+**Hint.** Both photon energy and the arrival rate change.
+
+**Solution.** The Lorentz transformation gives each photon the factor `D = γ(1−β)` in energy, where `γ²(1−β²) = 1`. The electron intercepts `1−β` times as many photons per laboratory time and there are γ laboratory time units per unit proper time. Its transverse area is unchanged. Consequently the rest flux is `D²F`. Cancel `1−β` from `(1−β)²/(1−β²)` to get `(1−β)/(1+β)`. Both factors being cancelled are nonzero at subluminal speeds.
+-/
+
+theorem beam (g2 b : Rat) (lorentz : g2*(1-b^2) = 1) :
+    (g2*(1-b)^2)*(1+b) = 1-b := by grind
+
+/-!
+## Exercise 11 · Balance on a moving plasma
+
+A thin gas contains N electron–proton pairs. Find both forces and the critical luminosity for inward and outward speeds of `3c/5`.
+
+**Hint.** A three-force parallel to the boost has the same instantaneous value in both frames when the rest-frame power transfer vanishes.
+
+**Solution.** In the electron frame scattering is elastic, so the time component of the four-force is zero. Boosting multiplies its radial component by γ. Dividing by `dt/dτ = γ` recovers the rest-frame three-force. The outward force is `NσFD²/c` and the inward magnitude is `NGMm/r²` in the stated gravity model. Cancel N. Balance occurs at `L/L₀ = (1+β)/(1−β)`. Infall gives one quarter and outflow four. These are instantaneous balances, since the speed can change along the trajectory.
+-/
+
+def critical (b : Rat) := (1+b)/(1-b)
+theorem limits :
+    critical (-3/5) = 1/4 ∧ critical (3/5) = 4 := by decide +kernel
+
+/-!
+## Exercise 12 · Count velocity dimensions
+
+In a nonrelativistic thermal gas each independent velocity component has zero mean, variance `a = kT/m` and Gaussian density proportional to `exp(−v²/(2a))`. Find the speed density shape and mean square speed in one, two and three dimensions.
+
+**Hint.** At a given speed count the directions with that speed.
+
+**Solution.** On a line there are two signs. In a plane the circle length is `2πv`. In space the sphere area is `4πv²`. The speed density for nonnegative v therefore has the common exponential multiplied by a normalizing constant and `v^(d−1)`. The signed one-dimensional component itself ranges over the entire line. Squaring speed adds the squared components. Taking means gives a, 2a and 3a. In two dimensions the normalized speed density is `(v/a) exp(−v²/(2a))`, as the substitution `u = v²/(2a)` reduces its integral to the integral of `exp(−u)` from zero to infinity.
+-/
+
+theorem moments (a x y z : Rat) (hx : x=a) (hy : y=a) (hz : z=a) :
+    x=a ∧ x+y=2*a ∧ x+y+z=3*a := by grind
+
+/-!
+## Exercise 13 · A scale for the emission region
+
+Two pulses from a moving region arrive 12 hours apart. Take a frequency boost of 5 toward us and cosmological redshift `z = 1/2`. Under a coherent light-crossing interpretation, bound the rest-frame size in light hours.
+
+**Hint.** Time intervals are multiplied by `(1+z)` and divided by the frequency boost.
+
+**Solution.** Undo both factors. The intrinsic interval is `12 × 5 / 1.5 = 40` hours. For a signal moving no faster than light to coordinate the full event, its extent along the relevant path cannot exceed 40 light hours. An independent collection of small flares need not obey this particular size inference.
+-/
+
+theorem variability (dt size : Rat) (time : 3*dt = 2*12*5)
+    (crossing : size ≤ dt) : dt = 40 ∧ size ≤ 40 := by grind
+
+/-!
+## Scope
+
+The force law uses a radial beam, elastic scattering and a prescribed Newtonian gravitational force. Lean checks Doppler cancellation, ratios, additions of moments and the causal bound conditional on the clock relation. Velocity-space geometry and the boost laws are physical or mathematical inputs.
+-/
+
+end YearFour.Radiation.Workshop

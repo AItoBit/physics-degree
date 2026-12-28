@@ -610,3 +610,157 @@ the underlying records and a responsible author.
 -/
 
 end YearFour.Thesis.Course
+
+namespace YearFour.Thesis.Workshop
+
+/-!
+# 08 · Workshop on claims a reader can test
+
+Revise a results section by isolating its checkable claims. Identify
+a quantity, its denominator and the comparison being made. If several
+explanations remain possible, show the reader where the evidence ends.
+
+**Worked example.** “The yield doubled” is ambiguous when exposure
+changes. If two runs recorded 30 events in 5 minutes and 60 events
+in 10 minutes, write “The event count doubled with exposure. Both
+runs recorded six events per minute.” Cross multiplication checks
+the equal rates without rounding.
+-/
+
+theorem yieldCheck : 60 = 2*30 ∧ 30*10 = 60*5 ∧ 30 = 6*(5 : Nat) := by
+  decide
+
+/-!
+## Exercise 9 · Give a logarithm a physical meaning
+
+A draft labels an axis “log energy (keV)”. The software computes
+the base-ten logarithm of the numerical energy in keV. Repair the
+label and explain how to reproduce the same coordinates when the
+file stores positive energies in eV. Locate 100 keV on the axis.
+
+**Hint.** The reference in the logarithm is itself an energy.
+
+**Solution.** Label the coordinate `log₁₀(E / (1 keV))`. In eV
+the same denominator is 1000 eV. If `x` is the numerical value in
+keV, the ratio is `1000x/1000 = x`. Thus 100 keV and 100000 eV
+both give argument `100 = 10²` and coordinate 2. Taking the log of
+the raw eV number would instead give 5. State the conversion in the
+caption if the archived table uses eV.
+-/
+
+theorem logInput (x : Rat) :
+    1000*x/1000 = x ∧ (100000/1000 : Rat) = 10^2 ∧
+    (100000 : Nat) = 10^5 := by
+  constructor
+  · grind
+  · decide +kernel
+
+/-!
+## Exercise 10 · Identify the calibration actually used
+
+The draft says “Voltage can be converted to temperature.” The run
+log records a linear calibration from 1 V at 12 K to 4 V at 24 K.
+The program processed a 2.5 V reading. Replace the sentence with
+a reproducible numerical account. Is the line uniquely determined?
+
+**Hint.** Write `T = aV+b` for numerical readings in the stated
+units and subtract the two anchor equations.
+
+**Solution.** The temperature difference is 12 K for a 3 V change,
+so `a=4` and `b=12−4=8`. These two steps fix both parameters.
+Write “We used a slope of 4 K/V and a zero-voltage intercept of
+8 K, determined from the two calibration points. Interpolation
+gave 18 K at 2.5 V.” Include the anchor readings in the methods.
+The fitted intercept lies outside the observed interval.
+-/
+
+theorem calibrationLine (a b : Rat) :
+    (a+b = 12 ∧ 4*a+b = 24) ↔
+    (a = 4 ∧ b = 8 ∧ a*(5/2)+b = 18) := by
+  grind
+
+/-!
+## Exercise 11 · Separate shared and independent shifts
+
+Two fitted peaks at numerical positions `x` and `y` share a
+calibration offset `b` in channel units. Their individual residual
+shifts are `u` and `v`. The caption claims that all calibration
+errors disappear in the separation. Which statement is defensible?
+
+**Hint.** Keep the sign convention “second minus first” throughout.
+
+**Solution.** The displayed difference is
+`(y+b+v)−(x+b+u) = y−x+v−u`. It recovers the original separation
+precisely when `u=v`. Write “Taking the separation cancels the
+common additive offset. The remaining shift is the difference
+of the two residuals.” A shared scale error would instead multiply
+the separation, so the word “additive” carries information.
+-/
+
+theorem commonOffset (x y b u v : Rat) :
+    (y+b+v) - (x+b+u) = y-x+(v-u) ∧
+    ((y+b+v) - (x+b+u) = y-x ↔ u = v) := by
+  grind
+
+/-!
+## Exercise 12 · Resolve a reversal in the summary table
+
+Two detectors were tested on bright and faint pulses. Detector A
+recorded 9 of 10 bright and 27 of 90 faint pulses. Detector B
+recorded 72 of 90 bright and 2 of 10 faint pulses. A draft calls
+B more efficient. Compare the pooled and within-class results.
+
+**Hint.** Build a second comparison with equal numbers of bright
+and faint pulses for each detector.
+
+**Solution.** The pooled fractions are 36% and 74%. Yet A leads
+90% to 80% on bright pulses and 30% to 20% on faint pulses. The
+test mixes differ. Equal weights on the classes give A 60% and
+B 50%. Write “B recorded a larger fraction in its test sample.
+A had higher observed efficiency within both brightness classes.”
+Label the equal-weight estimates as standardized comparisons.
+-/
+
+theorem mixtureReversal :
+    (9+27 : Nat) = 36 ∧ 72+2 = 74 ∧ 36 < 74 ∧
+    (9/10 : Rat) > 72/90 ∧ (27/90 : Rat) > 2/10 ∧
+    ((9/10 + 27/90)/2 : Rat) = 3/5 ∧
+    ((72/90 + 2/10)/2 : Rat) = 1/2 := by
+  decide +kernel
+
+/-!
+## Exercise 13 · Limit a causal conclusion
+
+A new filter and a new trigger were introduced together. Mean
+latency fell from 20 to 14 ms. In an additive model, does the
+comparison establish a six-millisecond benefit from the filter?
+Supply two explanations and a follow-up measurement.
+
+**Hint.** Let `f` and `t` denote signed reductions. How many
+equations connect them to the observed difference?
+
+**Solution.** The only equation is `f+t=6`. The pairs `(6,0)`
+and `(−2,8)` fit equally well, even disagreeing on the sign of
+the filter effect. Write “Mean latency fell by 6 ms after the
+combined change.” Repeat the test with the new filter and old
+trigger under matched conditions. If this gives `m` ms, the model
+fixes `f=20−m` and `t=m−14`. Testing all four combinations would
+also allow a check for interaction.
+-/
+
+theorem isolateFilter (f t m : Rat) :
+    (6+0 : Int) = 6 ∧ (-2+8 : Int) = 6 ∧
+    (f+t = 6 ∧ m = 20-f ↔ f = 20-m ∧ t = m-14) := by
+  grind
+
+/-!
+## Scope
+
+The checks establish the arithmetic behind the proposed sentences.
+They do not inspect a manuscript or verify which instrument settings
+were used. The efficiencies are observed proportions without any
+sampling model. The final follow-up assumes stable conditions and
+additive effects.
+-/
+
+end YearFour.Thesis.Workshop

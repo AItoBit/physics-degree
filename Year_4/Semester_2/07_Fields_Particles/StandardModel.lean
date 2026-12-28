@@ -635,3 +635,98 @@ the assumed balancing scale.
 -/
 
 end YearFour.StandardModel.Course
+
+namespace YearFour.StandardModel.Workshop
+
+/-!
+# 09 · Workshop on allowed interactions
+
+A gauge-invariant interaction must carry zero total hypercharge.
+For an Abelian symmetry the charges add under multiplication and
+reverse sign under conjugation. We use `Q=T₃+Y` throughout.
+
+## Worked example
+
+A scalar doublet with hypercharge `1/2` has electric charges
+`1/2+1/2=1` and `−1/2+1/2=0`. A vacuum pointing along the
+second component is therefore neutral under the electric generator.
+
+## Exercise 10 · Fit the singlets to the doublet
+
+Let a left-handed quark doublet have hypercharge `q`. The scalar
+doublet has hypercharge `h` and its conjugate has `−h`. The
+down-type interaction contains the conjugated quark doublet,
+the scalar and a right-handed singlet of charge `d`. The up-type
+interaction uses the conjugate scalar and a singlet of charge `u`.
+Determine `u,d` and check the mixed color condition.
+
+**Hint.** The conjugated quark doublet contributes `−q` in both
+products.
+
+**Solution.** Neutrality gives `−q+h+d=0` and `−q−h+u=0`.
+Hence `d=q−h` and `u=q+h`. Adding gives `u+d=2q`, precisely
+the color condition after removing a common group factor. For
+`q=1/6,h=1/2` the singlet charges are `2/3` and `−1/3`.
+-/
+
+theorem singletHypercharges (q h u d : Rat)
+    (hd : -q+h+d=0) (hu : -q-h+u=0) :
+    u = q+h ∧ d = q-h ∧ 2*q-u-d = 0 := by
+  grind
+
+/-!
+## Exercise 11 · Restore a right-handed neutrino
+
+Suppose a lepton doublet has hypercharge `l` and two right-handed
+singlets have charges `l+h,l−h`. Use the analogous quark charges
+from the previous exercise. Factor the difference of left and
+right cubic charge sums, counting three quark colors.
+
+**Hint.** Expand `(x+h)³+(x−h)³` before combining the sectors.
+
+**Solution.** A single doublet with its two singlets contributes
+`2x³−(x+h)³−(x−h)³=−6xh²`. One lepton doublet and three quark
+copies therefore contribute `−6h²(l+3q)`. This vanishes whenever
+the mixed weak condition `l+3q=0` holds, for every value of `h`.
+-/
+
+def cubicPair (x h : Rat) := 2*x^3-(x+h)^3-(x-h)^3
+
+theorem completeGeneration (l q h : Rat) :
+    cubicPair l h + 3*cubicPair q h = -6*h^2*(l+3*q) ∧
+    (l+3*q = 0 → cubicPair l h + 3*cubicPair q h = 0) := by
+  unfold cubicPair
+  grind
+
+/-!
+## Exercise 12 · Find the undetermined direction
+
+Shift all quark hypercharges by `b/3` and all lepton hypercharges
+by `−b`, keeping the scalar charge fixed at `1/2`. Does the mixed
+condition change? What further condition selects `b=0` if the
+initial lepton doublet has charge `−1/2`?
+
+**Hint.** Track the right-handed neutrino hypercharge `l+h`.
+
+**Solution.** The shifts in `l+3q` cancel. The right-handed
+neutrino originally has charge zero. After the shift it has
+`−1/2−b+1/2=−b`. Requiring it to remain neutral fixes `b=0`.
+This example exhibits a continuous freedom in the anomaly equations
+when neutral-singlet behavior is left unspecified.
+-/
+
+theorem shiftedGeneration (l q b : Rat) :
+    (l-b)+3*(q+b/3) = l+3*q ∧
+    ((-1/2 : Rat)-b+1/2 = 0 ↔ b = 0) := by
+  grind
+
+/-!
+## Scope
+
+One generation with a right-handed neutrino and the specified
+Yukawa terms is assumed in the last two problems. The calculations
+test a family of assignments and do not classify all possible
+chiral matter representations.
+-/
+
+end YearFour.StandardModel.Workshop

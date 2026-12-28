@@ -609,3 +609,115 @@ of finite range can support more than one bound state.
 -/
 
 end YearFour.Nanoelectronics.Course
+
+namespace YearFour.Nanoelectronics.Workshop
+
+/-!
+# 09 · Workshop · From a periodic chain to a logic device
+
+A band calculation tells us which energies are accessible, while
+the device geometry can exclude particular wave vectors. At circuit
+scale, the number of distinguishable inputs and outputs matters too.
+
+## Worked example
+
+Wrap a one-dimensional crystal of period a into a ring of six cells.
+A Bloch phase of one third of a turn per cell accumulates two full
+turns, so it is allowed. A quarter turn per cell accumulates one and
+a half turns. That mode fails the periodic boundary condition.
+
+## Exercise 10 · Open a gap in an alternating chain
+
+A chain has two sites per cell with energies `e+δ` and `e−δ`.
+Equal real nearest-neighbor hoppings t give an off-diagonal element
+`t(1+exp(iθ))` and its conjugate. Derive an equation for the energy
+offset `x=E−e` and find all offsets at the zone boundary `θ=π`.
+
+**Hint.** In the determinant use `c=cos θ`, `s=sin θ` and
+`c²+s²=1`.
+
+**Solution.** The determinant is
+`(δ−x)(−δ−x)−t²[(1+c)²+s²]`. The bracket reduces to `2(1+c)`.
+Thus `x²=δ²+2t²(1+c)`. At the boundary `c=−1` the hopping terms
+cancel and `(x−δ)(x+δ)=0`. The two offsets are ±δ, giving a gap
+of twice the magnitude of the site contrast parameter δ.
+-/
+
+theorem alternatingChain (x d t c s : Rat) (unit : c^2+s^2=1)
+    (det : (d-x)*(-d-x)-t^2*((1+c)^2+s^2)=0) :
+    x^2=d^2+2*t^2*(1+c) ∧ (c= -1 → x=d ∨ x= -d) := by
+  have h := congrArg (fun z => t^2*z) unit
+  have e : x^2=d^2+2*t^2*(1+c) := by grind
+  refine ⟨e, ?_⟩
+  intro edge
+  have z : (x-d)*(x+d)=0 := by grind
+  have roots := Rat.mul_eq_zero.mp z
+  grind
+
+/-!
+## Exercise 11 · Classify four nanotubes
+
+Take a graphene band crossing whose Bloch phases along the two
+primitive translations are `2/3` and `1/3` of a turn. Wrapping
+`n` steps of the first and `m` of the second gives a metallic tube
+when the accumulated phase is integral. Test `(0,6)`, `(N,N)`,
+`(3,9)` and `(3,5)`, using positive N.
+
+**Hint.** Compare `2n+m` with `3n`.
+
+**Solution.** The phase closes when `2n+m` is divisible by three.
+Subtracting `3n` gives the equivalent condition that `m−n` is
+divisible by three. The four differences are 6, 0, 6 and 2. Only
+the last tube misses the crossing and is semiconducting in this model.
+The opposite valley changes the sign of the phase and gives the same
+integrality test.
+-/
+
+def closes (n m : Int) : Prop := (2*n+m)%3=0
+
+theorem tubeTest (n m k : Int) :
+    (closes n m ↔ (m-n)%3=0) ∧ closes 0 6 ∧ closes k k ∧
+    closes 3 9 ∧ ¬closes 3 5 := by
+  unfold closes
+  omega
+
+/-!
+## Exercise 12 · Use a majority cell and count lost inputs
+
+A majority gate outputs one when at least two of its three bits are
+one. Turn it into a two-input AND. Then release the fixed input and
+feed three independent fair bits. How much logical information is
+lost if only the majority result is retained?
+
+**Hint.** Count the input triples giving each output separately.
+
+**Solution.** Tie the third bit to zero. Both remaining bits must
+be one to reach the threshold. With three free inputs the triples of
+weight zero or one give output zero, four cases. The other four give
+one. Each observed output leaves four equally likely possibilities,
+so the lost information is `log₂ 4=2` bits. Lean checks the truth
+table and counts the two groups.
+-/
+
+def vote (a b c : Bool) : Bool :=
+  (a && b) || (a && c) || (b && c)
+
+def decisions : List Bool :=
+  [false,true].flatMap fun a =>
+    [false,true].flatMap fun b =>
+      [false,true].map fun c => vote a b c
+
+theorem majorityCell :
+    (∀ a b : Bool, vote a b false = (a && b)) ∧
+    decisions.count true = 2^2 ∧ decisions.count false = 2^2 := by
+  decide
+
+/-!
+## Scope
+
+The chain uses orthogonal orbitals. The nanotube test neglects
+curvature and interactions. Counting discarded bits does not specify
+a switching protocol, its heat loss or its power consumption.
+-/
+
+end YearFour.Nanoelectronics.Workshop

@@ -736,3 +736,153 @@ sections, extra poles and parasitic feedback can alter the response.
 -/
 
 end YearFour.Electronics.Course
+
+namespace YearFour.Electronics.Workshop
+
+/-!
+# 11 · Workshop on circuit limits and device losses
+
+An ideal switch joins two nodes at equal voltage. With a finite
+on-resistance that approximation can hide the largest heat source
+in a design. Start with a circuit equation, solve it, then check
+whether the assumed device state is consistent.
+
+**Worked example.** A closed switch of resistance 0.1 Ω carries
+4 A. Ohm's law gives a 0.4 V drop, and multiplying by the current
+gives 1.6 W. The same power follows from `I²R`.
+-/
+
+theorem switchHeat :
+    (4 : Rat) * (1/10) = 2/5 ∧ 4^2 * (1/10 : Rat) = 8/5 := by
+  decide +kernel
+
+/-!
+## Exercise 12 · Clip both ends of a signal
+
+A voltage source drives a node through a positive resistance. Design
+a limiter using two ideal diodes and stiff reference rails to keep
+the node between −5 V and 10 V. The load draws no current. Prove
+both bounds and show which input values pass unchanged.
+
+**Hint.** An upper clamp must carry current from the node to the
+upper reference when the source drives too high.
+
+**Solution.** Connect one anode to the node and its cathode to 10 V.
+Connect the other anode to −5 V and its cathode to the node. Above
+10 V the first diode diverts the excess current. Below −5 V the
+second supplies the shortfall. Between the rails both can carry
+zero current, leaving no resistor drop. Exactly at a rail the two
+descriptions agree. The three cases yield the transfer law below.
+-/
+
+def clipped (v : Rat) : Rat :=
+  if v < -5 then -5 else if 10 < v then 10 else v
+
+theorem clipRange (v : Rat) :
+    -5 ≤ clipped v ∧ clipped v ≤ 10 ∧
+    (clipped v = v ↔ -5 ≤ v ∧ v ≤ 10) := by
+  unfold clipped
+  split <;> grind
+
+/-!
+## Exercise 13 · Set a collector current
+
+An NPN emitter is grounded. A 5 V source biases the base through
+a resistor. A 2 kΩ collector resistor runs to 25 V. Assume an active
+gain of 100 and a 0.7 V base-emitter drop. Choose the base resistance
+for 5 mA and test whether the collector lies above the base.
+
+**Hint.** Use kΩ and mA so their product is in volts.
+
+**Solution.** The base must draw `5/100 = 1/20` mA. The available
+4.3 V across its resistor gives `4.3 × 20 = 86` kΩ. No other
+resistance gives the same current because the base current is
+nonzero. The collector drops from 25 to `25 − 2 × 5 = 15` V,
+leaving the collector-base junction reverse biased as assumed.
+-/
+
+theorem chooseBase (r : Rat) :
+    (7/10 + r*(5/100) = 5 ↔ r = 86) ∧
+    (25 - 2*5 : Rat) = 15 ∧ (7/10 : Rat) < 15 := by
+  grind
+
+/-!
+## Exercise 14 · Drive a floating load
+
+A resistive load R is normally driven from one end with the other
+end grounded. Now drive its two ends with simultaneous voltages
+`v` and `−v`. What happens to instantaneous power and to the
+current each amplifier must handle? Assume `R > 0`.
+
+**Hint.** Use the potential difference across the load.
+
+**Solution.** The load voltage becomes `2v`. Its current doubles
+from `v/R` to `2v/R`. Both amplifiers must handle this magnitude,
+one sourcing and the other sinking. Multiplying the doubled voltage
+and current gives four times the original power at each instant.
+Averaging preserves this factor if neither output clips.
+-/
+
+theorem bridgeLoad (r v i j : Rat) (hr : 0 < r)
+    (hi : r*i = v) (hj : r*j = v - (-v)) :
+    j = 2*i ∧ (v - (-v))*j = 4*(v*i) := by
+  have h : r*(j - 2*i) = 0 := by grind
+  have hz : j = 2*i := by grind
+  grind
+
+/-!
+## Exercise 15 · Quantify the loss in one transistor
+
+Model a conducting transistor as 0.012 Ω in series with an
+8 Ω load and a 100 V source. Find the steady current, the switch
+drop and the fraction of source power dissipated in the switch.
+
+**Hint.** Write the total resistance as `2003/250` Ω.
+
+**Solution.** The current is `25000/2003` A, about 12.48 A.
+The switch takes `(3/250)(25000/2003) = 300/2003` V, about
+0.150 V. Because the series current is common and positive, the
+power ratio equals the voltage ratio, `3/2003`. Even this small
+fraction corresponds to roughly 1.87 W of heat.
+-/
+
+theorem finiteSwitch (i : Rat) :
+    ((8 + 3/250)*i = 100 ↔ i = 25000/2003) ∧
+    (3/250 : Rat)*(25000/2003) = 300/2003 ∧
+    (300/2003 : Rat) = 100*(3/2003) := by
+  grind
+
+/-!
+## Exercise 16 · Trace the conducting diagonal
+
+A full bridge operates between +75 V and −75 V. Each of its four
+switches has on-resistance 0.02 Ω. With one diagonal conducting,
+find the current through a 4 Ω load and the voltage across each
+conducting device. What changes when the other diagonal conducts?
+
+**Hint.** Draw the single closed path between the rails.
+
+**Solution.** Two switches lie on that path. The rail separation
+is 150 V and the series resistance is `4 + 2/50 = 101/25` Ω,
+giving `3750/101` A. Each conducting switch drops `75/101` V
+along the current. Reversing the diagonal reverses current in the
+fixed load coordinates while leaving each on-state loss unchanged.
+-/
+
+theorem fullBridge (i : Rat) :
+    ((4 + 2/50)*i = 75 - (-75) ↔ i = 3750/101) ∧
+    (3750/101 : Rat)/50 = 75/101 ∧
+    (4 + 2/50 : Rat)*(-(3750/101)) = -150 ∧
+    (-i)^2/50 = i^2/50 := by
+  grind
+
+/-!
+## Scope
+
+The checks use steady device models or instantaneous resistive
+relations. The bias calculation assumes a fixed gain. The bridge
+calculation excludes switching transients and overlapping drive.
+These idealized results do not specify component ratings.
+-/
+
+end YearFour.Electronics.Workshop

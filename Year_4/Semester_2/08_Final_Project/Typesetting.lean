@@ -682,3 +682,191 @@ clock counts. Inspect punctuation and spacing separately after compiling.
 -/
 
 end YearFour.Typesetting.Course
+
+namespace YearFour.Typesetting.Workshop
+
+/-!
+# 08 · Workshop on page geometry and PDF navigation
+
+Use this small file as a test bench. Insert the five body fragments
+in order at the comment. Compile twice and inspect both the page
+and the PDF outline. Keep the original file for comparison.
+
+```latex
+\documentclass{article}
+\usepackage[plainpages=false]{hyperref}
+\begin{document}
+% Add the workshop fragments here.
+\end{document}
+```
+
+**Worked example.** At `\unitlength` equal to 2 mm a picture with
+width 35 and height 20 reserves 70 mm by 40 mm before any ink
+protrudes. The coordinate grid and physical dimensions are different
+quantities.
+-/
+
+theorem pictureSize : 35*2 = 70 ∧ 20*2 = (40 : Nat) := by
+  decide
+
+/-!
+## Exercise 9 · Protect the first page link
+
+The preliminary note and the first page of results both begin at
+counter value one. Give them distinct printed page names. Explain
+why a destination based on the bare counter could collide.
+
+**Hint.** Finish the preliminary page before resetting its counter.
+
+**Solution.** Use Roman numerals for the note and Arabic numerals
+for the results. With the preamble above, page destinations use
+the formatted page numbers. Verify that the first links go to the
+intended pages. The fragment produces printed labels i and 1.
+
+```latex
+\pagenumbering{roman}
+\phantomsection\label{pg:note}
+Instrument note. See page~\pageref{pg:data}.\par
+\clearpage
+\pagenumbering{arabic}
+\phantomsection\label{pg:data}
+Results. See page~\pageref{pg:note}.\par
+```
+
+An abstract key pairs a scheme tag with a counter. Equality of two
+keys forces equality of both components. Projecting away the scheme
+makes both first pages indistinguishable.
+-/
+
+theorem pageIdentity (m n : Nat) :
+    (false, m) ≠ (true, n) ∧
+    (false, (1 : Nat)).2 = (true, (1 : Nat)).2 := by
+  simp
+
+/-!
+## Exercise 10 · Preserve an equation in a bookmark
+
+A section title defines the mean of two readings. Supply plain text
+for a PDF outline that cannot display a stacked fraction. Why does
+dropping the grouping around the sum change the meaning?
+
+**Hint.** Multiplication and division normally bind more tightly
+than addition.
+
+**Solution.** Give the heading its mathematical form and the outline
+an explicitly grouped linear expression.
+
+```latex
+\section{\texorpdfstring{Mean $\frac{x+y}{2}$}{Mean (x+y)/2}}
+```
+
+The ungrouped `x+y/2` differs from the mean by `x/2`. This vanishes
+only when `x=0`. With readings 4 and 8 the ungrouped version gives
+8 in place of 6. Comparing the outline with the page catches this
+error even if the document builds cleanly.
+-/
+
+theorem bookmarkGrouping (x y : Rat) :
+    (x+y/2) - (x+y)/2 = x/2 ∧
+    (x+y/2 = (x+y)/2 ↔ x = 0) := by
+  grind
+
+/-!
+## Exercise 11 · Divide a line with adjustable spaces
+
+Three labels occupy fixed boxes of 24, 36 and 20 pt on a 200 pt
+line. The second gap must be three times the first. Find both
+gaps and give a fragment that preserves this ratio as the width
+changes.
+
+**Hint.** The flexible spaces share only the unoccupied width.
+
+**Solution.** The boxes consume 80 pt. The remaining 120 pt divide
+into four equal shares, so the gaps are 30 and 90 pt. The stretch
+weights implement this rule for any width at least 80 pt, subject
+to rounding. End-of-line percent signs suppress extra spaces.
+
+```latex
+\noindent\makebox[200pt][s]{%
+\makebox[24pt]{A}\hspace{\stretch{1}}%
+\makebox[36pt]{B}\hspace{\stretch{3}}%
+\makebox[20pt]{C}}\par
+```
+-/
+
+theorem flexibleSpaces (a b : Rat) :
+    (24+a+36+b+20 = 200 ∧ b = 3*a) ↔ a = 30 ∧ b = 90 := by
+  grind
+
+/-!
+## Exercise 12 · Center a label on the baseline
+
+A box reaches 8 pt above its baseline and 2 pt below it. Move
+its vertical midpoint onto the surrounding baseline and show how
+to adapt the shift when the text changes.
+
+**Hint.** After a signed rise `r` the top is `8+r` and the bottom
+is `−2+r`.
+
+**Solution.** Opposite endpoints have zero sum. Here this requires
+`6+2r=0`, so lower the box by 3 pt. In general with height `h`
+and depth `d`, choose `r=(d−h)/2`. The command can use the natural
+height and depth of its own contents.
+
+```latex
+Reference \raisebox{\dimexpr(\depth-\height)/2\relax}{Ag}.\par
+```
+
+This centers the bounding box. An asymmetric glyph can still look
+slightly off center.
+-/
+
+theorem centeredInk (h d r : Rat) :
+    (h+r + (-d+r) = 0 ↔ r = (d-h)/2) ∧
+    ((2-8)/2 : Rat) = -3 := by
+  grind
+
+/-!
+## Exercise 13 · Draw an arch with a specified peak
+
+Draw a symmetric quadratic Bézier segment from `(0,0)` to `(8,0)`
+with a peak at `(4,3)`. The middle control point has abscissa 4.
+Determine its height and prove the ideal curve stays below or at
+the required height.
+
+**Hint.** At parameter `t` the three weights are `(1−t)²`,
+`2t(1−t)` and `t²`. The middle control point need not lie on the
+curve.
+
+**Solution.** For middle height `h` the coordinates simplify to
+`x=8t` and `y=2ht(1−t)`. At `t=1/2` we need `h/2=3`, giving
+`h=6`. Now `3−y=3(2t−1)²` is nonnegative, and vanishes only at
+the midpoint. Reserve extra height around the arch for the stroke.
+
+```latex
+\setlength{\unitlength}{4mm}
+\begin{picture}(10,5)(-1,-1)
+\qbezier(0,0)(4,6)(8,0)
+\end{picture}
+```
+-/
+
+theorem archPeak (t h : Rat) :
+    (2*h*(1/2)*(1-1/2) = 3 ↔ h = 6) ∧
+    2*t*(1-t)*4 + t^2*8 = 8*t ∧
+    3 - 12*t*(1-t) = 3*(2*t-1)^2 ∧
+    12*t*(1-t) ≤ 3 ∧
+    (12*t*(1-t) = 3 ↔ t = 1/2) := by
+  have hsq : 0 ≤ (2*t-1)^2 := Lean.Grind.OrderedRing.sq_nonneg
+  grind
+
+/-!
+## Scope
+
+Lean checks the abstract key, formula and geometry. It never reads
+the compiled PDF. Inspect link targets, bookmark text, glyph
+placement and curve rendering in the output. TeX stores finite
+lengths, while the equations use exact rational numbers.
+-/
+
+end YearFour.Typesetting.Workshop

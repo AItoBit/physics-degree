@@ -596,3 +596,101 @@ measurement errors. Nonlinear models require additional checks.
 -/
 
 end YearFour.ReactionTheory.Course
+
+namespace YearFour.ReactionTheory.Workshop
+
+/-!
+# 09 · Workshop on scattering data and model consistency
+
+Scattering theory often compresses a vector or a function into a
+few numbers. Check what is preserved in each reduction.
+
+## Worked example
+
+At large distance `R` a spherical wave has amplitude proportional
+to `1/R`. Its intensity falls as `1/R²`, while the area subtended
+by a fixed angular patch grows as `R²`. Doubling the distance
+gives four times the area and a quarter of the intensity, leaving
+the integrated flux unchanged.
+
+## Exercise 10 · Recover an angle from momentum transfer
+
+A particle has incoming and outgoing momenta of the same nonzero
+magnitude `p`. In the scattering plane take the vectors `(p,0)`
+and `(pc,ps)` with `c²+s²=1`. Derive the squared momentum transfer
+`q²` and infer the angle when `q²=2p²`.
+
+**Hint.** Subtract the vectors before squaring their components.
+
+**Solution.** The squared length is
+`p²[(c−1)²+s²] = p²(c²+s²−2c+1) = 2p²(1−c)`.
+The specified transfer therefore gives `2p²c=0`. Since `p≠0`,
+the cosine vanishes. The two momenta are perpendicular, regardless
+of the sign of the transverse component.
+-/
+
+theorem perpendicularTransfer (p c s : Rat) (hp : p ≠ 0)
+    (hn : c^2+s^2 = 1) :
+    (p*c-p)^2+(p*s)^2 = 2*p^2 ↔ c = 0 := by
+  have h : (p*c-p)^2+(p*s)^2 = 2*p^2*(1-c) := by grind
+  rw [h]
+  grind
+
+/-!
+## Exercise 11 · Match waves without fixing a normalization
+
+At an interface let `u,d` be an interior radial wave value and
+derivative and `v,e` the corresponding exterior values. Both
+wave values are nonzero. Show why the condition `dv=eu` is
+independent of the two normalizations. What happens at a node?
+
+**Hint.** Scale each wave and its derivative by the same factor.
+
+**Solution.** Write the matching residual as `dv−eu`. Rescaling
+the interior by `a` and the exterior by `b` multiplies the
+residual by `ab`. For nonzero scale factors its vanishing is
+unchanged. Where both values are nonzero this tests equality of
+the logarithmic derivatives. At a common node the residual is zero
+for arbitrary derivatives. A separate derivative match is then
+needed, since neither logarithmic derivative exists.
+-/
+
+theorem normalizationFree (u d v e a b : Rat) (ha : a ≠ 0) (hb : b ≠ 0) :
+    (a*d)*(b*v) = (b*e)*(a*u) ↔ d*v = e*u := by
+  have h : (a*d)*(b*v)-(b*e)*(a*u) = a*b*(d*v-e*u) := by grind
+  grind
+
+/-!
+## Exercise 12 · Separate two overlapping continuum packets
+
+Take two normalized real packets `u,v` with overlap `s`. A
+truncated calculation uses the combination `w=v−ku`. Determine
+`k` so that `w` is orthogonal to `u`, and compute its squared
+norm. What fails if `s=1`?
+
+**Hint.** Expand the inner products using bilinearity. Each norm
+squared of an input is one.
+
+**Solution.** Orthogonality requires `s−k=0`. The squared norm
+of the new packet is `1−2ks+k²`, which reduces to `1−s²`.
+At overlap one the new packet has zero norm and cannot be
+normalized. At overlap `3/5` its squared norm is `16/25` and the
+normalizing multiplier is `5/4`.
+-/
+
+theorem independentPacket (s k : Rat) (h : s-k=0) :
+    1-2*k*s+k^2 = 1-s^2 ∧
+    (s = 1 → 1-2*k*s+k^2 = 0) ∧
+    (s = 3/5 → (5/4)^2*(1-2*k*s+k^2) = 1) := by
+  grind
+
+/-!
+## Scope
+
+The calculations assume elastic planar kinematics, smooth real
+radial solutions at the matching point, and a real inner product
+for the packets. The overlap calculation checks the scalar
+consequences of those inner products.
+-/
+
+end YearFour.ReactionTheory.Workshop

@@ -408,3 +408,95 @@ Lean checks the logarithmic simplification and bounds using the rounded wind fra
 -/
 
 end YearFour.Stellar.Course
+
+namespace YearFour.Stellar.Workshop
+
+/-!
+# 09 · Workshop · The last years of a stellar envelope
+
+A star can lose mass while its dense core grows. Can both processes be followed with a single clock? Use years and solar units throughout the next three problems. In the fourth, switch to local pressures measured in the same unit. The distinction between total mass M and core mass m is essential.
+
+## Worked example
+
+At the start of a late giant phase choose `M₀ = 2`, `L₀ = 1000` and `T = 3000 K`. Adopt `R₀ = 117`, consistent to this precision with a solar temperature near 5771 K, since `R₀ = √1000 (T☉/3000)²`. The fit `L = 59000(m−0.52)` gives an initial core of `0.52 + 1/59`. Subtract this from 2 and the available envelope is about 1.463 solar masses. A model predicting more cumulative wind loss than this would already have passed its endpoint.
+
+## Exercise 10 · Find a common clock
+
+Take `dm/dt = 10⁻¹¹ L` and hold temperature fixed. Express L, R and m as functions of `s = exp(kt/2)`, determining k. Check a doubling in radius.
+
+**Hint.** The linear fit makes the luminosity obey a constant fractional growth law.
+
+**Solution.** Differentiate the fit. We get `L′ = kL` with `k = 5.9 × 10⁻⁷` per year. Thus `L = 1000 s²`, and the fixed temperature law gives `R = 117s`. Solving the fit yields `m = 0.52 + s²/59`. At twice the radius, luminosity has quadrupled and the core has gained `3/59`. All times are measured from the chosen initial state.
+-/
+
+def core (s : Rat) := 52/100+s^2/59
+theorem track (s : Rat) :
+    59000*(core s-52/100) = 1000*s^2 ∧ core 2-core 1 = 3/59 := by
+  unfold core
+  grind
+
+/-!
+## Exercise 11 · Integrate a wind
+
+Use the wind law `M′ = −4 × 10⁻¹³ η LR/M` with constant efficiency η. Derive the remaining mass and check its initial slope.
+
+**Hint.** Evolve the square of the mass. Multiply by `dt/ds = 2/(ks)`.
+
+**Solution.** The wind gives `d(M²)/dt = −8 × 10⁻¹³ η LR`. Substitute `LR = 117000s³`. Changing time variable leaves a multiple of `s²`. Its integral from one to s is `(s³−1)/3`. Therefore `M² = 4 − Cη(s³−1)` with `C = 1.6 × 10⁻¹² × 117000/(3k)`. Take the positive square root. At s equal to one the derivative in years is `−3Cηk/2`, the required initial derivative of `M²`.
+-/
+
+def k : Rat := 59/100000000
+def loss : Rat := (16/10000000000000)*117000/(3*k)
+def massSq (e s : Rat) := 4-loss*e*(s^3-1)
+theorem wind (e : Rat) :
+    massSq e 1 = 4 ∧ -3*loss*e*k/2 = -(8/10000000000000)*e*117000 := by
+  unfold massSq loss k
+  grind
+
+/-!
+## Exercise 12 · Locate the exposed core
+
+Stop when total mass equals core mass. Estimate the time, luminosity and remnant mass for η equal to 1, 3 and 9.
+
+**Hint.** Find the zero of `F = M²−m²` by repeatedly halving a sign-changing interval.
+
+**Solution.** For `s ≥ 1` the first square decreases and the second increases, so there is at most one root. Continuity and the endpoint signs certified below give existence in each interval. Evaluate `t = 2 ln(s)/k`, `1000s²` and `0.52+s²/59` at the roots. In order of increasing efficiency the estimates are as follows.
+
+For η = 1 the root is near 3.24614, giving 3.991 million years, 10537 solar luminosities and 0.699 solar masses.
+
+For η = 3 the root is near 2.31648, giving 2.848 million years, 5366 solar luminosities and 0.611 solar masses.
+
+For η = 9 the root is near 1.69416, giving 1.787 million years, 2870 solar luminosities and 0.569 solar masses. A stronger wind leaves less time for the core to grow.
+-/
+
+def gap (e s : Rat) := massSq e s - (core s)^2
+theorem windZeros :
+    (0 < gap 1 (324614/100000) ∧ gap 1 (324615/100000) < 0) ∧
+    (0 < gap 3 (231648/100000) ∧ gap 3 (231649/100000) < 0) ∧
+    (0 < gap 9 (169416/100000) ∧ gap 9 (169417/100000) < 0) := by
+  decide +kernel
+
+/-!
+## Exercise 13 · Gas and light under compression
+
+Let `b = Pgas/P`. Find the adiabatic slope `Γ = d ln P / d ln ρ` for a monatomic ideal gas mixed with radiation. Use `Pgas ∝ ρT`, `Prad ∝ T⁴` and energy per volume `U = 3Pgas/2 + 3Prad`.
+
+**Hint.** For fixed composition the first law along an adiabat is `dU = (U+P)d ln ρ`.
+
+**Solution.** Set `q = d ln T / d ln ρ`. Differentiating the pressures gives `Γ = b + (4−3b)q`. Differentiating U and dividing the first law by `P d ln ρ` gives `3b/2 + (12−21b/2)q = 4−3b/2`. Solve for q and substitute. The result is `Γ = (32−24b−3b²)/(24−21b)`. The denominator stays positive for `0 ≤ b ≤ 1`. Pure radiation gives `4/3` and pure gas gives `5/3`.
+-/
+
+theorem adiabatic (b q g : Rat)
+    (heat : 3*b + (24-21*b)*q = 8-3*b)
+    (state : g = b+(4-3*b)*q) :
+    (24-21*b)*g = 32-24*b-3*b^2 := by grind
+theorem limits : (32/24 : Rat) = 4/3 ∧
+    ((32-24-3)/(24-21) : Rat) = 5/3 := by decide +kernel
+
+/-!
+## Scope
+
+Lean checks track algebra, the initial derivative coefficient, exact sign brackets and the thermal elimination. The integration, continuity argument and conversion to rounded ages are explained in English. The adopted radius and stationary wind efficiency limit the precision.
+-/
+
+end YearFour.Stellar.Workshop

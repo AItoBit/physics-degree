@@ -650,3 +650,104 @@ a spacetime supersymmetry representation.
 -/
 
 end YearFour.QuantumFields.Course
+
+namespace YearFour.QuantumFields.Workshop
+
+/-!
+# 09 · Workshop on modes, currents and sources
+
+A field calculation often becomes transparent after separating
+which coefficients are fixed by boundary conditions, which are
+conserved and which respond to an external source.
+
+## Worked example
+
+For a scalar field fixed to zero at both ends of an interval of
+length `L`, a standing wave `sin(kx)` requires `kL=nπ`.
+The first three positive frequencies of a massless field are
+therefore in the ratio `1:2:3` when the wave speed is one.
+
+## Exercise 10 · Sum a finite ladder of vacuum energies
+
+Each oscillator of frequency `nω` contributes half that frequency
+to the vacuum energy in units `ℏ=1`. Retain only labels one
+through `N`. Find the sum and explain why finite length alone
+cannot make the untruncated energy finite.
+
+**Hint.** Work in units of `ω/2` and prove the formula by adding
+one mode.
+
+**Solution.** In those units let `S(0)=0` and
+`S(N+1)=S(N)+N+1`. If `2S(N)=N(N+1)`, then
+`2S(N+1)=N(N+1)+2(N+1)=(N+1)(N+2)`. The zero case starts
+the induction. Restoring the unit gives `ωN(N+1)/4`. At any
+fixed positive spacing this grows without bound.
+-/
+
+def sumModes : Nat → Nat
+  | 0 => 0
+  | n+1 => sumModes n + (n+1)
+
+theorem modeCutoff (n : Nat) : 2*sumModes n = n*(n+1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [sumModes, Nat.mul_add, ih]
+    grind
+
+/-!
+## Exercise 11 · Keep the vector charge fixed
+
+For massless right- and left-moving sectors let the vector charge
+be `R+L` and the axial charge `R−L`. If the vector charge is
+unchanged and the axial charge increases by `2k`, determine
+the changes of the two sectors. Can integer sector charges give
+an odd axial change under these conditions?
+
+**Hint.** Add and subtract the changes of the two charges.
+
+**Solution.** With changes `r,l` we have `r+l=0` and
+`r−l=2k`. Hence `r=k` and `l=−k`. More generally `l=−r`
+makes the axial change `2r`, which must be even for integer
+charges. The bookkeeping allows an axial change with no net
+vector change.
+-/
+
+theorem sectorBalance (r l k : Int) (hv : r+l=0) :
+    (r-l) % 2 = 0 ∧ (r-l = 2*k ↔ r=k ∧ l = -k) := by
+  omega
+
+/-!
+## Exercise 12 · Check a retarded response
+
+Use the discrete field equation
+`φ(n+1)−2aφ(n)+φ(n−1)=J(n)` with zero initial values
+`φ(−1)=φ(0)=0`. A source acts only at times zero and one with
+strengths `u,v`. Derive the first three responses. Show that
+canceling the second response need not cancel the third.
+
+**Hint.** Solve for the newest field value at each step.
+
+**Solution.** Successive substitution gives `φ(1)=u`,
+`φ(2)=2au+v` and `φ(3)=(4a²−1)u+2av`. The first response is
+independent of the later source. Setting `v=−2au` makes the
+second response zero but leaves `φ(3)=−u`, which survives
+for every nonzero first impulse.
+-/
+
+theorem delayedResponse (a u v x y z : Rat)
+    (h₁ : x=u) (h₂ : y-2*a*x=v) (h₃ : z-2*a*y+x=0) :
+    y = 2*a*u+v ∧ z = (4*a^2-1)*u+2*a*v ∧
+    (v = -2*a*u → y=0 ∧ z = -u) := by
+  grind
+
+/-!
+## Scope
+
+The finite cutoff sum precedes any renormalization of the vacuum
+energy. The charge equations assume a specified transfer between
+sectors. The last problem is a discrete causal model, with no
+continuum propagator or anomaly coefficient assumed.
+-/
+
+end YearFour.QuantumFields.Workshop
