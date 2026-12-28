@@ -6,7 +6,7 @@ Each PDF has linked contents, a figure, three reading routes and a verification 
 
 [Start here · From a measurement to a proof](Reading.md) introduces the notation and works through a complete argument.
 
-[Read all eleven books online in Verso](https://aitobit.github.io/physics-degree/SemesterOne/). For offline reading, [download the Verso edition](Verso.zip), extract the archive and follow START.txt.
+[Read all eleven books online in Verso](https://aitobit.github.io/physics-degree/Year_1/Semester_1/Verso/). For offline reading, [download the Verso edition](Verso.zip), extract the archive and follow START.txt.
 
 ## [Analysis I](01_Analysis_I/)
 

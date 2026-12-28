@@ -3,8 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Year_1/Semester_1/Verso.zip'
-      - 'Year_1/Semester_2/Verso.zip'
+      - 'Year_*/**'
+      - '.github/workflows/publish-verso.yml'
+      - 'Pages/**'
+  pull_request:
+    paths:
+      - 'Year_*/**'
       - '.github/workflows/publish-verso.yml'
       - 'Pages/**'
   workflow_dispatch:
@@ -18,71 +22,19 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            Year_1/Semester_1/Verso.zip
-            Year_1/Semester_2/Verso.zip
-            /Pages/
-          sparse-checkout-cone-mode: false
-      - name: Extract and check the first semester
-        shell: bash
-        run: |
-          python3 -m zipfile -e Year_1/Semester_1/Verso.zip _site
-          cd _site
-          test -s index.html
-          test -s study.js
-          test -s edition.css
-          for page in AnalysisI/{Differential,Integral,RealAnalysis} \
-                      GeneralPhysicsI/{Laws,Mechanics,Models} \
-                      Programming/{C,Cpp,Python} GeneralChemistry/Chemistry \
-                      LinearAlgebraI/LinearAlgebra SemesterOne/{Verification,Verso}
-          do
-            test -s "$page/index.html"
-          done
-      - name: Extract and check the second semester
-        shell: bash
-        run: |
-          python3 -m zipfile -e Year_1/Semester_2/Verso.zip _site/Year_1/Semester_2
-          cd _site/Year_1/Semester_2
-          test -s index.html
-          test -s reader.js
-          test -s reader.css
-          test -s ./-verso-search/searchIndex.js
-          for page in Multivariable VectorCalculus BasicAnalysis ThermalFields ModernPhysics \
-                      EngineeringNumerics NumericalAnalysis Laboratory DataFitting \
-                      LinearAlgebraII TensorCalculus Verification search
-          do
-            test -s "$page/index.html"
-          done
-      - name: Connect the two semester indexes
-        shell: python
-        run: |
-          from pathlib import Path
-
-          # Each edition sets its own <base>, including on its module index.
-          def link_indexes(directory, module, href, label):
-              for page in (directory / "index.html", directory / module / "index.html"):
-                  html = page.read_text(encoding="utf-8")
-                  if "</h2>" not in html:
-                      raise ValueError(f"Missing semester heading in {page}")
-                  nav = f'<nav aria-label="Year 1"><p><a href="{href}">{label}</a></p></nav>'
-                  page.write_text(html.replace("</h2>", "</h2>" + nav, 1), encoding="utf-8")
-
-          root = Path("_site")
-          link_indexes(root, "SemesterOne", "Year_1/Semester_2/", "Explore the 11 second-semester books →")
-          link_indexes(root / "Year_1/Semester_2", "SemesterTwo", "../../", "← Browse the first-semester books")
-      - name: Add years 2 to 4 and verify the public catalogue
+      - name: Assemble and verify the course library
         run: python3 Pages/assemble.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     permissions:
       pages: write
