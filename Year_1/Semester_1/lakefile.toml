@@ -1,0 +1,41 @@
+name = "FirstSemester"
+defaultTargets = ["SemesterOne", "AnalysisI", "GeneralPhysicsI", "Programming", "GeneralChemistry", "LinearAlgebraI"]
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.36.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SemesterOne"
+globs = ["SemesterOne.*"]
+
+[[lean_lib]]
+name = "AnalysisI"
+globs = ["AnalysisI.*"]
+srcDir = "01_Analysis_I"
+
+[[lean_lib]]
+name = "GeneralPhysicsI"
+globs = ["GeneralPhysicsI.*"]
+srcDir = "02_General_Physics_I"
+
+[[lean_lib]]
+name = "Programming"
+globs = ["Programming.*"]
+srcDir = "03_Programming"
+
+[[lean_lib]]
+name = "GeneralChemistry"
+globs = ["GeneralChemistry.*"]
+srcDir = "04_General_Chemistry"
+
+[[lean_lib]]
+name = "LinearAlgebraI"
+globs = ["LinearAlgebraI.*"]
+srcDir = "05_Linear_Algebra_I"
