@@ -1,0 +1,57 @@
+name: Publish Verso books
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Year_1/Semester_1/Verso.zip'
+      - '.github/workflows/publish-verso.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: physics-degree-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: Year_1/Semester_1/Verso.zip
+          sparse-checkout-cone-mode: false
+      - name: Extract and check the eleven books and study guides
+        shell: bash
+        run: |
+          python3 -m zipfile -e Year_1/Semester_1/Verso.zip _site
+          cd _site
+          test -s index.html
+          test -s study.js
+          test -s edition.css
+          for page in AnalysisI/{Differential,Integral,RealAnalysis} \
+                      GeneralPhysicsI/{Laws,Mechanics,Models} \
+                      Programming/{C,Cpp,Python} GeneralChemistry/Chemistry \
+                      LinearAlgebraI/LinearAlgebra SemesterOne/{Verification,Verso}
+          do
+            test -s "$page/index.html"
+          done
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
