@@ -1,0 +1,127 @@
+[
+  {
+    "source": "Primer.lean",
+    "title": "A guide to physical reasoning and Lean",
+    "question": "Start here for measurement, exact numbers, dimensions and induction."
+  },
+  {
+    "source": "01_Astrophysics/Stellar.lean",
+    "title": "Stellar Structure and Evolution",
+    "question": "Build a star from mass shells and trace the processes that change it.",
+    "starting_point": "A solar unit expresses a quantity as a ratio to its value for the Sun. In spherical symmetry a thin shell of radius r and thickness dr has volume 4πr²dr to first order.",
+    "route": [
+      "Observations, pressure and mass",
+      "Transport, evolution and remnants"
+    ]
+  },
+  {
+    "source": "01_Astrophysics/Radiation.lean",
+    "title": "Radiation in High-Energy Astrophysics",
+    "question": "Read intensity, motion and electron energy from the radiation that escapes.",
+    "starting_point": "A photon carries energy hν at frequency ν, where h is Planck’s constant. Specific intensity is energy per time, projected area, solid angle and frequency interval along a ray.",
+    "route": [
+      "Transfer and angular patterns",
+      "Beaming, scattering and energetic particles"
+    ]
+  },
+  {
+    "source": "02_Physical_Electronics/Electronics.lean",
+    "title": "Semiconductor Devices and Circuits",
+    "question": "Link the operating regime of a component to a measurable circuit response.",
+    "starting_point": "Potential difference is work per unit charge. Current measures charge transferred per time. Ideal resistors obey V = IR, and currents into a junction must balance currents leaving when charge storage is negligible.",
+    "route": [
+      "Bias, switching and gain",
+      "Power and frequency response"
+    ]
+  },
+  {
+    "source": "03_Nuclear_Structure_Reactions/ReactionTheory.lean",
+    "title": "Quantum Collision Theory",
+    "question": "Discover what a measured flux leaves undetermined.",
+    "starting_point": "A channel labels a distinguishable asymptotic configuration. Each incoming or outgoing wave has an amplitude. In flux-normalized channels its squared magnitude measures fractional flux.",
+    "route": [
+      "Amplitudes and relative motion",
+      "Partial waves and inference"
+    ]
+  },
+  {
+    "source": "03_Nuclear_Structure_Reactions/NuclearReactions.lean",
+    "title": "Symmetries and Reaction Observables",
+    "question": "Translate symmetry assumptions into tests on angular observations.",
+    "starting_point": "A distribution gives relative weight per unit interval or solid angle. To obtain total weight one must sum or integrate using the matching measure. A scattering angle is measured from the incoming direction.",
+    "route": [
+      "Angular structure",
+      "Kinematics and statistical tests"
+    ]
+  },
+  {
+    "source": "04_Complex_Systems/Complexity.lean",
+    "title": "Complex Systems",
+    "question": "Derive global behaviour from local update rules.",
+    "starting_point": "A graph consists of vertices joined by edges. A state records values at the vertices. An update rule maps the current state to the next. Specify whether the updates occur simultaneously.",
+    "route": [
+      "Networks and motion",
+      "Collective behaviour and repeated interactions"
+    ]
+  },
+  {
+    "source": "05_Quantum_Information/QuantumInformation.lean",
+    "title": "Quantum Information",
+    "question": "Follow the information kept and discarded by a quantum operation.",
+    "starting_point": "A bit has two possible values. A qubit has two complex amplitudes whose squared magnitudes sum to one in a normalized pure state. A joint basis labels outcomes by pairs of bits.",
+    "route": [
+      "Subsystems and entanglement",
+      "Operations and information measures"
+    ]
+  },
+  {
+    "source": "06_Nanoelectronics/Nanoelectronics.lean",
+    "title": "Nanoelectronics",
+    "question": "Connect quantum levels, contact populations and the current through a small device.",
+    "starting_point": "Charge transfer per unit time gives current. A contact is a large electron reservoir. A level can hold an electron subject to the rules specified by the model. Occupation is a probability between zero and one.",
+    "route": [
+      "Occupation and confinement",
+      "Transport and device limits"
+    ]
+  },
+  {
+    "source": "07_Fields_Particles/QuantumFields.lean",
+    "title": "Quantum Field Theory",
+    "question": "Read the physics encoded by operators, modes and symmetries.",
+    "starting_point": "A mode is an independently specified pattern of a field. Occupation counts the excitations in that mode. Operators act on states in a prescribed order. The rightmost factor acts first.",
+    "route": [
+      "Operators and fields",
+      "Symmetry and interactions"
+    ]
+  },
+  {
+    "source": "07_Fields_Particles/StandardModel.lean",
+    "title": "The Standard Model",
+    "question": "Use charges and transformations to constrain particle interactions.",
+    "starting_point": "A symmetry is a transformation preserving a stated law. A representation assigns transformations to the components of a field. A multiplet groups components transformed into one another.",
+    "route": [
+      "Charges and transformation laws",
+      "Consistency and interactions"
+    ]
+  },
+  {
+    "source": "08_Final_Project/Thesis.lean",
+    "title": "Writing a Physics Thesis",
+    "question": "Turn measurements, uncertainty and evidence into an argument a reader can audit.",
+    "starting_point": "A measured value, its unit, a stated uncertainty and the conditions of measurement belong together. A claim is a sentence whose support a reader can find and assess.",
+    "route": [
+      "Measurements and claims",
+      "Evidence and revision"
+    ]
+  },
+  {
+    "source": "08_Final_Project/Typesetting.lean",
+    "title": "LaTeX for Physics",
+    "question": "Compose reproducible mathematical documents from text, figures and equations.",
+    "starting_point": "LaTeX reads a plain-text source and typesets a document. Commands begin with a backslash. Braces delimit arguments and groups. Lengths and page budgets need a common unit.",
+    "route": [
+      "Structure and mathematical notation",
+      "Figures, cross-references and publication"
+    ]
+  }
+]
