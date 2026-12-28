@@ -1,0 +1,75 @@
+landing_page = "SemesterOne"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open", "set_option"]
+extra_css = ["web/edition.css"]
+extra_js = ["web/study.js"]
+
+[metadata]
+title = "Physics Degree"
+description = "Eleven independent books with worked problems and Lean proofs."
+
+[order_children]
+"SemesterOne" = ["SemesterOne.Verso", "SemesterOne.Verification"]
+"AnalysisI" = ["AnalysisI.Differential", "AnalysisI.Integral", "AnalysisI.RealAnalysis"]
+"GeneralPhysicsI" = ["GeneralPhysicsI.Laws", "GeneralPhysicsI.Mechanics", "GeneralPhysicsI.Models"]
+"Programming" = ["Programming.Cpp", "Programming.Python", "Programming.C"]
+"GeneralChemistry" = ["GeneralChemistry.Chemistry"]
+"LinearAlgebraI" = ["LinearAlgebraI.LinearAlgebra"]
+
+[modules."SemesterOne"]
+title = "First semester"
+
+[modules."SemesterOne.Verso"]
+title = "Reading routes"
+
+[modules."SemesterOne.Verification"]
+title = "Verification"
+
+[modules."AnalysisI"]
+title = "Analysis I"
+
+[modules."AnalysisI.Differential"]
+title = "Differential Calculus"
+
+[modules."AnalysisI.Integral"]
+title = "Integral Calculus"
+
+[modules."AnalysisI.RealAnalysis"]
+title = "Real Analysis"
+
+[modules."GeneralPhysicsI"]
+title = "General Physics I"
+
+[modules."GeneralPhysicsI.Laws"]
+title = "Laws of Physics"
+
+[modules."GeneralPhysicsI.Mechanics"]
+title = "Mechanics and Waves"
+
+[modules."GeneralPhysicsI.Models"]
+title = "Physical Models"
+
+[modules."Programming"]
+title = "Programming"
+
+[modules."Programming.Cpp"]
+title = "Programming in C++"
+
+[modules."Programming.Python"]
+title = "Programming in Python"
+
+[modules."Programming.C"]
+title = "Programming in C"
+
+[modules."GeneralChemistry"]
+title = "General Chemistry"
+
+[modules."GeneralChemistry.Chemistry"]
+title = "General Chemistry"
+
+[modules."LinearAlgebraI"]
+title = "Linear Algebra I"
+
+[modules."LinearAlgebraI.LinearAlgebra"]
+title = "Linear Algebra"
