@@ -1,0 +1,117 @@
+[
+  {
+    "source": "Primer.lean",
+    "title": "A guide to physical reasoning and Lean",
+    "question": "Start here for measurement, exact numbers, dimensions and induction."
+  },
+  {
+    "source": "01_Electrodynamics/Electrodynamics.lean",
+    "title": "Electrodynamics",
+    "question": "Follow charge from a tabletop measurement to radiation in the far field.",
+    "starting_point": "A vector has components along three perpendicular axes. Its dot product with another vector is the sum of componentwise products. A positive flux points through the chosen normal.",
+    "route": [
+      "Charge balance and field direction",
+      "Gauge choice, currents and radiation"
+    ]
+  },
+  {
+    "source": "02_Atomic_Molecular_Physics/Spectroscopy.lean",
+    "title": "Atomic Spectroscopy",
+    "question": "Reconstruct levels and infer what a spectrometer resolves.",
+    "starting_point": "An electron state has an energy and a set of quantum numbers. A transition from a higher to a lower level can release their energy difference as a photon.",
+    "route": [
+      "Line identification and calibration",
+      "Multiplets, intensities and widths"
+    ]
+  },
+  {
+    "source": "02_Atomic_Molecular_Physics/ElectronicStructure.lean",
+    "title": "Electronic Structure and Density Functionals",
+    "question": "Connect electron density to energy minimization.",
+    "starting_point": "An orbital is a one-electron state. Its squared amplitude gives a probability density after normalization. In a finite orthonormal basis, inner products are sums of pairwise coefficient products for real states.",
+    "route": [
+      "Ground states and variational reasoning",
+      "Orbital bases, occupation and interaction"
+    ]
+  },
+  {
+    "source": "02_Atomic_Molecular_Physics/QuantumChemistry.lean",
+    "title": "Molecular Quantum Mechanics",
+    "question": "Model bonds, vibrations and the errors of approximate energies.",
+    "starting_point": "A wave function assigns an amplitude to each configuration. Integrating its squared magnitude gives its squared norm. Two states are orthogonal when their inner product vanishes.",
+    "route": [
+      "Orbitals and overlap",
+      "Approximation and nuclear motion"
+    ]
+  },
+  {
+    "source": "03_Nuclear_Particle_Physics/NuclearModels.lean",
+    "title": "Nuclear Models and Symmetries",
+    "question": "Test what measurements can tell us about size, spin and symmetry.",
+    "starting_point": "A nucleus binds protons and neutrons. The number of a state’s independent magnetic orientations is its multiplicity. We group states with the same energy into a level.",
+    "route": [
+      "Splitting and the size of an object",
+      "Relativistic structure and symmetry tests"
+    ]
+  },
+  {
+    "source": "03_Nuclear_Particle_Physics/AppliedPhysics.lean",
+    "title": "Quantum Methods for Nuclear Physics",
+    "question": "Use a small set of quantum states to reason about observations.",
+    "starting_point": "A state vector lists amplitudes relative to chosen basis states. Squaring their magnitudes gives probabilities in that basis after normalization. An observable is represented by a self-adjoint operator.",
+    "route": [
+      "Measurement and operations",
+      "Confinement, dynamics and coupling"
+    ]
+  },
+  {
+    "source": "04_Fluid_Physics/FluidPhysics.lean",
+    "title": "Fluid Physics",
+    "question": "Separate transport, deformation and genuine energy loss.",
+    "starting_point": "Treat the fluid as a continuum. A field gives a value at each position and time. A partial derivative measures change in one coordinate with the others fixed. Flux is transfer per unit area per unit time.",
+    "route": [
+      "Transport and local balances",
+      "Circulation, dissipation and regularity"
+    ]
+  },
+  {
+    "source": "05_Solid_State_Physics/SolidState.lean",
+    "title": "Solid State Physics",
+    "question": "Use periodicity to predict motion and scattering.",
+    "starting_point": "A lattice is a set of repeated positions. A displacement measures a change from equilibrium. Linear forces can be represented by a matrix acting on the column of displacements.",
+    "route": [
+      "Normal modes and periodic structure",
+      "Defects, thermal response and interactions"
+    ]
+  },
+  {
+    "source": "06_Quantum_Mechanics/QuantumMechanics.lean",
+    "title": "Quantum Mechanics",
+    "question": "Ask which effects survive a change of basis, loss of coherence or time evolution.",
+    "starting_point": "A pure state is a unit vector up to an overall phase. In an orthonormal basis its components are probability amplitudes. For real coefficients the squared norm is the sum of their squares.",
+    "route": [
+      "Interference and dynamics",
+      "Interactions and the limits of measurement"
+    ]
+  },
+  {
+    "source": "07_Projects/Projects.lean",
+    "title": "Managing a Physics Project",
+    "question": "Take an experiment from a promise to a documented handover.",
+    "starting_point": "A dependency is a requirement that one activity finish before another begins. A milestone is an observable event with no duration. Use one calendar and one unit of cost throughout a calculation.",
+    "route": [
+      "Scope and schedules",
+      "Evidence, risk and delivery"
+    ]
+  },
+  {
+    "source": "08_General_Relativity/Relativity.lean",
+    "title": "Spacetime and Gravitation",
+    "question": "Connect measurements by local observers to geometry and cosmology.",
+    "starting_point": "An event has time and space coordinates. A tangent vector describes a direction at an event. A metric pairs two tangent vectors to produce a scalar. Its signs distinguish timelike and spacelike directions.",
+    "route": [
+      "Frames and invariants",
+      "Geometry and gravitational models"
+    ]
+  }
+]
