@@ -1,0 +1,1 @@
+window.docContents[252].resolve({"/ModernPhysics/#mod-doc-ModernPhysics-100-0":{"contents":"Example. Starting with an expected population of 80, two half-lives leave 20.\nApply the halving law twice and evaluate the exponential at time zero.","context":"","header":"ModernPhysics","id":"/ModernPhysics/#mod-doc-ModernPhysics-100-0"}});

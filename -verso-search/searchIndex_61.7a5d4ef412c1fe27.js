@@ -1,0 +1,1 @@
+window.docContents[61].resolve({"/NumericalAnalysis/#mod-doc-NumericalAnalysis-109-0":{"contents":"Example. For $z=3$ and starting value one, the first three computed\nvalues are negative two, four and negative eight. The signs alternate\nand the magnitudes double.","context":"","header":"NumericalAnalysis","id":"/NumericalAnalysis/#mod-doc-NumericalAnalysis-109-0"}});

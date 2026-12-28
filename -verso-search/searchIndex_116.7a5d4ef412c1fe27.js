@@ -1,0 +1,1 @@
+window.docContents[116].resolve({"/LinearAlgebraII/#mod-doc-LinearAlgebraII-21-0":{"contents":"Example. In the plane choose the tilted axes $(1,1)$ and $(1,-1)$.\nSolving $s+t=x$ and $s-t=y$ gives $s=(x+y)/2$, $t=(x-y)/2$. Substitute\nboth coefficients to check every input.","context":"","header":"LinearAlgebraII","id":"/LinearAlgebraII/#mod-doc-LinearAlgebraII-21-0"}});

@@ -1,0 +1,1 @@
+window.docContents[5].resolve({"/ModernPhysics/#mod-doc-ModernPhysics-118-0":{"contents":"Example. A line at 400 nm stretches to 500 nm and then 750 nm. The first fractional\nincrease is a quarter and the second is a half. Relative to 400 nm the final increase\nis $350/400=7/8$.","context":"","header":"ModernPhysics","id":"/ModernPhysics/#mod-doc-ModernPhysics-118-0"}});

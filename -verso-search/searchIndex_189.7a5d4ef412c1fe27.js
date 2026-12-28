@@ -1,0 +1,1 @@
+window.docContents[189].resolve({"/BasicAnalysis/#mod-doc-BasicAnalysis-114-0":{"contents":"Example. A constant signal c has only its zero coefficient. Take c\nout of the average and integrate the conjugate mode as in the lemma.","context":"","header":"BasicAnalysis","id":"/BasicAnalysis/#mod-doc-BasicAnalysis-114-0"}});

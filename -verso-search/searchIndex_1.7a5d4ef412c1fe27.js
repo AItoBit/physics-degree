@@ -1,0 +1,1 @@
+window.docContents[1].resolve({"/ModernPhysics/#mod-doc-ModernPhysics-114-0":{"contents":"Lemma. One plus the shift is the wavelength ratio.Proof. Write one over the common denominator as $x/x$. In the numerator the\noriginal wavelength cancels, leaving the final wavelength alone.","context":"","header":"ModernPhysics","id":"/ModernPhysics/#mod-doc-ModernPhysics-114-0"}});

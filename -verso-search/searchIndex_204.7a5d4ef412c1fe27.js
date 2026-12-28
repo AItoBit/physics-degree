@@ -1,0 +1,1 @@
+window.docContents[204].resolve({"/ModernPhysics/#mod-doc-ModernPhysics-10-0":{"contents":"Example. An index of $3/2$ and an incident sine of $2/3$ give a grazing ray into air\nof index one. Indeed their product is one, which is the sine at a right angle.","context":"","header":"ModernPhysics","id":"/ModernPhysics/#mod-doc-ModernPhysics-10-0"}});

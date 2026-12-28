@@ -1,0 +1,1 @@
+window.docContents[21].resolve({"/NumericalAnalysis/#mod-doc-NumericalAnalysis-99-0":{"contents":"Example. From time one to time two the exact value rises from one\nto eight. Euler gives four. Midpoint gives $31/4$, missing one quarter.","context":"","header":"NumericalAnalysis","id":"/NumericalAnalysis/#mod-doc-NumericalAnalysis-99-0"}});
