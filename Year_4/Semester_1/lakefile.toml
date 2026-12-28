@@ -1,0 +1,58 @@
+name = "PhysicsYearFour"
+defaultTargets = ["Primer", "Electrodynamics", "Spectroscopy", "ElectronicStructure", "QuantumChemistry", "NuclearModels", "AppliedPhysics", "FluidPhysics", "SolidState", "QuantumMechanics", "Projects", "Relativity", "YearFour", "Verification"]
+
+[[lean_lib]]
+name = "Primer"
+srcDir = "."
+
+[[lean_lib]]
+name = "Electrodynamics"
+srcDir = "01_Electrodynamics"
+
+[[lean_lib]]
+name = "Spectroscopy"
+srcDir = "02_Atomic_Molecular_Physics"
+
+[[lean_lib]]
+name = "ElectronicStructure"
+srcDir = "02_Atomic_Molecular_Physics"
+
+[[lean_lib]]
+name = "QuantumChemistry"
+srcDir = "02_Atomic_Molecular_Physics"
+
+[[lean_lib]]
+name = "NuclearModels"
+srcDir = "03_Nuclear_Particle_Physics"
+
+[[lean_lib]]
+name = "AppliedPhysics"
+srcDir = "03_Nuclear_Particle_Physics"
+
+[[lean_lib]]
+name = "FluidPhysics"
+srcDir = "04_Fluid_Physics"
+
+[[lean_lib]]
+name = "SolidState"
+srcDir = "05_Solid_State_Physics"
+
+[[lean_lib]]
+name = "QuantumMechanics"
+srcDir = "06_Quantum_Mechanics"
+
+[[lean_lib]]
+name = "Projects"
+srcDir = "07_Projects"
+
+[[lean_lib]]
+name = "Relativity"
+srcDir = "08_General_Relativity"
+
+[[lean_lib]]
+name = "YearFour"
+srcDir = "."
+
+[[lean_lib]]
+name = "Verification"
+srcDir = "."

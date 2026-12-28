@@ -1,0 +1,6 @@
+*.lean text eol=lf
+*.py text eol=lf
+*.log text eol=lf
+*.json text eol=lf
+*.zip binary
+*.pdf binary
