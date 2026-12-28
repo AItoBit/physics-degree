@@ -316,5 +316,268 @@ temperature model was used. Give a conditional radius estimate when
 these assumptions cannot be checked independently.
 -/
 
+/-!
+## 4. Spectra, Doppler shifts, and source velocities
+
+A spectrograph separates light by wavelength. A continuum records a broad
+distribution of radiation. An absorption line appears where a layer of gas
+removes radiation more efficiently at particular wavelengths. The pattern
+of several lines can identify an atom or ion even when no one line uniquely
+identifies it. A line's depth depends on temperature, density, and the
+radiation field as well as on abundance.
+
+Let $\lambda_0>0$ be a laboratory wavelength for an identified transition
+and $\lambda$ the observed wavelength. The dimensionless shift is
+$z=(\lambda-\lambda_0)/\lambda_0$. Positive $z$ denotes a redshift.
+For a nearby source with small line-of-sight speed, and after correcting
+motion of the observer, $v_r\approx cz$. Here we use positive velocity
+for recession. The approximation does not measure transverse motion
+and does not distinguish Doppler, gravitational, and cosmological shifts.
+
+### From wavelength to a velocity estimate
+
+Solving the definition of $z$ gives $\lambda=\lambda_0(1+z)$.
+Multiplying both wavelengths by the same nonzero unit conversion does
+not change the ratio. It is the fractional displacement that carries
+the information.
+-/
+
+def wavelengthShift (rest observed : ℝ) : ℝ := (observed - rest) / rest
+
+theorem reconstruct_wavelength (rest observed : ℝ) (hr : 0 < rest) :
+    rest * (1 + wavelengthShift rest observed) = observed := by
+  unfold wavelengthShift
+  field_simp [ne_of_gt hr] <;> ring
+
+theorem same_shift_in_new_units (rest observed scale : ℝ)
+    (hr : 0 < rest) (hs : 0 < scale) :
+    wavelengthShift (scale * rest) (scale * observed) =
+      wavelengthShift rest observed := by
+  unfold wavelengthShift
+  field_simp [ne_of_gt hr, ne_of_gt hs] <;> ring
+
+/-!
+**Worked exercise.** A 500 nm line appears at 500.1 nm. Compute $z$ and
+estimate the radial speed using $c\approx 300{,}000$ km/s.
+
+**Solution.** The shift is $0.1/500=1/5000$. The recession estimate is
+60 km/s. At this precision the approximation in the value of $c$
+is appropriate. Checking another line at a different wavelength
+helps reject an erroneous identification.
+
+**Follow-up.** Could two lines at 500 nm and 600 nm each move by 0.1 nm
+under the same pure Doppler shift? No. Their fractional displacements
+would differ. The 600 nm line should move by 0.12 nm if both have
+$z=1/5000$.
+-/
+
+example : wavelengthShift 500 (500 + 1 / 10) = 1 / 5000 ∧
+    wavelengthShift 600 (600 + 3 / 25) = 1 / 5000 := by
+  norm_num [wavelengthShift]
+
+/-!
+## 5. Gravity, circular orbits, and dynamical masses
+
+For a circular orbit of radius $r>0$ around a spherical central body,
+Newton's inverse-square law gives gravitational acceleration $GM/r^2$.
+Circular motion requires acceleration $v^2/r$. Equating them yields
+$v^2=GM/r$. Here $M$ is the central mass, and the orbiting object is
+treated as a test particle. If both bodies have appreciable mass, apply
+the two-body equation to their relative orbit and use the total mass.
+
+Combining $v=2\pi r/P$ with the circular relation yields
+$P^2=4\pi^2 r^3/(GM)$. The period is an observable, while the physical
+orbital radius requires a length calibration. A projected separation is
+not generally the radius. If an independently measured orbital radius
+is too large by a factor of two while period is fixed, the inferred
+mass is too large by a factor of eight.
+
+We encode the mass estimator without choosing SI units. The constant
+$K$ may represent $4\pi^2/G$ with the appropriate unit conversion.
+-/
+
+def periodMass (K radius period : ℝ) : ℝ := K * radius ^ 3 / period ^ 2
+
+theorem mass_radius_scaling (K radius period scale : ℝ) :
+    periodMass K (scale * radius) period = scale ^ 3 * periodMass K radius period := by
+  unfold periodMass
+  ring
+
+/-!
+**Worked exercise.** At fixed period and radius, a reported mass
+depends on the chosen units through $K$. In a normalized system with
+$K=1$, $r=4$, and $P=8$, compute the mass. What value follows at the
+same radius if the measured period is halved?
+
+**Solution.** The first mass is $4^3/8^2=1$. Halving the period divides
+the denominator by four, giving 4. This comparison isolates the
+period dependence. Two physical systems with the same radius and
+different periods can have different central masses.
+-/
+
+example : periodMass 1 4 8 = 1 ∧ periodMass 1 4 4 = 4 := by
+  norm_num [periodMass]
+
+/-!
+## 6. Pressure support and stellar structure
+
+Gravity compresses a star. In a static, spherical Newtonian model,
+pressure decreases outward according to
+$dP/dr=-Gm(r)\rho(r)/r^2$, where $m(r)$ is the enclosed mass and $\rho$
+is the local density. An equation of state links pressure to density,
+temperature, and composition. Conservation of mass, energy generation,
+and an equation for energy transport are also required to construct a
+stellar model. Hydrostatic balance alone does not determine a
+temperature or luminosity profile.
+
+### An exact model with uniform density
+
+Take constant density $\rho>0$ inside radius $R$. The enclosed mass is
+$m(r)=4\pi\rho r^3/3$. The hydrostatic equation then reduces to
+$dP/dr=-Br$, with $B=4\pi G\rho^2/3$. Imposing $P(R)=P_s$ and
+integrating gives $P(r)=P_s+B(R^2-r^2)/2$. This is an elementary model
+for the pressure scale. A real star does not have constant density.
+
+The surface value is $P_s$ because the two squares cancel. The centre
+has excess pressure $BR^2/2$. For $0\le r\le R$ and $B\ge0$, the
+excess is nonnegative because $R^2-r^2=(R-r)(R+r)$.
+-/
+
+def uniformPressure (surface coefficient radius r : ℝ) : ℝ :=
+  surface + coefficient * (radius ^ 2 - r ^ 2) / 2
+
+theorem uniformPressure_surface (surface coefficient radius : ℝ) :
+    uniformPressure surface coefficient radius radius = surface := by
+  unfold uniformPressure
+  ring
+
+theorem uniformPressure_ge_surface (surface coefficient radius r : ℝ)
+    (hb : 0 ≤ coefficient) (hr : 0 ≤ r) (hle : r ≤ radius) :
+    surface ≤ uniformPressure surface coefficient radius r := by
+  have hR := hr.trans hle
+  have hprod := mul_nonneg (sub_nonneg.mpr hle) (add_nonneg hR hr)
+  have hdiff : 0 ≤ radius ^ 2 - r ^ 2 := by nlinarith only [hprod]
+  have hexcess : 0 ≤ coefficient * (radius ^ 2 - r ^ 2) / 2 :=
+    div_nonneg (mul_nonneg hb hdiff) (by norm_num)
+  unfold uniformPressure
+  linarith only [hexcess]
+
+/-!
+**Worked exercise.** Use $P_s=0$, $B=2$ and $R=5$ in consistent
+normalized units. Find the central pressure and the pressure four
+length units from the centre.
+
+**Solution.** The central value is $25$, and the value at $r=4$ is
+$25-16=9$. A uniform density profile still produces a nonuniform
+pressure profile. The gravity that the pressure gradient supports
+depends on the enclosed mass.
+-/
+
+example : uniformPressure 0 2 5 0 = 25 ∧ uniformPressure 0 2 5 4 = 9 := by
+  norm_num [uniformPressure]
+
+/-!
+## 7. Star clusters, populations, and stellar evolution
+
+A colour–magnitude diagram plots a colour index against magnitude.
+For a group of stars at nearly the same distance and with comparable
+extinction, differences in apparent magnitude compare luminosities
+within a band. The main sequence corresponds to stars burning hydrogen
+in their cores. As a population ages, the more massive main-sequence
+stars exhaust their fuel earlier and leave the sequence. The turnoff
+therefore constrains age when distance, extinction, and composition
+are accounted for. Unresolved binaries and differential reddening
+can broaden the observed sequence.
+
+### A fuel-to-luminosity lifetime estimate
+
+If usable fuel energy is proportional to mass $M$ and the average
+luminosity is $L$, a simple timescale is $t=\eta M/L$. The constant
+$\eta$ includes the fuel fraction and the energy liberated per mass.
+The estimate is a fuel budget. It does not claim that luminosity
+remains constant or that all stars use the same mass fraction.
+
+As an illustrative scaling over a limited mass range, suppose
+$L\propto M^3$. Normalizing mass and luminosity to a reference star,
+the lifetime ratio is then $m/m^3=1/m^2$ for $m>0$.
+-/
+
+def lifetimeProxy (mass luminosity : ℝ) : ℝ := mass / luminosity
+
+theorem cubic_luminosity_lifetime (mass : ℝ) (hm : 0 < mass) :
+    lifetimeProxy mass (mass ^ 3) = 1 / mass ^ 2 := by
+  unfold lifetimeProxy
+  field_simp [ne_of_gt hm] <;> ring
+
+/-!
+**Worked exercise.** In this model compare two stars of masses
+$2M_0$ and $M_0$. The heavier star has eight times the luminosity but
+only twice the fuel, so its lifetime is one quarter of the reference
+value. The toy population loses the more massive star from the
+main sequence first. In actual cluster fitting the mass–luminosity
+relation and its age dependence come from stellar models.
+-/
+
+example : lifetimeProxy 2 (2 ^ 3) = 1 / 4 := by
+  norm_num [lifetimeProxy]
+
+/-!
+## 8. Interpreting observations and testing model assumptions
+
+### Combine independent measurements
+
+A nearby star has a parallax distance of 20 pc. A calibration gives a
+bolometric luminosity scale $C=L/(4\pi)$ inferred from the measured
+flux and distance. A second instrument reports a spectral temperature.
+A radius estimate then uses the relation from Chapter 3. When recording
+the result, keep the measured flux, the adopted distance, and the
+calibrated temperature separate. The inference can then be revised
+when any of them changes.
+
+If only the adopted distance changes by a factor $k>0$, the luminosity
+scale must change by $k^2$ to reproduce the same measured flux. The
+identity below uses $C=Fd^2$ at both distances. This sensitivity is why
+uncertainty in parallax cannot be omitted from the luminosity budget.
+-/
+
+def inferredScale (measuredFlux distance : ℝ) : ℝ :=
+  measuredFlux * distance ^ 2
+
+theorem inferredScale_distance_change (measuredFlux distance scale : ℝ) :
+    inferredScale measuredFlux (scale * distance) =
+      scale ^ 2 * inferredScale measuredFlux distance := by
+  unfold inferredScale
+  ring
+
+/-!
+### A held-out check
+
+Suppose two resolved flux estimates are predicted from a model.
+Define a residual as observed minus predicted. Exact agreement in
+a fitted band is weak evidence when that same observation fixed the
+model normalization. A second band can test the adopted spectral
+shape, provided it contributes independent information. Opposite
+residuals can cancel in a signed sum, so inspect the residuals
+individually and compare them with their uncertainties.
+
+**Capstone exercise.** A flux normalization is fitted exactly at a
+distance of 20 pc and later revised to 25 pc. Keep the measured flux
+fixed. Find the new-to-old luminosity ratio. The model predicts 10
+units in a second band, but the instrument measures 8 with a stated
+uncertainty of 1 unit. Report the residual and what else you would
+check.
+
+**Solution.** The ratio is $(25/20)^2=25/16$, independent of the
+measured flux. The second-band residual is $8-10=-2$ units. It is two
+times the stated measurement uncertainty in magnitude. This comparison
+omits calibration and model error. Check extinction, bandpass matching,
+and possible companion light before interpreting the discrepancy
+as evidence against the stellar model.
+-/
+
+example : inferredScale 1 25 = (25 / 16) * inferredScale 1 20 ∧
+    (8 : ℝ) - 10 = -2 := by
+  norm_num [inferredScale]
+
 end
 end AstrophysicsFoundations

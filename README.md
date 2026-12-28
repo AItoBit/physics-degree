@@ -13,4 +13,4 @@ The repository and online library follow the same order: year, semester, numbere
 
 [Physics in Eleven Experiments](https://aitobit.github.io/physics-degree/Year_3/Fieldbook/) accompanies both third-year semesters. Each course page links to its chapter where available.
 
-To build the site locally, run `python3 Pages/assemble.py` from the repository root with Python 3.11 or later, then serve `_site` over HTTP. The builder checks the catalogue against the Git tree and uses the committed Verso editions.
+To build the site locally, first run `lake build :literateHtml` in `Year_2/Semester_2/01_Astrophysics_Foundations` and copy the contents of its `.lake/build/literate-html/` to `_site/_readers/astrophysics/` at the repository root. From the root, run `python3 Pages/assemble.py` with Python 3.11 or later and serve `_site` over HTTP. GitHub Actions also exports the PDF editions using `--export-pdf`.

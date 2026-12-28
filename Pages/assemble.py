@@ -120,7 +120,7 @@ def main():
                 destination = (numbered[offset] if numbered else course + "/" + old.strip("/").split("/")[-1]) + "/"
                 published[old] = destination
                 reader_parents[destination] = course
-                if semester in {"Year_1/Semester_2", "Year_2/Semester_1"} or old == "year-2/StatisticalMechanics/":
+                if semester in {"Year_1/Semester_2", "Year_2/Semester_1"} or old in {"year-2/StatisticalMechanics/", "_readers/astrophysics/AstrophysicsFoundations/"}:
                     filename = old.strip("/").split("/")[-1] + ".pdf"
                     editions.append((destination, destination + filename, unescape(label)))
             else:
@@ -141,7 +141,7 @@ def main():
         return block.replace("</h4>", f'</h4><p class="course-page">{link("Course materials", course + "/")}</p>', 1)
 
     catalogue = re.sub(r'<div(?: data-pending="\d+")? class="course".*?</div>', arrange, source, flags=re.S)
-    if list(course_pages) != folders or books != 53 or len(units) != 11:
+    if list(course_pages) != folders or books != 54 or len(units) != 11:
         raise ValueError("Catalogue does not match the Git course folders, books or experiments.")
 
     reader_indexes = {
@@ -230,8 +230,8 @@ def main():
         )
     write("", catalogue)
     if options.export_pdf:
-        if len(editions) != 18:
-            raise ValueError(f"Expected 18 existing Verso print editions, found {len(editions)}.")
+        if len(editions) != 19:
+            raise ValueError(f"Expected 19 Verso print editions, found {len(editions)}.")
         from export_pdf import export_books
 
         export_books(SITE, editions, options.chromium)

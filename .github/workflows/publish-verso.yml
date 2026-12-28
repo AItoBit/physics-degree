@@ -27,6 +27,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: Year_2/Semester_2/01_Astrophysics_Foundations
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Verify and stage Foundations of Astrophysics
+        working-directory: Year_2/Semester_2/01_Astrophysics_Foundations
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          if rg -n '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' AstrophysicsFoundations.lean; then
+            exit 1
+          fi
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' AstrophysicsFoundations.lean)
+          lake exe cache get "${modules[@]}"
+          lake build
+          lake build :literateHtml
+          test -s .lake/build/literate-html/AstrophysicsFoundations/index.html
+          mkdir -p "$GITHUB_WORKSPACE/_site/_readers/astrophysics"
+          cp -a .lake/build/literate-html/. "$GITHUB_WORKSPACE/_site/_readers/astrophysics/"
       - name: Assemble and verify the course library
         run: |
           python3 -m pip install playwright==1.52.0

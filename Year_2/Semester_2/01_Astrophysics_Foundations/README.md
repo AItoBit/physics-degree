@@ -13,4 +13,4 @@ This English undergraduate volume starts with what a telescope measures and buil
 7. Star clusters, populations, and stellar evolution
 8. Interpreting observations and testing model assumptions
 
-Chapters 1–3 are drafted in [Lean 4](AstrophysicsFoundations.lean). The remaining chapters and the print and Verso editions are in preparation.
+[Lean 4 source](AstrophysicsFoundations.lean) · [Read in Verso](https://aitobit.github.io/physics-degree/Year_2/Semester_2/01_Astrophysics_Foundations/AstrophysicsFoundations/) · [PDF](https://aitobit.github.io/physics-degree/Year_2/Semester_2/01_Astrophysics_Foundations/AstrophysicsFoundations/AstrophysicsFoundations.pdf)
