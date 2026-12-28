@@ -112,5 +112,174 @@ example (gravity : ℝ) :
   apply equal_column_equal_drop
   norm_num
 
+/-!
+## 2. Temperature, density, and layer thickness
+
+Pressure levels are useful coordinates because they can be compared across
+stations and weather systems. Their geometric heights vary. Consider two
+layers bounded by the same pair of pressures. A warmer layer typically has
+a lower density at a given pressure and therefore must occupy more depth
+to contain the same mass per unit area.
+
+For dry air in the ideal-gas approximation, $p=\rho R_d T$. Here $R_d$
+is the specific gas constant for dry air and $T$ is absolute temperature.
+Combining this with hydrostatic balance gives
+$d\log p/dz=-g/(R_dT)$, where the logarithmic derivative is shorthand for
+$p^{-1}dp/dz$. Integrating assumes positive pressure throughout. For steady
+gravity and an isothermal layer,
+$p(z)=p_b\exp[-(z-z_b)/H]$, where $H=R_dT/g$.
+
+For more general layers, integrate $dz=-(R_d/g)T\,d\log p$ from bottom to
+top. Let $\overline T$ be temperature averaged with respect to
+$-d\log p$ across this interval. The hypsometric equation is
+$z_t-z_b=(R_d/g)\overline T\log(p_b/p_t)$. For moist air the corresponding
+calculation uses virtual temperature, a temperature giving the same
+density when used in the dry-air equation of state. A simple mean of
+the temperatures at the two endpoints need not equal the required
+log-pressure mean.
+
+### Where the scaling enters
+
+The formal model takes the log-pressure span as an input. This isolates
+the algebraic claims from the integration described above. At a fixed
+pressure ratio, thickness is proportional to the mean temperature in
+kelvins. With a shared proportionality constant and mean temperature,
+thicknesses add across adjacent intervals because their log-pressure
+spans add.
+-/
+
+def thickness (gasOverGravity meanTemperature logPressureSpan : ℝ) : ℝ :=
+  gasOverGravity * meanTemperature * logPressureSpan
+
+theorem thickness_scale_temperature (k temperature span scale : ℝ) :
+    thickness k (scale * temperature) span = scale * thickness k temperature span := by
+  unfold thickness
+  ring
+
+theorem thickness_add_spans (k temperature lowerSpan upperSpan : ℝ) :
+    thickness k temperature (lowerSpan + upperSpan) =
+      thickness k temperature lowerSpan + thickness k temperature upperSpan := by
+  unfold thickness
+  ring
+
+/-!
+**Worked exercise.** For an illustrative $R_d/g=29$ m/K and a
+log-pressure span of $0.2$, compare mean temperatures of 270 K and 300 K.
+
+**Solution.** The thicknesses are $1566$ m and $1740$ m. The difference
+is $174$ m. The two layers can have the same change in pressure and the
+same column mass while their geometric thicknesses differ. A common
+error is to use degrees Celsius in the multiplication. This would
+replace a positive absolute temperature with a number having an
+arbitrary offset.
+-/
+
+example : thickness 29 300 (1 / 5) - thickness 29 270 (1 / 5) = 174 := by
+  norm_num [thickness]
+
+/-!
+**Exercise.** The lower layer has a log-pressure span of $0.1$
+and a mean temperature of 300 K. The upper has a span of $0.2$
+and a mean temperature of 270 K. What constant temperature gives
+the same combined thickness?
+
+**Solution.** The weights are $0.1$ and $0.2$, so the combined mean is
+$(0.1\cdot300+0.2\cdot270)/0.3=280$ K. An equally weighted average
+would give 285 K and therefore overestimate the thickness.
+-/
+
+example :
+    thickness 29 300 (1 / 10) + thickness 29 270 (1 / 5) =
+      thickness 29 280 (3 / 10) := by
+  norm_num [thickness]
+
+/-!
+## 3. Dry thermodynamics and parcel stability
+
+A lifted dry parcel expands as outside pressure falls. The expansion
+does work and the parcel cools if its exchange of heat with the
+environment is negligible. The temperature of the surrounding air need
+not fall at the same rate. Buoyancy therefore depends on two temperature
+profiles: the parcel's and the environment's.
+
+### Derive the dry adiabatic lapse rate
+
+For an ideal gas with approximately constant specific heat $c_p$,
+the first law for a reversible adiabatic change can be written
+$c_p\,dT=\alpha\,dp$, with $\alpha=1/\rho$ the specific volume.
+Assume the parcel pressure adjusts rapidly to the ambient pressure.
+Using $dp/dz=-\rho_{\mathrm{env}}g$ and comparing a parcel initially
+in density equilibrium with its environment gives the local dry
+adiabatic lapse rate $\Gamma_d=g/c_p$. Equivalently, this is the
+temperature-gradient magnitude for a dry, hydrostatic, adiabatic
+profile. In ordinary lower-tropospheric conditions it is close to
+$9.8$ K/km. A parcel can depart from this idealization because of
+mixing, radiation, or phase changes.
+
+Let the environmental lapse rate be $\Gamma_e=-dT_{\mathrm{env}}/dz$.
+In a short-displacement model with constant lapse rates, an initially
+matching parcel lifted by $h>0$ has excess temperature
+$(\Gamma_e-\Gamma_d)h$. At equal pressure and composition a warmer
+ideal-gas parcel is less dense. When $\Gamma_e<\Gamma_d$,
+the parcel is colder after an upward displacement and buoyancy
+opposes the displacement. The converse holds when the environment
+cools faster with height. Equal rates give neutral stability to
+first order in this model.
+
+### Compare the two temperatures directly
+-/
+
+def raisedTemperature (initial lapse displacement : ℝ) : ℝ :=
+  initial - lapse * displacement
+
+theorem parcel_temperature_excess (initial dry environmental displacement : ℝ) :
+    raisedTemperature initial dry displacement -
+        raisedTemperature initial environmental displacement =
+      (environmental - dry) * displacement := by
+  unfold raisedTemperature
+  ring
+
+theorem stable_parcel_cools_relative_to_environment
+    (initial dry environmental displacement : ℝ)
+    (h : environmental < dry) (hz : 0 < displacement) :
+    raisedTemperature initial dry displacement <
+      raisedTemperature initial environmental displacement := by
+  have hneg := mul_neg_of_neg_of_pos (sub_neg.mpr h) hz
+  have heq := parcel_temperature_excess initial dry environmental displacement
+  linarith only [heq, hneg]
+
+/-!
+**Worked exercise.** Use K and km. A parcel and its environment
+start at 290 K. Raise the parcel by $0.5$ km with a parcel lapse
+rate of $9.8$ K/km and an environmental rate of $6$ K/km.
+
+**Solution.** The parcel cools by $4.9$ K to $285.1$ K, while the
+environment cools by $3$ K to $287$ K. Their difference is $-1.9$ K.
+The parcel is negatively buoyant in the dry equal-pressure model.
+-/
+
+example :
+    raisedTemperature 290 (98 / 10) (1 / 2) -
+      raisedTemperature 290 6 (1 / 2) = -(19 / 10) := by
+  norm_num [raisedTemperature]
+
+/-!
+**Exercise.** A temperature inversion has $\Gamma_e<0$. What
+does the dry model predict for small upward displacements?
+
+**Solution.** Since $\Gamma_d>0$, the inversion satisfies
+$\Gamma_e<\Gamma_d$. The parcel both cools while rising and encounters
+warmer surroundings. The model therefore predicts stable dry
+stratification. It does not rule out motion forced by mechanisms
+other than local dry buoyancy.
+-/
+
+theorem inversion_is_dry_stable (initial dry environmental displacement : ℝ)
+    (hd : 0 < dry) (he : environmental < 0) (hz : 0 < displacement) :
+    raisedTemperature initial dry displacement <
+      raisedTemperature initial environmental displacement :=
+  stable_parcel_cools_relative_to_environment initial dry environmental displacement
+    (he.trans hd) hz
+
 end
 end Atmosphere

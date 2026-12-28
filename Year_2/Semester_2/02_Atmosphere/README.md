@@ -12,4 +12,6 @@ An English undergraduate volume on pressure and vertical structure, thermodynami
 6. Rotation, balanced winds, and circulation
 7. Observations, models, and uncertainty
 
+Chapters 1–3 cover hydrostatic balance, the hypsometric equation, and dry adiabatic parcel stability, with formalized exercises.
+
 [Read the Lean source](Atmosphere.lean). The remaining chapters and the PDF and Verso editions are in preparation.

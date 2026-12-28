@@ -3,6 +3,8 @@ show_imports = false
 docstrings_as_text = true
 hide_commands = ["namespace", "end"]
 
+extra_js = ["inline-math.js"]
+
 [metadata]
 title = "Atmosphere"
 description = "An undergraduate introduction to the structure, thermodynamics, and dynamics of the atmosphere."
