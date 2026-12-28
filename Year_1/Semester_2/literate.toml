@@ -1,0 +1,10 @@
+landing_page = "SemesterTwo"
+show_imports = false
+docstrings_as_text = true
+hide_commands = ["namespace", "end", "open", "set_option", "section", "noncomputable section", "module", "public section"]
+extra_css = ["reader.css"]
+extra_js = ["reader.js"]
+
+[metadata]
+title = "Physics Degree · Semester Two"
+description = "Undergraduate physics and mathematics with worked examples and Lean 4 proofs."
