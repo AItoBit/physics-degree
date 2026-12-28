@@ -1,0 +1,206 @@
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-!
+# Foundations of Astrophysics
+
+Most of what we measure about a star arrives as light. The detector records
+energy per unit time and per unit area, while the quantity we usually want
+is the star's total power. To pass from one to the other, we need a model
+for how the light spreads and a distance at which to evaluate it. The
+difference between a measurement and a model-dependent inference will
+guide this book.
+
+## 1. Light, flux, and distance
+
+**Prerequisites.** We use fractions, positive real numbers, and the formula
+for the area of a sphere. Keep distances in metres and luminosities in
+watts when calculating a flux in watts per square metre.
+
+### What a detector measures
+
+Let a source radiate a steady luminosity $L$. Assume that it emits equally
+in every direction and that nothing absorbs or scatters its radiation.
+A sphere at distance $r>0$ then carries total power $L$ through area
+$4\pi r^2$. The flux $F$ is the power per unit area on that sphere.
+
+For calculations comparing two distances, it is convenient to use
+$C=L/(4\pi)$. The flux law becomes $F=C/r^2$. The constant $C$ is held
+fixed when comparing observations of the same source.
+
+The assumptions matter. A partially obscured source can have a smaller
+measured flux than this model predicts. A source radiating preferentially
+along one axis can look brighter along that axis. In either case a
+distance deduced from the isotropic, unobscured model can be biased.
+-/
+
+namespace AstrophysicsFoundations
+
+/-- Flux for a source whose luminosity divided by 4π is `c`. -/
+def flux (c r : ℝ) : ℝ := c / r ^ 2
+
+/-!
+### How flux changes with distance
+
+Suppose we move from $r$ to $kr$, where $k>0$. The new sphere has $k^2$
+times as much area. Algebraically $(kr)^2=k^2r^2$. Dividing the
+same power by this larger area gives $F(kr)=F(r)/k^2$.
+-/
+theorem flux_scaled (c r k : ℝ) (hr : 0 < r) (hk : 0 < k) :
+    flux c (k * r) = flux c r / k ^ 2 := by
+  unfold flux
+  field_simp [ne_of_gt hr, ne_of_gt hk] <;> ring
+
+/-!
+When $c>0$, flux strictly decreases with distance on the positive axis.
+Indeed, $0<r<s$ implies $s^2-r^2=(s-r)(s+r)>0$. Dividing $c$ by the
+larger positive denominator yields a smaller value.
+-/
+theorem flux_decreases (c r s : ℝ) (hc : 0 < c) (hr : 0 < r) (hrs : r < s) :
+    flux c s < flux c r := by
+  have hs : 0 < s := hr.trans hrs
+  have hr2 : 0 < r ^ 2 := by positivity
+  have hs2 : 0 < s ^ 2 := by positivity
+  have hsq : r ^ 2 < s ^ 2 := by
+    have h := mul_pos (sub_pos.mpr hrs) (add_pos hs hr)
+    nlinarith only [h]
+  unfold flux
+  exact (div_lt_div_iff₀ hs2 hr2).2 (mul_lt_mul_of_pos_left hsq hc)
+
+/-!
+**Worked example.** Two detectors observe the same unobscured source from
+distances $r$ and $2r$. The nearer detector reads 20 units of flux.
+The farther one reads $20/2^2=5$ units. This comparison uses a
+dimensionless ratio, so any consistent units of flux give the same answer.
+-/
+theorem flux_double (c r : ℝ) (hr : 0 < r) :
+    flux c (2 * r) = flux c r / 4 := by
+  simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using
+    flux_scaled c r 2 hr (by norm_num)
+
+/-!
+### What a flux can tell us
+
+If $r$ is independently known, infer $C=Fr^2$. Conversely, a single flux
+cannot determine both the luminosity and distance. Moving the source to
+$kr$ and increasing the luminosity by $k^2$ leaves the observed flux
+unchanged. A calibrated standard candle supplies an estimate of luminosity
+from another measurement and makes it possible to infer distance.
+-/
+
+theorem recover_scale (c r : ℝ) (hr : 0 < r) :
+    flux c r * r ^ 2 = c := by
+  unfold flux
+  exact div_mul_cancel₀ c (pow_ne_zero _ (ne_of_gt hr))
+
+theorem flux_degeneracy (c r k : ℝ) (hr : 0 < r) (hk : 0 < k) :
+    flux (k ^ 2 * c) (k * r) = flux c r := by
+  unfold flux
+  field_simp [ne_of_gt hr, ne_of_gt hk] <;> ring
+
+/-!
+**Exercise 1.** A detector measures 81 units of flux at distance $r$.
+What does the model predict at $3r$?
+
+**Solution.** Set $k=3$. The sphere has nine times the area, so the new
+flux is $81/9=9$ units.
+-/
+theorem flux_exercise (c r : ℝ) (hr : 0 < r) (h : flux c r = 81) :
+    flux c (3 * r) = 9 := by
+  rw [flux_scaled c r 3 hr (by norm_num), h]
+  norm_num
+
+/-!
+**Exercise 2.** Source B has four times the luminosity of source A
+and is twice as far away. Can one flux measurement distinguish them?
+
+**Solution.** In this model, it cannot. For $k=2$, the candidate
+luminosity changes by $k^2=4$, exactly cancelling the change in
+area. An independent distance or spectral diagnostic could distinguish
+the sources.
+-/
+theorem four_times_luminous_twice_as_far (c r : ℝ) (hr : 0 < r) :
+    flux (4 * c) (2 * r) = flux c r := by
+  simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using
+    flux_degeneracy c r 2 hr (by norm_num)
+
+/-!
+## 2. Measuring distance by parallax
+
+### Turn an angular displacement into a distance
+
+Choose a baseline perpendicular to the original sightline. The baseline
+length $b$ is the short leg of a right triangle, and the distance $d$
+from the midpoint to the source is the long leg. At either end of a
+symmetric baseline, the magnitude of the angular displacement is $p$,
+where in this description $b$ denotes the half-baseline. The triangle
+gives $\tan p=b/d$. Its opposite signs at opposite ends of the baseline
+produce a total angular displacement of $2p$. Confusing the full and
+half displacements produces a factor-of-two error in distance.
+
+The Lean calculations use the slope $u=\tan p$ directly. The exact
+triangle model gives $d=b/u$ for $u>0$. For sufficiently small positive
+angles in radians, $\tan p\approx p$. Annual stellar parallax uses
+approximately one astronomical unit as the half-baseline for the
+largest projected displacement. With the small-angle relation and
+the parsec convention, the numerical rule is
+$d\,[\mathrm{pc}]\approx 1/p\,[\mathrm{arcsec}]$.
+The rule does not apply to a raw displacement in degrees.
+-/
+
+/-- Distance in the right triangle, using a measured positive slope. -/
+def distanceFromSlope (baseline slope : ℝ) : ℝ := baseline / slope
+
+/-!
+### How uncertainty in parallax changes distance
+
+If $0<u_{min}\le u\le u_{max}$, the corresponding distance is between
+$b/u_{max}$ and $b/u_{min}$. Multiplying each inequality by the two
+positive denominators proves the order reversal. This yields exact
+endpoints for a positive slope interval and does not assume that the
+distance error is symmetric.
+-/
+theorem distance_interval (baseline lower slope upper : ℝ)
+    (hb : 0 < baseline) (hl : 0 < lower)
+    (hls : lower ≤ slope) (hsu : slope ≤ upper) :
+    distanceFromSlope baseline upper ≤ distanceFromSlope baseline slope ∧
+    distanceFromSlope baseline slope ≤ distanceFromSlope baseline lower := by
+  have hs : 0 < slope := hl.trans_le hls
+  have hu : 0 < upper := hs.trans_le hsu
+  unfold distanceFromSlope
+  exact ⟨(div_le_div_iff₀ hu hs).2 (mul_le_mul_of_nonneg_left hsu hb.le),
+    (div_le_div_iff₀ hs hl).2 (mul_le_mul_of_nonneg_left hls hb.le)⟩
+
+/-!
+**Worked example.** Suppose a stellar parallax is $0.10$ arcseconds,
+and the adopted positive interval is $[0.08,0.12]$ arcseconds.
+In the small-angle parsec model the point estimate is 10 pc, but
+the interval is $[25/3,25/2]$ pc, or approximately $[8.33,12.50]$ pc.
+The upper side extends farther because reciprocal distance is nonlinear.
+The Lean example checks the endpoints exactly as rational expressions
+in the real numbers.
+-/
+example :
+    distanceFromSlope 1 (12 / 100) = 25 / 3 ∧
+    distanceFromSlope 1 (8 / 100) = 25 / 2 := by
+  norm_num [distanceFromSlope]
+
+/-!
+**Exercise.** A second star has half the parallax slope of the first
+when viewed from the same baseline. What does the triangle model
+predict about their distances?
+
+**Solution.** The distances are $b/u$ and $b/(u/2)=2b/u$. The star
+with half the slope is twice as far away. If a noisy parallax estimate
+is consistent with zero, direct inversion does not give a finite upper
+distance bound. That case calls for a statistical distance model.
+-/
+theorem half_slope_twice_distance (baseline slope : ℝ) (hs : 0 < slope) :
+    distanceFromSlope baseline (slope / 2) = 2 * distanceFromSlope baseline slope := by
+  unfold distanceFromSlope
+  field_simp [ne_of_gt hs] <;> ring
+
+end AstrophysicsFoundations
