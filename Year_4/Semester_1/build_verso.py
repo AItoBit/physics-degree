@@ -1,6 +1,8 @@
 """Elaborate every book independently and build an offline Verso reader."""
 from pathlib import Path
 import re, os, json, hashlib, subprocess, shutil, zipfile
+from html import escape
+import xml.etree.ElementTree as ET
 os.chdir(Path(__file__).resolve().parent)
 def read(p):
     return Path(p).read_text(encoding='utf8')
@@ -36,9 +38,24 @@ for src in modules:
 write(dst/'map.txt', '\n'.join(lines)+'\n')
 subprocess.run(['verso-literate-html', 'Verso', str(dst/'map.txt'), 'literate.toml'], check=True)
 tags = '|'.join(m.stem for m in modules)
+figures = Path('Verso/figures')
+figures.mkdir(exist_ok=True)
+for src in modules:
+    if src.parent == Path('.'):
+        continue
+    pic = Path('figures')/(src.stem+'.svg')
+    shutil.copyfile(pic, figures/pic.name)
 for p in Path('Verso').rglob('*.html'):
     s = re.sub(r'href="((?:\.\./|\./)*(?:'+tags+r')/)(#[^"]+)?"', r'href="\1index.html\2"', read(p))
     s = re.sub(r'href="((?:\.\./)+|\./)(#[^"]+)?"', r'href="\1index.html\2"', s)
+    svg = figures/(p.parent.name+'.svg')
+    if svg.exists() and 'class="opening-diagram"' not in s:
+        caption = escape(ET.parse(svg).findtext('{http://www.w3.org/2000/svg}title'))
+        graph = (f'<figure class="opening-diagram"><img src="figures/{svg.name}" alt=""/>'
+                 f'<figcaption>{caption}</figcaption></figure>')
+        s, count = re.subn(r'<h3\b[^>]*>Exercise 1\b', lambda m: graph+m[0], s, count=1)
+        if count != 1:
+            raise ValueError(p)
     write(p, s)
 with zipfile.ZipFile('Verso-Reader.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for p in sorted(Path('Verso').rglob('*')):

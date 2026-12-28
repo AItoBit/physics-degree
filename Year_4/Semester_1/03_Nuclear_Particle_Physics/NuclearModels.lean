@@ -597,3 +597,103 @@ contains all counterterms allowed by its symmetries.
 -/
 
 end YearFour.NuclearModels.Course
+
+namespace YearFour.NuclearModels.Workshop
+
+/-!
+# 09 · Workshop on identical particles and isospin
+
+A symmetry can force a channel to vanish or relate different
+channels without fixing their overall strength. Use exact isospin
+and ignore electromagnetic effects and small mass differences.
+
+## Worked example
+
+For two spinless particles with negative intrinsic parities the
+product of intrinsic parities is positive. A relative orbital state
+with label `l=1` contributes `(−1)¹=−1`. The pair then has negative
+parity even though the product of intrinsic parities is positive.
+
+## Exercise 10 · A vector state and two neutral pions
+
+A parent of spin one would decay into two identical neutral pions.
+Each pion has spin zero. Test whether a relative orbital state can
+satisfy angular momentum conservation and Bose symmetry together.
+
+**Hint.** Exchanging the two pions reverses their relative position.
+A spherical harmonic of degree `l` acquires the factor `(−1)^l`.
+
+**Solution.** The two spins combine to zero, so all the final angular
+momentum must be orbital. Conservation forces `l=1`. The internal
+state of two neutral pions is symmetric. The spatial state must
+therefore be symmetric as well, requiring `l` even. The two
+conditions are incompatible. No choice of energy can resolve
+this symmetry conflict.
+-/
+
+theorem identicalNeutralPair :
+    ¬ ∃ l : Nat, l = 1 ∧ l % 2 = 0 := by
+  omega
+
+/-!
+## Exercise 11 · Which nucleon channels must agree?
+
+For fixed spatial and spin labels let the scattering operator act
+with real amplitudes `t` and `s` on the isospin triplet and singlet.
+Compare like pairs with the ordered proton-neutron elastic channel.
+Does isospin symmetry make all three intensities equal?
+
+**Hint.** Each like pair is a pure triplet. The ordered mixed pair
+has equal squared overlaps with the two isospin sectors.
+
+**Solution.** A proton pair and a neutron pair both return with
+amplitude `t`. Projecting the mixed state back onto itself gives
+`(t+s)/2`. Its intensity equals `t²` exactly when
+`(s−t)(s+3t)=0`, obtained by multiplying by four and factoring.
+For `t=1,s=0` the mixed intensity is one quarter, so equality is
+not required. The second root represents equal magnitude with
+opposite amplitude sign.
+-/
+
+theorem mixedIsospin (t s : Rat) :
+    ((t+s)/2)^2 = t^2 ↔ s = t ∨ s = -3*t := by
+  have hf : ((t+s)/2)^2 - t^2 = (s-t)*(s+3*t)/4 := by grind
+  grind
+
+theorem unlikeWitness : (((1+0)/2 : Rat)^2 = 1/4) ∧ (1/4 : Rat) ≠ 1^2 := by
+  grind
+
+/-!
+## Exercise 12 · Predict the two-pion charge fractions
+
+An isospin-zero source produces two pions in an even orbital state.
+The normalized isospin singlet has three ordered charge terms
+`|+−⟩, |−+⟩, |00⟩` with equal coefficient magnitudes and relative
+signs `+, +, −`. Find the charged and neutral fractions among these
+two-pion events.
+
+**Hint.** Distinguish the two momentum labels before grouping
+events by observed charges.
+
+**Solution.** Each orthogonal ordered term has a common probability
+`w`. Normalization gives `3w=1`. The first two terms both count
+as one positive and one negative pion, hence the charged fraction
+is `2w=2/3`. The neutral fraction is `w=1/3`. The identical neutral
+pair already occupies one of the three normalized basis states,
+so there is no further division by two.
+-/
+
+theorem pionFractions (w : Rat) (hn : w+w+w=1) :
+    w+w = 2/3 ∧ w = 1/3 ∧ (w+w)+w = 1 := by
+  grind
+
+/-!
+## Scope
+
+The formal checks start from the given angular momentum and
+isospin rules. The fractions assume degenerate pion masses and
+equal phase space. The mixed-channel model uses real amplitudes
+and explicitly ordered outgoing labels.
+-/
+
+end YearFour.NuclearModels.Workshop

@@ -597,3 +597,109 @@ to conserve the length even for constant energy parameters.
 -/
 
 end YearFour.AppliedPhysics.Course
+
+namespace YearFour.AppliedPhysics.Workshop
+
+/-!
+# 09 · Workshop on spectra and probability
+
+A numerical result can represent a possible outcome, its
+probability, or an expectation. Keep these three roles distinct.
+
+## Worked example
+
+An observable has eigenvalues `−2` and `4` with probabilities
+`1/3` and `2/3`. Its mean is `−2/3+8/3=2`. The mean lies between
+the outcomes and is not itself a possible reading.
+
+## Exercise 10 · A real matrix on the witness stand
+
+Consider the real linear map `A(x,y)=(y,0)` with the Euclidean
+inner product. Test whether it is self-adjoint. Determine its
+adjoint and give one pair of vectors that detects the difference.
+
+**Hint.** Move the map to the other argument of the inner product
+before comparing the two actions.
+
+**Solution.** The product of `A(x,y)` with `(u,v)` is `yu`.
+Writing this as `x·0+y·u` identifies `A†(u,v)=(0,u)`.
+Taking `(x,y)=(0,1)` and `(u,v)=(1,0)` gives one for the first
+product and zero for the product of `(x,y)` with `A(u,v)`.
+Real entries alone do not ensure self-adjointness.
+-/
+
+def pair (x y u v : Rat) := x*u+y*v
+
+theorem adjointTest (x y u v : Rat) :
+    pair y 0 u v = pair x y 0 u ∧
+    pair 1 0 1 0 ≠ pair 0 1 0 0 := by
+  unfold pair
+  grind
+
+/-!
+## Exercise 11 · Find a particle in half a box
+
+A normalized stationary state of an infinite well on `[0,L]`
+has wave function proportional to `sin(nπx/L)` with positive
+integer `n`. Find the probability of observing the particle in
+the left half. What is the probability of either endpoint?
+
+**Hint.** Reflect the position through the midpoint before
+performing any integration.
+
+**Solution.** The reflected sine is `(−1)^(n+1) sin(nπx/L)`.
+Squaring removes the sign, so the density is reflection symmetric.
+The change of variable `x ↦ L−x` interchanges the two half
+integrals. They are equal and sum to one, hence each is one half.
+Each endpoint and the shared midpoint have probability zero
+because the position distribution has a continuous density.
+Lean checks the resulting weight equations.
+-/
+
+theorem reflectedWeights (left right edge : Rat)
+    (hs : left = right) (hn : left+right+edge=1) (he : edge=0) :
+    left = 1/2 ∧ right = 1/2 ∧ left+right = 1 := by
+  grind
+
+/-!
+## Exercise 12 · Which magnetic states reach the uncertainty bound?
+
+For an orbital state `|l,m⟩` let `k=|m|≤l`. In units of `ℏ`,
+the transverse means vanish and the two variances both equal
+`[l(l+1)−k²]/2`. Determine exactly when the product of transverse
+standard deviations attains the lower bound `k/2`.
+
+**Hint.** Subtract twice the lower bound from twice the product
+and factor the result.
+
+**Solution.** Equal variances imply that the product of the two
+standard deviations equals either variance. Twice the excess is
+`l(l+1)−k²−k = (l−k)(l+k+1)`. The second factor is positive.
+Thus the bound is attained precisely at `k=l`, including the
+zero-angular-momentum state. Interior magnetic labels give a
+strict excess.
+-/
+
+theorem uncertaintyEquality (l k : Int) (hk : 0 ≤ k) (hl : k ≤ l) :
+    l*(l+1)-k^2 = k ↔ k = l := by
+  have hpos : l+k+1 ≠ 0 := by omega
+  have hf : l*(l+1)-k^2-k = (l-k)*(l+k+1) := by grind
+  constructor
+  · intro he
+    have hz : (l-k)*(l+k+1) = 0 := by rw [← hf, he]; omega
+    have hs := (Int.mul_eq_zero.mp hz).resolve_right hpos
+    omega
+  · intro he
+    subst k
+    grind
+
+/-!
+## Scope
+
+The matrix example uses a real two-dimensional space. The well
+and angular momentum arguments use normalized quantum states.
+The formal proofs address the algebra after the physical symmetry
+and variance relations have been identified.
+-/
+
+end YearFour.AppliedPhysics.Workshop

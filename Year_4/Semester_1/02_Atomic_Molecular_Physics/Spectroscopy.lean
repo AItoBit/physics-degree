@@ -584,3 +584,103 @@ can change the ratios.
 -/
 
 end YearFour.Spectroscopy.Course
+
+namespace YearFour.Spectroscopy.Workshop
+
+/-!
+# 09 · Workshop · Extracting atomic data from indirect measurements
+
+A spectrometer gives a line position, shape or intensity. To infer an
+atomic property, first ask which nuisance parameters cancel. We will
+use rational quantities with calibration factors stated explicitly.
+
+## Worked example
+
+An unabsorbed beam yields 150 counts above background. In a line it
+yields 120. The fraction removed is `(150−120)/150 = 1/5`. Multiplying
+both counts by three leaves the fraction unchanged. Adding a background
+of 30 to both before forming the ratio would instead give `30/180 = 1/6`.
+
+## Exercise 10 · Recover the composition of two levels
+
+Two orthonormal terms have magnetic factors `1` and `3/2`. In their
+basis the magnetic operator is diagonal. A mixed level has weights
+`1−p,p` and factor `27/20`. Infer the weight p and predict the factor
+of its orthogonal partner, whose weights are interchanged.
+
+**Hint.** The factor is the weighted mean. Add the two predicted means
+before solving for the second one.
+
+**Solution.** The first factor is `1+p/2`. Its excess of `7/20` above
+one requires `p=7/10`. The weights of each term across both levels sum
+to one, so the two factors sum to `5/2`. Subtracting `27/20` leaves
+`23/20`. A single measured factor would generally be insufficient if
+a third term also contributed.
+-/
+
+theorem complementaryFactors (p : Rat)
+    (h : (1-p) + p*(3/2) = 27/20) :
+    p = 7/10 ∧ p + (1-p)*(3/2) = 23/20 := by
+  grind
+
+/-!
+## Exercise 11 · Remove a dark count
+
+An instrument adds a constant dark signal d. Two exposures measure
+the continuum and the line center at unit gain, yielding C and L.
+Doubling the gain on the light alone gives D and M. An absorbing
+sample removes a fraction w of the incident signal S. Recover w
+without a separate dark exposure, and prove uniqueness if `S>0`.
+
+**Hint.** Compare the gains at the same wavelength first.
+
+**Solution.** With `C=S+d` and `D=2S+d` the difference `D−C` equals
+S. Likewise `M−L=(1−w)S`. The fraction is therefore
+`1−(M−L)/(D−C)`. A second proposed fraction q must give the same
+transmitted signal. Subtracting the two equations gives
+`(q−w)S=0`, so positivity of S forces equality. The proof keeps
+the recovery equation in product form.
+-/
+
+theorem darkCorrection (s d w q : Rat) (hs : 0 < s)
+    (hq : (1-q)*((2*s+d)-(s+d)) =
+      (2*(1-w)*s+d)-((1-w)*s+d)) :
+    ((2*s+d)-(s+d)) = s ∧ q = w := by
+  have h : (q-w)*s = 0 := by grind
+  have z := (Rat.mul_eq_zero.mp h).resolve_right (show s ≠ 0 by grind)
+  grind
+
+/-!
+## Exercise 12 · Separate thermal and instrumental widths
+
+For two species at one temperature, suppose the measured variance of
+the fractional wavelength shift is `V=I+K/m`. Here I is the common
+instrumental variance, K contains the temperature, and m is the
+relative mass. Species of masses 4 and 20 give variances 13 and 5
+in the same scaled units. Infer I and K and predict the variance
+at mass 10.
+
+**Hint.** The instrument contributes the same additive constant in
+both observations.
+
+**Solution.** The variance difference 8 equals
+`K(1/4−1/20)=K/5`, giving `K=40`. The heavier species has thermal
+contribution 2, leaving `I=3`. For mass 10 the result is `3+4=7`.
+The inverse mass dependence applies to a variance. A Gaussian width
+in wavelength units would also depend on the line center.
+-/
+
+theorem thermalFit (i k : Rat)
+    (h₁ : i+k/4=13) (h₂ : i+k/20=5) :
+    i=3 ∧ k=40 ∧ i+k/10=7 := by
+  grind
+
+/-!
+## Scope
+
+These inversions assume a closed two-term system, linear detector
+response and independent Gaussian broadening in the last problem.
+Other mechanisms can change the meaning of the inferred parameters.
+-/
+
+end YearFour.Spectroscopy.Workshop

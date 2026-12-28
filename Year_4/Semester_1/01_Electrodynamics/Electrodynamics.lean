@@ -571,3 +571,77 @@ laws. They do not derive the retarded solution of the wave equation.
 -/
 
 end YearFour.Electrodynamics.Course
+
+namespace YearFour.Electrodynamics.Workshop
+
+/-!
+# 09 · Workshop · Which momentum does the field change?
+
+The energy of a charged particle depends on position through the potentials. Distinguishing mechanical from canonical momentum makes the Hamilton equations particularly useful. Set `c = 1` and take the metric signs to be `(+ , − , − , −)`. In repeated four-indices sum over time and the three spatial components. The metric lowers an index by changing the signs of the spatial components. Write `u` for four-velocity, `m > 0` for rest mass, q for charge and A for the four-potential.
+
+## Worked example
+
+Let spatial canonical momentum be `P = (5,2,0)` and let `qA = (2,−2,0)` in spatial vector notation. The mechanical momentum `P−qA` is `(3,4,0)` with magnitude 5. A mass of 12 then gives kinetic plus rest energy 13 by the relativistic energy relation. A scalar term `qφ = 2` makes the Hamiltonian 15. The canonical momentum alone gives the wrong square root.
+
+## Exercise 10 · Perform the Legendre transform
+
+Use proper time as parameter and take `L = m uᵅuₐ/2 + q uᵅAₐ`. Find the conjugate momentum and Hamiltonian. Explain why one must eliminate velocity before differentiating the Hamiltonian in phase space.
+
+**Hint.** Differentiate the quadratic form before imposing the four-velocity normalization.
+
+**Solution.** The metric is symmetric. Differentiating the quadratic term produces two equal contributions, giving `pₐ = m uₐ + q Aₐ`. In `pₐuᵅ−L` the linear term cancels. Substitute `m uₐ = pₐ−qAₐ` into what remains. The answer is `H = (p−qA)ᵅ(p−qA)ₐ/(2m)`. Inserting the normalization beforehand would replace H by a constant on the physical trajectory, losing its derivatives with respect to independent phase coordinates. The identity below applies to each diagonal term before multiplication by the metric sign.
+-/
+
+theorem legendre (m q a u p : Rat) (canonical : p=m*u+q*a) :
+    2*m*(p*u-(m*u^2/2 + q*a*u)) = (p-q*a)^2 := by grind
+
+/-!
+## Exercise 11 · Recover the time equation
+
+Show that the time component of Hamilton’s equation agrees with the change of the ordinary particle Hamiltonian `H₃ = qφ + √(m²+|P−qA|²)`. Allow both potentials to vary with time.
+
+**Hint.** In four-dimensional Hamilton’s equations, hold all canonical momenta fixed in the coordinate derivative.
+
+**Solution.** The first equation gives `dxᵅ/dτ = (p−qA)ᵅ/m = uᵅ`. The second gives `dp₀/dτ = q uᵅ ∂₀Aₐ`. Divide by `u⁰ = dt/dτ`. Lower spatial indices carry minus signs, so `dp₀/dt = q(∂ₜφ − v·∂ₜA)`. Along the ordinary Hamiltonian trajectory the position and momentum terms in its total derivative cancel by the two Hamilton equations. Its explicit time derivative is exactly this expression since `v = (P−qA)/√(m²+|P−qA|²)`. Finally `p₀ = m u⁰ + qφ = H₃` on the positive energy branch.
+-/
+
+theorem timeComponent (q t vx vy vz f a b c : Rat) :
+    q*(t*f-(t*vx)*a-(t*vy)*b-(t*vz)*c) =
+    t*(q*(f-(vx*a+vy*b+vz*c))) := by grind
+theorem hamiltonCancellation (hp hx ht : Rat) :
+    hx*hp+hp*(-hx)+ht = ht := by grind
+
+/-!
+## Exercise 12 · Derive the spatial force
+
+In three-dimensional notation derive the x component of the equation for mechanical momentum `K = P−qA`. Why is a partial time derivative insufficient?
+
+**Hint.** The particle samples A along its path, so its derivative also contains three spatial terms.
+
+**Solution.** At fixed P, differentiating the square root yields `P′ₓ = q(−∂ₓφ + Σ vⱼ ∂ₓAⱼ)`. Subtract `q(∂ₜAₓ + Σ vⱼ ∂ⱼAₓ)`. The x terms cancel, leaving the electric term and `q[vᵧ(∂ₓAᵧ−∂ᵧAₓ) − v_z(∂_z Aₓ−∂ₓA_z)]`. The two differences are the z and y components of the curl. Hence `K′ₓ = q(Eₓ + vᵧB_z − v_z Bᵧ)`. The convective contribution supplies half of each curl difference.
+-/
+
+theorem forceX (q f t x y z xx xy xz yx zx : Rat) :
+    q*(-f+x*xx+y*xy+z*xz)-q*(t+x*xx+y*yx+z*zx) =
+    q*(-f-t+y*(xy-yx)-z*(zx-xz)) := by grind
+
+/-!
+## Exercise 13 · Test a change of gauge
+
+In a new gauge, let the vector potential increase by the spatial gradient g of a function and let the scalar potential decrease by its time derivative h. How should the spatial canonical momentum transform? What happens to the Hamiltonian?
+
+**Hint.** The same particle at the same event has the same mechanical momentum.
+
+**Solution.** Add qg to P. Subtraction of the new qA then gives precisely the old K. The square root stays fixed, so `H₃` shifts by `−qh`. This is why the canonical energy by itself need not be independent of gauge. The proof uses a single arbitrary spatial component and denotes the unchanged square root by e.
+-/
+
+theorem gauge (p q g a f h e : Rat) :
+    p+q*g-q*(a+g) = p-q*a ∧ q*(f-h)+e = (q*f+e)-q*h := by grind
+
+/-!
+## Scope
+
+The derivation uses differentiable classical fields, a massive particle and the positive energy branch. The displayed Lean proofs check the component algebra after differentiation, including cancellation, index signs and the change of gauge.
+-/
+
+end YearFour.Electrodynamics.Workshop

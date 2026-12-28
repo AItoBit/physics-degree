@@ -590,3 +590,88 @@ the regularity class required by its local existence argument.
 -/
 
 end YearFour.FluidPhysics.Course
+
+namespace YearFour.FluidPhysics.Workshop
+
+/-!
+# 09 · Workshop · From local control to a global bound
+
+An estimate is useful when its constant is independent of the particular state. We will compare spectral weights, pass to norms on bounded domains, estimate differences of solutions and follow two transported densities. We use `‖f‖ₚ = (∫|f|ᵖ)^(1/p)` for finite p. An integral of a nonnegative function is nonnegative.
+
+## Worked example
+
+On a region of volume V, a constant field of magnitude A has norms `AV` and `A√V` for p equal to one and two. Their ratio is `√V` for positive A. This simple field detects any proposed bound `‖f‖₁ ≤ K ‖f‖₂` with `K < √V`. It also predicts trouble when a region has unlimited volume.
+
+## Exercise 10 · Compare two measures of smoothness
+
+For an integer `s ≥ 0`, use a unitary Fourier transform on the line. Define `‖f‖²_Hs` as the sum of squared L² norms of its derivatives of orders zero through s. Bound it above and below by constant multiples of `∫(1+ξ²)^s |f̂(ξ)|² dξ`. Assume smooth rapid decay.
+
+**Hint.** Each derivative contributes a factor `iξ`. Compare the coefficients of powers of `x = ξ²`.
+
+**Solution.** Preservation of the L² norm by the Fourier transform turns the derivative sum into the weight `W = 1+x+…+xˢ`. In `(1+x)^s` every binomial coefficient is at least one and at most their sum `2ˢ`. Since x is nonnegative, `2^(−s)(1+x)^s ≤ W ≤ (1+x)^s`. Multiply by the nonnegative spectral density and integrate. For s equal to two the excess of the binomial weight is exactly x. Indeed the sharper upper comparison with `2W` follows by subtracting, leaving `1+x²`.
+-/
+
+def w (x : Rat) := 1+x+x^2
+theorem secondOrder (x : Rat) (hx : 0 ≤ x) :
+    w x ≤ (1+x)^2 ∧ (1+x)^2 ≤ 2*w x := by
+  have h : 0 ≤ x^2 := Lean.Grind.OrderedRing.sq_nonneg
+  unfold w
+  grind
+
+/-!
+## Exercise 11 · Find the best volume constant
+
+For a finite positive volume V and `1 ≤ p ≤ q < ∞`, find the smallest K such that `‖f‖ₚ ≤ K ‖f‖_q` for all f with finite q-norm. Explain the role of bounded volume.
+
+**Hint.** Normalize both the measure and the q-th power of the field.
+
+**Solution.** For p equal to q take K equal to one. Otherwise put `a = p/q` and `Y = |f|^q / mean(|f|^q)`, treating the zero field separately. The concave function `y^a` lies below its tangent `1+a(y−1)` at one because its derivative decreases. Averaging gives `mean(Y^a) ≤ 1`. Undo the normalization and take a p-th root to get `K = V^(1/p−1/q)`. Constants attain equality. On the entire line, indicators of increasingly long intervals have unbounded norm ratios for p less than q. For two equal unit cells at p = 1 and q = 2 the gap after squaring reduces to a single square.
+-/
+
+theorem twoCells (a b : Rat) :
+    (a+b)^2 ≤ 2*(a^2+b^2) := by
+  have h : 0 ≤ (a-b)^2 := Lean.Grind.OrderedRing.sq_nonneg
+  grind
+
+/-!
+## Exercise 12 · Two solutions with one initial condition
+
+Suppose the squared L² distance E between two smooth velocity fields satisfies `E′ ≤ C(t)E` on a time interval, with continuous C. Show that identical initial data force agreement. Give an analogous statement for nonnegative discrete errors with `eₙ₊₁ ≤ 3eₙ`.
+
+**Hint.** Remove the growth rate before integrating. In discrete time start with the zero error.
+
+**Solution.** Multiply E by `exp(−∫₀ᵗ C(s)ds)`. Differentiation yields the positive factor times `E′−CE`, hence a nonpositive derivative. The product starts at zero and cannot become positive. Nonnegativity forces zero throughout. A continuous field differing at any point would differ on a neighbourhood and give positive distance. For the discrete model an old error of zero forces the next error between zero and zero. Induction closes the argument.
+-/
+
+theorem noGrowth (e : Nat → Rat) (start : e 0 = 0)
+    (nn : ∀ n, 0 ≤ e n) (step : ∀ n, e (n+1) ≤ 3*e n)
+    (n : Nat) : e n = 0 := by
+  induction n with
+  | zero => exact start
+  | succ n ih =>
+    have h := step n
+    rw [ih] at h
+    have k := nn (n+1)
+    grind
+
+/-!
+## Exercise 13 · Entropy per particle
+
+A smooth nondissipative flow carries entropy density s and positive particle density n. Each current is conserved. Write D for the derivative along the flow and θ for the divergence of its velocity. Show that entropy per particle stays fixed on each trajectory.
+
+**Hint.** Expand the two divergences before applying the quotient rule.
+
+**Solution.** Current conservation gives `Ds = −sθ` and `Dn = −nθ`. The derivative of `s/n` has numerator `n Ds − s Dn`. Substitute both laws. The terms cancel exactly and the denominator `n²` stays positive. Along different trajectories the initial ratios may differ. With a production term P added only to the entropy equation, the numerator becomes nP and the ratio grows at rate `P/n`.
+-/
+
+theorem entropy (s n ds dn t p : Rat)
+    (hs : ds = -s*t+p) (hn : dn = -n*t) :
+    n*ds-s*dn = n*p := by grind
+
+/-!
+## Scope
+
+The general Fourier argument uses the unitary transform and its derivative rule. Lean verifies the second-order comparison, the two-cell inequality, the discrete uniqueness implication and the transport numerator. The continuous estimate is conditional on smoothness and the stated differential inequality.
+-/
+
+end YearFour.FluidPhysics.Workshop

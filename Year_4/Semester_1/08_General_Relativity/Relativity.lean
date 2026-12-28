@@ -681,3 +681,102 @@ coincide with an event horizon.
 -/
 
 end YearFour.Relativity.Course
+
+namespace YearFour.Relativity.Workshop
+
+/-!
+# 10 · Workshop on independent components and curved motion
+
+Symmetry removes redundant components. In a curved geometry one
+must also distinguish the connection, which depends on the frame,
+from the curvature measured through transport.
+
+## Worked example
+
+A two-form in three dimensions has a skew matrix. Its diagonal
+entries vanish and the entries below the diagonal are determined
+by those above. Only the pairs `12,13,23` are independent.
+
+## Exercise 11 · Count two-form components in any dimension
+
+A two-form has coefficients `Fᵢⱼ=−Fⱼᵢ` over the real numbers.
+Prove that there are `n(n−1)/2` independent coefficients in
+dimension `n`. Specialize to spacetime dimension four.
+
+**Hint.** Adding a new coordinate adds one pair with each old
+coordinate. Prove a doubled identity to avoid division.
+
+**Solution.** Write `C(n)` for the count. Since `C(0)=0` and
+`C(n+1)=C(n)+n`, induction gives `2C(n)+n=n²`. Indeed the next
+left side is `2C(n)+3n+1 = n²+2n+1`. Solving yields the formula.
+At dimension four the six pairs split into three containing time
+and three purely spatial pairs.
+-/
+
+def twoForms : Nat → Nat
+  | 0 => 0
+  | n+1 => twoForms n+n
+
+theorem countTwoForms (n : Nat) : 2*twoForms n+n = n^2 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [twoForms, Nat.mul_add]
+    grind
+
+theorem sixComponents : twoForms 4 = 6 := by decide
+
+/-!
+## Exercise 12 · Curvature with constant connection matrices
+
+On a rank-two bundle over a plane let the two covariant derivatives
+be `D₁=∂₁+A` and `D₂=∂₂+B`, with constant actions
+`A(x,y)=(y,x)` and `B(x,y)=(x,−y)`. Compute the commutator
+and decide whether a nonzero vector can escape its action.
+
+**Hint.** The ordinary derivatives commute and the constant
+matrices commute with differentiation.
+
+**Solution.** The derivative terms cancel, leaving `AB−BA`.
+The products give `(−y,x)` and `(y,−x)`, so the curvature acts
+by `(−2y,2x)`. The squared length of that output is four times
+the input squared length. Only the zero vector maps to zero.
+-/
+
+theorem constantConnection (x y : Rat) :
+    (-y-y)^2+(x-(-x))^2 = 4*(x^2+y^2) ∧
+    (-y-y=0 ∧ x-(-x)=0 ↔ x=0 ∧ y=0) := by
+  grind
+
+/-!
+## Exercise 13 · A small advance per orbit
+
+Suppose a nearly circular orbit has radial frequency `(1−e)Ω`
+and azimuthal frequency `Ω`, with `0<e<1`. Find the angular
+advance beyond a full turn during one radial period. Isolate the
+error made by retaining only first order in `e`.
+
+**Hint.** Measure angles in turns and divide the two frequencies.
+
+**Solution.** One radial period spans `1/(1−e)` azimuthal turns,
+so the excess `x` satisfies `(1−e)x=e`. Subtracting the linear
+approximation gives `(1−e)(x−e)=e²`. The exact correction is
+`e²/(1−e)`, positive for the indicated range. When `e=1/10`,
+the excess is `1/9` turn and the correction is `1/90` turn.
+-/
+
+theorem precessionRemainder (x e : Rat) (h : (1-e)*(1+x)=1) :
+    (1-e)*x=e ∧ (1-e)*(x-e)=e^2 ∧
+    (e=1/10 → x=1/9 ∧ x-e=1/90) := by
+  grind
+
+/-!
+## Scope
+
+The bundle example isolates the commutator term of curvature.
+The orbital calculation assumes two frequencies and uses `e`
+for their fractional difference. It does not derive that frequency
+difference from a specific metric or identify it with eccentricity.
+-/
+
+end YearFour.Relativity.Workshop

@@ -8,6 +8,7 @@ out.mkdir(exist_ok=True)
 tmp = Path('.lake/checks')
 tmp.mkdir(parents=True, exist_ok=True)
 names, records, combined = [], [], ['import Std\n']
+index = ['# Exercise index', '', 'Each link opens the question, hint and solution. The declarations in the last column follow the solution in the source. Consult the chapter scope for the part of the reasoning they cover.', '']
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 def write(p, s):
     p.write_text(s, encoding='utf8', newline='\n')
@@ -38,6 +39,30 @@ for item in catalog:
             exercises != ns(r'^\*\*Hint') or exercises != ns(r'^\*\*Solution')):
         raise ValueError((f, chapters, exercises, len(results)))
     names.extend(results)
+    index += ['## '+item['title'], '', '| Exercise | Chapter | Lean results |', '| --- | --- | --- |']
+    blocks = list(re.finditer(r'(?ms)^## Exercise .*?(?=^## (?:Exercise|Scope))', s))
+    if len(blocks) != exercises:
+        raise ValueError(f)
+    for match in blocks:
+        start = match.start()
+        block = match[0]
+        if block.count('**Hint') != 1 or block.count('**Solution') != 1:
+            raise ValueError((f, block.splitlines()[0]))
+        prefix = s[:start]
+        scope = re.findall(r'(?m)^namespace (.+)', prefix)[-1]
+        chapter = re.findall(r'(?m)^# (.+)', prefix)[-1]
+        title = block.splitlines()[0][3:].replace('|', '&#124;')
+        line_no = prefix.count('\n')+1
+        refs = []
+        for m in re.finditer(r'(?m)^(?:theorem|lemma)\s+([^\s(:{]+)', block):
+            name = m[1]
+            if scope+'.'+name in results:
+                line = line_no+block[:m.start()].count('\n')
+                refs.append(f'[`{name}`](../{f.as_posix()}#L{line})')
+        if not refs:
+            raise ValueError((f,title))
+        index.append(f'| [{title}](../{f.as_posix()}#L{line_no}) | {chapter} | '+', '.join(refs)+' |')
+    index.append('')
     combined.append('\n-- '+f.as_posix()+'\n'+s.split('\n', 1)[1]+'\n')
     records.append(dict(module=f.stem, sha256=hashlib.sha256(s.encode()).hexdigest(),
                         chapters=chapters, exercises=exercises, theorems=results))
@@ -61,6 +86,7 @@ used = {x.strip() for _, ax in diagnostics for x in ax.split(',') if x.strip()}
 if not used <= allowed:
     raise ValueError(used)
 write(out/'lean.log', version+'\n'+proc.stdout)
+write(out/'exercises.md', '\n'.join(index).rstrip()+'\n')
 report = dict(version=version, modules=records, proofs=len(names), foundations=sorted(used),
               chapters=sum(r['chapters'] for r in records), exercises=sum(r['exercises'] for r in records))
 write(out/'coverage.json', json.dumps(report, ensure_ascii=False, indent=2)+'\n')

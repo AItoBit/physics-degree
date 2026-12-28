@@ -638,3 +638,157 @@ an item-by-item review and an independent replay.
 -/
 
 end YearFour.Projects.Course
+
+namespace YearFour.Projects.Workshop
+
+/-!
+# 09 · Workshop on commitments, calendars and cash
+
+A laboratory plans to commission a bank of detectors. Its project
+manager must decide what requires approval, which dates can move
+and when the money must arrive. In this workshop a day is an elapsed
+interval and all monetary amounts use the same accounting currency.
+
+**Worked example.** A two-day test starting at day 3 occupies
+`[3,5)`. Another starting at day 5 can use the same test stand.
+They share an endpoint but no operating time, since a time cannot
+be strictly below five and at least five simultaneously.
+-/
+
+theorem handover (t : Rat) :
+    ¬ ((3 ≤ t ∧ t < 3+2) ∧ (5 ≤ t ∧ t < 5+2)) := by
+  grind
+
+/-!
+## Exercise 10 · Route a decision before signing
+
+The sponsor must review any change whose cumulative extra cost
+reaches 12 thousand units or whose total delay exceeds three days.
+An earlier change added five thousand units and one day. Describe
+exactly which new proposals the team can approve without review.
+Test a further seven thousand and two days.
+
+**Hint.** Cost and time have different boundary conventions.
+
+**Solution.** Let `c` be the new cost in whole thousands and `d`
+the delay in whole days. Avoiding review requires `5+c < 12` and
+`1+d ≤ 3`. This gives at most six thousand and two days. The test
+proposal reaches the cost limit exactly, so route it to the sponsor
+even though the delay alone would be acceptable.
+-/
+
+def review (c d : Nat) : Prop := 12 ≤ 5+c ∨ 3 < 1+d
+
+theorem routeChange (c d : Nat) :
+    (¬ review c d ↔ c ≤ 6 ∧ d ≤ 2) ∧ review 7 2 := by
+  unfold review
+  omega
+
+/-!
+## Exercise 11 · Schedule a shared finish
+
+The cooling test lasts seven days. Its final documentation takes
+three days and may run in parallel. Both must finish together.
+The test can start on day 2 at the earliest. The writer is available
+only over `[8,13)`. Which integer finish dates work?
+
+**Hint.** Express the start of each task in terms of the finish.
+
+**Solution.** A finish `f` places the test start at `f−7` and
+the writing start at `f−3`. The test requires `f ≥ 9`. Writing
+requires `f ≥ 11` and `f ≤ 13`. Thus 11, 12 and 13 work.
+Conversely, for each of these finishes the computed starts meet
+both release dates and the entire writing interval fits.
+-/
+
+theorem sharedFinish (f : Int) :
+    (∃ t w : Int, 2 ≤ t ∧ 8 ≤ w ∧ t+7 = f ∧
+      w+3 = f ∧ f ≤ 13) ↔ 11 ≤ f ∧ f ≤ 13 := by
+  constructor
+  · rintro ⟨t, w, ht, hw, he, he', hf⟩
+    omega
+  · intro h
+    exact ⟨f-7, f-3, by omega, by omega, by omega, by omega, by omega⟩
+
+/-!
+## Exercise 12 · Audit a progress claim
+
+The team has completed nine checks worth two staff-hours each.
+One 42-hour calibration has yet to begin. The dashboard reports
+90% completion. Compute progress by budgeted effort. For which
+positive calibration weights would the two methods agree?
+
+**Hint.** Count both the items and the hours in each denominator.
+
+**Solution.** The dashboard divides nine items by ten. The completed
+effort share is `18/(18+42) = 3/10`. Report both percentages and
+the unfinished calibration by name. With weight `w`, the fractions
+agree exactly when `10 × 18 = 9(18+w)`. Subtraction gives `9w=18`,
+so the last item must have the same two-hour weight as each check.
+-/
+
+theorem progressWeights (w : Nat) :
+    10*18 = 3*(18+42) ∧
+    (10*18 = 9*(18+w) ↔ w = 2) := by
+  omega
+
+/-!
+## Exercise 13 · Separate setup from production
+
+Runs of four and ten detector boards cost 460 and 880 units.
+Assume one common setup charge plus a constant price per board.
+Find both charges and estimate the cost of sixteen boards.
+Explain the error in scaling the first total by four.
+
+**Hint.** Subtract the trial invoices before dividing by a quantity.
+
+**Solution.** Six additional boards cost 420, giving 70 per board.
+The setup charge is `460−4 × 70 = 180`. One sixteen-board run
+therefore costs 1300. Multiplying the smaller invoice by four gives
+1840, charging for three extra setups. The 540-unit discrepancy
+would disappear if four separate setups were actually needed.
+-/
+
+theorem quoteRun (setup rate : Nat) (a : setup + 4*rate = 460)
+    (b : setup + 10*rate = 880) :
+    setup = 180 ∧ rate = 70 ∧ setup + 16*rate = 1300 ∧
+    4*460 = setup + 16*rate + 3*setup := by
+  omega
+
+/-!
+## Exercise 14 · Reconcile transfers with invoices
+
+Three weeks bring transfers of 20, 10 and 60 thousand units.
+Payments are 32, 24 and 30 thousand, each due after that week's
+transfer. Find the least opening reserve that avoids borrowing.
+Can the reserve be returned after week three?
+
+**Hint.** Track the cumulative balance at every payment date.
+
+**Solution.** Net changes are −12, −14 and +30. With opening
+reserve `r` the closing balances are `r−12`, `r−26` and `r+4`.
+The second week forces `r ≥ 26`, which also covers the first.
+With exactly 26 the balances are 14, 0 and 30. Returning the reserve
+leaves four thousand. A positive final surplus alone would have
+missed the funding gap.
+-/
+
+def funded (r : Int) : Prop :=
+  0 ≤ r+20-32 ∧ 0 ≤ r+20-32+10-24 ∧
+  0 ≤ r+20-32+10-24+60-30
+
+theorem reserveNeeded (r : Int) :
+    (funded r ↔ 26 ≤ r) ∧ r+20-32+10-24+60-30-r = 4 := by
+  unfold funded
+  omega
+
+/-!
+## Scope
+
+The approvals follow the given local policy. Calendar reasoning
+assumes continuous availability within each interval. Costs and
+transfers are exact commitments in these exercises. Uncertain
+durations, exchange rates and late payments require fresh estimates.
+-/
+
+end YearFour.Projects.Workshop

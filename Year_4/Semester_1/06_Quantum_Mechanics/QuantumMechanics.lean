@@ -588,3 +588,106 @@ length scale that can spoil the rescaling.
 -/
 
 end YearFour.QuantumMechanics.Course
+
+namespace YearFour.QuantumMechanics.Workshop
+
+/-!
+# 09 · Workshop · Invariants and splittings of small quantum systems
+
+Two measurements in different bases can describe the same dynamics.
+A perturbation can instead alter the spectrum itself. We will look
+for tests that distinguish these situations.
+
+## Worked example
+
+A two-level Hamiltonian with diagonal entries 3 and 3 and both
+off-diagonal entries 2 sends `(1,1)` to `(5,5)` and `(1,−1)` to
+`(1,−1)`. Its eigenvalues are 5 and 1. Their sum is 6 and their
+squared sum is 26. Both numbers can be found without the eigenvectors.
+
+## Exercise 10 · Recover two spectral moments
+
+A matrix has rows `(a,b)` and `(c,d)`. Its two eigenvalues r and s,
+counted with multiplicity, factor the characteristic polynomial.
+Recover `r+s` and `r²+s²` directly from the entries. Allow a repeated
+root.
+
+**Hint.** Compare coefficients of the linear and constant terms.
+
+**Solution.** Expanding `(t−a)(t−d)−bc=(t−r)(t−s)` gives
+`r+s=a+d` and `rs=ad−bc`. Then
+`r²+s²=(a+d)²−2(ad−bc)=a²+2bc+d²`. This is the sum of the
+diagonal entries of the squared matrix. Substitution of the opening
+example gives `9+8+9=26`.
+-/
+
+theorem twoMoments (a b c d r s : Rat)
+    (linear : -(r+s) = -(a+d)) (constant : r*s=a*d-b*c) :
+    r+s=a+d ∧ r^2+s^2=a^2+2*b*c+d^2 := by
+  have sq := congrArg (fun u : Rat => u^2) linear
+  grind
+
+/-!
+## Exercise 11 · Transport a commutator in time
+
+For a reversible evolution U with inverse V, the Heisenberg form of
+an observable A is `VAU`. Suppose V preserves differences. Given
+`AB−BA=C`, show that the transformed observables obey the same
+commutator relation.
+
+**Hint.** Apply both composite operators to a state and locate the
+adjacent factors UV.
+
+**Solution.** The first product becomes `VAUVBU=VABU` because
+`UV=I`. The reverse product similarly reduces to `VBAU`. Taking
+the difference inside V leaves `V(AB−BA)U=VCU`. Only the right
+inverse property of V is needed in these two cancellations.
+-/
+
+theorem evolveBracket {S : Type} [Sub S] (A B C U V : S → S)
+    (inv : ∀ x, U (V x) = x)
+    (lin : ∀ x y, V (x-y)=V x-V y)
+    (h : ∀ x, A (B x)-B (A x)=C x) (ψ : S) :
+    V (A (U (V (B (U ψ))))) - V (B (U (V (A (U ψ))))) =
+      V (C (U ψ)) := by
+  rw [inv, inv, ← lin, h]
+
+/-!
+## Exercise 12 · Split a planar rotor doublet
+
+The rotor spectrum is `Eₘ=Bm²` for `B>0`. A weak field connects
+neighbors in m with matrix element `−v/2`. In the pair `m=±1`
+the first-order block vanishes. Find both second-order shifts using
+one contribution `(v/2)²/(B−Eₖ)` per two-step path through k.
+
+**Hint.** Only k = 0 can connect the two different members.
+
+**Solution.** Measure shifts in units `v²/(12B)` for nonzero v.
+A return path through zero contributes 3. The path through the
+adjacent state of magnitude two contributes −1 because its denominator
+is `−3B`. Thus each diagonal entry is 2 and the common off-diagonal
+entry is 3. Equal components give eigenvalue 5 and opposite components
+give −1. The splitting is six units, or `v²/(2B)`. The proof checks
+both modes at arbitrary amplitude x with unit scale u.
+-/
+
+def rotorBlock (u x y : Rat) :=
+  (u*((3-1)*x+3*y), u*(3*x+(3-1)*y))
+
+theorem rotorModes (u x : Rat) :
+    rotorBlock u x x = (5*u*x,5*u*x) ∧
+    rotorBlock u x (-x) = (-u*x,u*x) ∧
+    5*u-(-u)=6*u := by
+  simp only [rotorBlock, Prod.mk.injEq]
+  grind
+
+/-!
+## Scope
+
+Spectral moments use rational roots and coefficients. The commutator
+identity applies wherever the maps and subtraction are defined on a
+common state space. The rotor uses the second-order path formula as
+a physical input and omits higher orders.
+-/
+
+end YearFour.QuantumMechanics.Workshop

@@ -585,3 +585,104 @@ a statement about linearized central forces.
 -/
 
 end YearFour.SolidState.Course
+
+namespace YearFour.SolidState.Workshop
+
+/-!
+# 09 · Workshop · Integer coordinates and magnetic phases in a lattice
+
+A crystal can have more than one useful unit cell. To compare
+descriptions we will track which integer coordinates correspond to
+sites and which phases can be detected around a closed path.
+
+## Worked example
+
+A cell with conventional edges of length a contains a site at
+`(a/2,a/2,0)`. Using half-edge units replaces this position by
+`(1,1,0)`. Its dot product with the wave vector `(2π/a)(1,0,0)`
+is π, giving a phase of −1. Doubling the wave vector restores phase +1.
+
+## Exercise 10 · Identify the reciprocal lattice
+
+In a face-centered cubic lattice use direct primitive vectors
+`(0,1,1)`, `(1,0,1)` and `(1,1,0)` in half-edge units.
+For a reciprocal vector in units of `2π/a`, derive the parity rule
+on integer coordinates h,k,l. What conventional lattice results?
+
+**Hint.** Each dot product with a direct primitive vector must be
+a multiple of `2π`.
+
+**Solution.** The three tests are evenness of `k+l`, `h+l` and
+`h+k`. The sum of two integers is even exactly when both have the
+same residue modulo two. Thus all three indices must be even or all
+three odd. The even triples form a cubic grid of spacing `4π/a`.
+The odd triples occupy the body centers of that grid.
+-/
+
+theorem reciprocalParity (h k l : Int) :
+    ((k+l)%2=0 ∧ (h+l)%2=0 ∧ (h+k)%2=0) ↔
+    (h%2=0 ∧ k%2=0 ∧ l%2=0) ∨
+    (h%2=1 ∧ k%2=1 ∧ l%2=1) := by
+  omega
+
+/-!
+## Exercise 11 · Change a tetragonal cell
+
+Use half-edge units for a face-centered tetragonal cell with physical
+edges a, a, c. Its sites satisfy `x+y+z` even. Choose new basal axes
+`(a/2,a/2,0)` and `(a/2,−a/2,0)`, retaining the vertical axis c.
+Show that this description is body-centered and all its sites occur.
+
+**Hint.** The new half-edge coordinates are
+`(u,v,w)=(x+y,x−y,z)`.
+
+**Solution.** The new basal vectors are perpendicular and equally
+long. Both u and v have the parity of `x+y`, equal to that of z.
+The triples are therefore all even or all odd. Conversely, matching
+parities make `x=(u+v)/2` and `y=(u−v)/2` integers. Their sum is u,
+so adding w gives an even result. This proves equality of the site
+sets in the new coordinates.
+-/
+
+theorem tetragonalSites (u v w : Int) :
+    (∃ x y : Int, u=x+y ∧ v=x-y ∧ (x+y+w)%2=0) ↔
+    (u%2=v%2 ∧ v%2=w%2) := by
+  constructor
+  · rintro ⟨x,y,h₁,h₂,h₃⟩
+    omega
+  · intro h
+    exact ⟨(u+v)/2,(u-v)/2, by omega, by omega, by omega⟩
+
+/-!
+## Exercise 12 · Remove three bond phases
+
+A square has directed hopping phases a,b,c,d in turns, taken in cyclic
+order. Changing the phase at each vertex by `p,q,r,s` adds the final
+vertex value minus the initial value to each edge. Choose the four
+vertex values so that only the closing edge can carry a phase.
+
+**Hint.** Fix the first vertex at zero and walk around the square.
+
+**Solution.** Set `p=0`, `q=−a`, `r=−a−b` and `s=−a−b−c`.
+The first three transformed phases vanish. The fourth is
+`d+p−s=a+b+c+d`. In any gauge the four increments telescope,
+so the total phase around the circuit cannot be removed unless
+it is an integer number of turns.
+-/
+
+theorem loopGauge (a b c d p q r s : Rat) :
+    (a+q-p)+(b+r-q)+(c+s-r)+(d+p-s)=a+b+c+d ∧
+    ∃ x y z : Rat, a+x=0 ∧ b+y-x=0 ∧ c+z-y=0 ∧
+      d-z=a+b+c+d := by
+  refine ⟨by grind, -a, -a-b, -a-b-c, ?_⟩
+  grind
+
+/-!
+## Scope
+
+The direct lattices are ideal and the reciprocal coordinates are
+integer indices. Hopping phases are rational representatives in turns.
+The phase transformation is assumed as a model for the lattice.
+-/
+
+end YearFour.SolidState.Workshop

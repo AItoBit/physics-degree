@@ -578,3 +578,109 @@ cannot define a conditional probability.
 -/
 
 end YearFour.ElectronicStructure.Course
+
+namespace YearFour.ElectronicStructure.Workshop
+
+/-!
+# 09 · Workshop · Constraints, basis sets and molecular dissociation
+
+An orbital calculation involves three separate choices. One specifies
+the allowed trial states, the rule for measuring overlaps, and the
+configurations retained in the expansion. Each can affect the result.
+
+## Worked example
+
+Take normalized basis functions A and B with overlap `1/3`. The state
+`2A−B` has squared norm `4+1−4/3=11/3`. Treating the two coefficients
+as orthogonal coordinates would give 5. The difference comes entirely
+from the cross term.
+
+## Exercise 10 · Find a global constrained minimum
+
+A toy minimization restricts a point to the parabola `5y=(x−1)²`.
+Which allowed point is closest to `(1,2)` in Euclidean distance?
+Verify both global minimality and the equality case.
+
+**Hint.** Eliminate the squared horizontal displacement before trying
+to minimize the distance.
+
+**Solution.** The constraint implies `y≥0`. The squared distance is
+`5y+(y−2)²=4+y(y+1)`. Its lower bound is four because both factors
+of the excess are nonnegative. Equality forces `y=0`, and then
+`(x−1)²=0` gives `x=1`. The vertex satisfies the constraint and
+attains distance two. This argument also works over the reals.
+-/
+
+theorem nearestPoint (x y : Rat) (h : 5*y=(x-1)^2) :
+    4 ≤ (x-1)^2+(y-2)^2 ∧
+    ((x-1)^2+(y-2)^2=4 ↔ x=1 ∧ y=0) := by
+  have hx : 0 ≤ (x-1)^2 := Lean.Grind.OrderedRing.sq_nonneg
+  rw [← h] at hx
+  have hy : 0 ≤ y := by grind
+  have hsq : 0 ≤ y^2 := Lean.Grind.OrderedRing.sq_nonneg
+  have eq : (x-1)^2+(y-2)^2=4+(y+y^2) := by grind
+  have zero : y=0 → x=1 := by
+    intro yz
+    have hxx : (x-1)*(x-1)=0 := by grind
+    have h₁ := Rat.mul_eq_zero.mp hxx
+    grind
+  rw [eq]
+  grind
+
+/-!
+## Exercise 11 · Reconstruct the coefficients
+
+For normalized A and B with overlap s, the projections of `xA+yB`
+are `u=x+sy` and `v=sx+y`. Derive an inverse when `s²≠1` and
+prove both components using an arbitrary pair of coefficients.
+
+**Hint.** Form a combination of the projections in which y cancels.
+
+**Solution.** Subtracting s times the second projection from the first
+gives `u−sv=(1−s²)x`. Interchanging the two equations gives
+`v−su=(1−s²)y`. Divide by the common nonzero factor to recover the
+coefficients. At `s=1` both projections collapse to the same sum, so
+the restriction on the denominator has physical content.
+-/
+
+theorem inverseOverlap (x y s : Rat) (h : s^2 ≠ 1) :
+    ((x+s*y)-s*(s*x+y))/(1-s^2)=x ∧
+    ((s*x+y)-s*(x+s*y))/(1-s^2)=y := by
+  have nz : 1-s^2 ≠ 0 := by grind
+  have a : (x+s*y)-s*(s*x+y)=x*(1-s^2) := by grind
+  have b : (s*x+y)-s*(x+s*y)=y*(1-s^2) := by grind
+  rw [a, b]
+  exact ⟨Rat.mul_div_cancel nz, Rat.mul_div_cancel nz⟩
+
+/-!
+## Exercise 12 · Dissociate a two-electron molecule
+
+At large separation take A and B to be orthogonal atomic orbitals.
+Use the spatial singlet configurations `G=(A+B)(A+B)/2` and
+`U=(A−B)(A−B)/2`, with the first factor acting on electron one.
+Which ratio in `cG+dU` removes both doubly occupied sites? Find the
+surviving coefficient of each separated product.
+
+**Hint.** Sort the four ordered products by the number of sites used.
+
+**Solution.** AA and BB each carry `(c+d)/2`. AB and BA each carry
+`(c−d)/2`. Both ionic terms vanish precisely when `d=−c`. The
+coefficient of each separated product is then c. Any nonzero choice
+of c yields the desired spatial state up to normalization. G alone
+retains an ionic contribution even at infinite separation.
+-/
+
+theorem neutralCombination (c d : Rat) :
+    ((c+d)/2=0 ↔ d= -c) ∧
+    ((c+d)/2=0 → (c-d)/2=c) := by
+  grind
+
+/-!
+## Scope
+
+The proofs concern rational coordinates and coefficients. Orbital
+orthogonality on dissociation is a limiting assumption. The final
+calculation identifies the spatial part of a spin singlet.
+-/
+
+end YearFour.ElectronicStructure.Workshop

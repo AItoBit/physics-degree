@@ -606,3 +606,115 @@ determinants contribute no cross terms.
 -/
 
 end YearFour.QuantumChemistry.Course
+
+namespace YearFour.QuantumChemistry.Workshop
+
+/-!
+# 09 · Workshop · Three kinds of cancellation in molecular models
+
+A zero in a calculation can signal a choice of basis, a coincidence
+between transition energies or a symmetry of the Hamiltonian. The
+following problems distinguish those mechanisms.
+
+## Worked example
+
+A normalized state has equal probability on sites at coordinates
+`−2` and `2`. Its mean position is zero, yet its mean squared
+position is four. Symmetry cancels odd powers of position even when
+the probability at the origin is zero.
+
+## Exercise 10 · Orthogonalize within a degenerate level
+
+Normalized real eigenstates u and v share energy E and have inner
+product s with `s²<1`. Construct an orthogonal companion to u that
+keeps energy E. Verify its overlap with u and its squared norm.
+
+**Hint.** Subtract the projection onto u. A normalized companion is
+unnecessary.
+
+**Solution.** Set `w=v−su`. Linearity gives
+`Hw=Ev−sEu=Ew`. Its overlap with u is `s−s·1=0`.
+Its squared norm is `1−2s²+s²=1−s²`, which is positive. The
+formal calculation checks the eigenvalue equation at arbitrary
+component values a of u and b of v, together with the two scalar tests.
+-/
+
+theorem degeneratePartner (s e a b : Rat) (h : s^2<1) :
+    e*b-s*(e*a)=e*(b-s*a) ∧ s-s*1=0 ∧
+    1-2*s*s+s^2=1-s^2 ∧ 0<1-s^2 := by
+  grind
+
+/-!
+## Exercise 11 · Resolve coincident box transitions
+
+In a one-dimensional hard box write `Eₙ=Cn²` with `C>0` and
+positive integer n. Find every upward transition with gap `15C`.
+Can the line position alone identify the initial state?
+
+**Hint.** Factor the difference of the squared quantum numbers.
+
+**Solution.** For upper index m and lower index n, the positive
+factors `m−n` and `m+n` multiply to 15. Since the second is larger,
+the ordered pairs are `(1,15)` and `(3,5)`. Their half-sums and
+half-differences give `(m,n)=(8,7)` or `(4,1)`. Both transitions
+share the line position. For a finite check, `(n+1)²≤n²+15` bounds n
+by 7, hence m by 8.
+-/
+
+theorem sameBoxGap (m n : Nat) (h : 0<n) (hm : n<m)
+    (hg : m^2=n^2+15) :
+    (m=8 ∧ n=7) ∨ (m=4 ∧ n=1) := by
+  have ht := Nat.pow_le_pow_left hm 2
+  have hn : n ≤ 7 := by grind
+  have hu : m ≤ 8 := by
+    apply Classical.byContradiction
+    intro bad
+    have ha := Nat.pow_le_pow_left (show 9 ≤ m by omega) 2
+    have hb := Nat.pow_le_pow_left hn 2
+    omega
+  have test : ∀ a b : Fin 9, 0 < b.val →
+      a.val^2=b.val^2+15 →
+      (a.val=8 ∧ b.val=7) ∨ (a.val=4 ∧ b.val=1) := by
+    decide
+  exact test ⟨m, by omega⟩ ⟨n, by omega⟩ h hg
+
+/-!
+## Exercise 12 · Test a numerical perturbation calculation
+
+A cubic perturbation is `V(x)=g x³`. Estimate its first-order shift
+in an even probability density by a finite quadrature. Each record
+`(x,w)` represents two nodes at opposite positions, each with weight
+w including the density. Prove the sum is zero for any list of pairs.
+
+**Hint.** Consider what appending one more mirrored pair does.
+
+**Solution.** At the two nodes the density is identical and the cubic
+has opposite signs. Each record therefore contributes
+`wg[x³+(−x)³]=0`. The empty list sums to zero. Adding one pair to
+a list with zero sum leaves zero. A nonzero numerical result under
+these assumptions signals a broken symmetry in the implementation or
+roundoff.
+-/
+
+def cubicSum (g : Rat) : List (Rat × Rat) → Rat
+  | [] => 0
+  | (x,w) :: rest => w*g*(x^3+(-x)^3) + cubicSum g rest
+
+theorem pairedCubic (g : Rat) (nodes : List (Rat × Rat)) :
+    cubicSum g nodes=0 := by
+  induction nodes with
+  | nil => rfl
+  | cons p rest ih =>
+    obtain ⟨x,w⟩ := p
+    rw [cubicSum, ih]
+    grind
+
+/-!
+## Scope
+
+The box calculation counts gaps without assigning transition
+strengths. The quadrature identity is exact over rational inputs.
+Higher-order perturbative corrections can survive the symmetry test.
+-/
+
+end YearFour.QuantumChemistry.Workshop
